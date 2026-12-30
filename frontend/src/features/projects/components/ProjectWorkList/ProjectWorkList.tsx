@@ -33,10 +33,7 @@ export const ProjectWorkList = ({ detail }: ProjectWorkListProps) => {
               key={quote.id}
               iconName="quotation"
               title={quote.title}
-              metaItems={[
-                { iconName: "quotation", label: quote.number },
-                { iconName: "card", label: formatRupees(quote.totalInRupees) },
-              ]}
+              meta={`${quote.number}, ${formatRupees(quote.totalInRupees)}`}
               to="/studio/quotations"
               trailing={<StatusBadge label={getApprovalStatusLabel(quote.status)} tone={getApprovalStatusTone(quote.status)} />}
             />
@@ -53,7 +50,7 @@ export const ProjectWorkList = ({ detail }: ProjectWorkListProps) => {
               key={tender.id}
               iconName="tender"
               title={tender.title}
-              metaItems={[{ iconName: "clock", label: `Closes ${formatDate(tender.closesOn)}` }]}
+              meta={`Closes ${formatDate(tender.closesOn)}`}
               to="/studio/tenders"
               trailing={<StatusBadge label={getTenderStatusLabel(tender.status)} tone={getTenderStatusTone(tender.status)} />}
             />
@@ -70,10 +67,7 @@ export const ProjectWorkList = ({ detail }: ProjectWorkListProps) => {
               key={ruleCheck.id}
               iconName="drawing"
               title={ruleCheck.documentName}
-              metaItems={[
-                { iconName: "alert", label: `${ruleCheck.failingCount} failing` },
-                { iconName: "check", label: `${ruleCheck.passingCount} passing` },
-              ]}
+              meta={`${ruleCheck.failingCount} failing, ${ruleCheck.passingCount} passing`}
               to="/studio/hull-checks"
               trailing={<StatusBadge label={getApprovalStatusLabel(ruleCheck.status)} tone={getApprovalStatusTone(ruleCheck.status)} />}
             />
