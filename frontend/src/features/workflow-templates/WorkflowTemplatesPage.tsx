@@ -3,10 +3,10 @@ import { Button } from "../../shared/components/Button/Button";
 import { FilterChips } from "../../shared/components/FilterChips/FilterChips";
 import { StudioIcon } from "../../shared/components/Icons/StudioIcon";
 import { PageFrame } from "../../shared/components/PageFrame/PageFrame";
+import { PageToolbar } from "../../shared/components/PageToolbar/PageToolbar";
 import { SearchField } from "../../shared/components/SearchField/SearchField";
 import { TemplateGrid } from "./components/TemplateGrid/TemplateGrid";
 import { useTemplateFilters } from "./hooks/useTemplateFilters";
-import "./styles/WorkflowTemplatesPage.css";
 
 export const WorkflowTemplatesPage = () => {
   const navigate = useNavigate();
@@ -22,13 +22,10 @@ export const WorkflowTemplatesPage = () => {
         </Button>
       }
     >
-      <div className="workflow-templates-toolbar">
-        <p className="workflow-templates-note">Start from a template, then change any step in the editor.</p>
-        <div className="workflow-templates-filters">
-          <SearchField label="Search templates" value={searchText} onChange={setSearchText} />
-          <FilterChips label="Filter templates by kind" options={categoryOptions} selectedValue={selectedCategory} onSelect={setSelectedCategory} />
-        </div>
-      </div>
+      <PageToolbar note="Start from a template, then change any step in the editor.">
+        <SearchField label="Search templates" value={searchText} onChange={setSearchText} />
+        <FilterChips label="Filter templates by kind" options={categoryOptions} selectedValue={selectedCategory} onSelect={setSelectedCategory} />
+      </PageToolbar>
       <TemplateGrid templates={visibleTemplates} />
     </PageFrame>
   );
