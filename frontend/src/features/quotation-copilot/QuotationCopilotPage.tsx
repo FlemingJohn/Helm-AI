@@ -1,60 +1,85 @@
+import { useState } from "react";
 import { Button } from "../../shared/components/Button/Button";
+import { StudioIcon } from "../../shared/components/Icons/StudioIcon";
 import { PageFrame } from "../../shared/components/PageFrame/PageFrame";
 import { StatusBadge } from "../../shared/components/StatusBadge/StatusBadge";
 import { getApprovalStatusLabel, getApprovalStatusTone } from "../../shared/formatters/formatApprovalStatus";
+import { useToast } from "../../shared/hooks/useToast";
 import { ApprovalPanel } from "./components/ApprovalPanel/ApprovalPanel";
 import { EnquirySource } from "./components/EnquirySource/EnquirySource";
 import { LineItemsTable } from "./components/LineItemsTable/LineItemsTable";
 import { PricingPanel } from "./components/PricingPanel/PricingPanel";
+import { QuotationProgress } from "./components/QuotationProgress/QuotationProgress";
 import { QuotationSummary } from "./components/QuotationSummary/QuotationSummary";
+import { SendQuoteDialog } from "./components/SendQuoteDialog/SendQuoteDialog";
 import { useQuotation } from "./hooks/useQuotation";
 import "./styles/QuotationCopilotPage.css";
 
 export const QuotationCopilotPage = () => {
-  const {
-    quotation,
-    vessel,
-    priceSheet,
-    pricedLineItems,
-    subtotalInRupees,
-    marginPercent,
-    marginInRupees,
-    totalInRupees,
-    setMarginPercent,
-  } = useQuotation("quotation-1");
+  const quote = useQuotation("quotation-1");
+  const [isConfirming, setIsConfirming] = useState(false);
+  const { showToast } = useToast();
+  const { quotation, status } = quote;
 
   if (!quotation) {
     return null;
   }
 
+  const isDraft = status === "draft";
+
+  const confirmSend = () => {
+    quote.sendForApproval();
+    setIsConfirming(false);
+    showToast({ tone: "success", title: `${quotation.quotationNumber} sent for approval`, description: `${quotation.approver} has it in their approvals.` });
+  };
+
   return (
     <PageFrame
       title={`Quotation Copilot · ${quotation.quotationNumber}`}
+      description="Turns a client enquiry into a priced quote, then waits for a person to approve it before anything goes out."
       actions={
         <>
-          <StatusBadge label={getApprovalStatusLabel(quotation.status)} tone={getApprovalStatusTone(quotation.status)} />
-          <Button variant="glass">Version history</Button>
-          <Button variant="solid">Send for approval</Button>
+          <StatusBadge label={getApprovalStatusLabel(status)} tone={getApprovalStatusTone(status)} />
+          <Button variant="glass">
+            <StudioIcon name="history" />
+            Version history
+          </Button>
+          {isDraft ? (
+            <Button variant="solid" onClick={() => setIsConfirming(true)}>
+              Send for approval
+            </Button>
+          ) : null}
         </>
       }
     >
       <div className="quotation-copilot-page-columns">
         <div className="quotation-copilot-page-main">
+          <QuotationProgress status={status} approver={quotation.approver} />
+          <QuotationSummary quotation={quotation} vessel={quote.vessel} priceSheet={quote.priceSheet} />
           <EnquirySource enquiry={quotation.enquiry} workItemCount={quotation.lineItems.length} />
-          <QuotationSummary quotation={quotation} vessel={vessel} priceSheet={priceSheet} />
-          <LineItemsTable pricedLineItems={pricedLineItems} />
+          <LineItemsTable pricedLineItems={quote.pricedLineItems} totals={quote.lineItemTotals} />
         </div>
         <aside className="quotation-copilot-page-side">
           <PricingPanel
-            subtotalInRupees={subtotalInRupees}
-            marginPercent={marginPercent}
-            marginInRupees={marginInRupees}
-            totalInRupees={totalInRupees}
-            onMarginChange={setMarginPercent}
+            subtotalInRupees={quote.subtotalInRupees}
+            marginPercent={quote.marginPercent}
+            marginInRupees={quote.marginInRupees}
+            totalInRupees={quote.totalInRupees}
+            isLocked={!isDraft}
+            onMarginChange={quote.setMarginPercent}
           />
-          <ApprovalPanel approver={quotation.approver} totalInRupees={totalInRupees} />
+          <ApprovalPanel approver={quotation.approver} senderName={quotation.enquiry.senderName} status={status} totalInRupees={quote.totalInRupees} />
         </aside>
       </div>
+      {isConfirming ? (
+        <SendQuoteDialog
+          quotationNumber={quotation.quotationNumber}
+          approver={quotation.approver}
+          totalInRupees={quote.totalInRupees}
+          onConfirm={confirmSend}
+          onCancel={() => setIsConfirming(false)}
+        />
+      ) : null}
     </PageFrame>
   );
 };
