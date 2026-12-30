@@ -1,0 +1,56 @@
+import { useNavigate, useParams } from "react-router-dom";
+import { Button } from "../../shared/components/Button/Button";
+import { EmptyState } from "../../shared/components/EmptyState/EmptyState";
+import { StudioIcon } from "../../shared/components/Icons/StudioIcon";
+import { PageFrame } from "../../shared/components/PageFrame/PageFrame";
+import { StatusBadge } from "../../shared/components/StatusBadge/StatusBadge";
+import { ProjectOverview } from "./components/ProjectOverview/ProjectOverview";
+import { ProjectSidebar } from "./components/ProjectSidebar/ProjectSidebar";
+import { ProjectWorkList } from "./components/ProjectWorkList/ProjectWorkList";
+import { useProjectDetail } from "./hooks/useProjectDetail";
+import "./styles/ProjectDetailPage.css";
+
+export const ProjectDetailPage = () => {
+  const { projectId } = useParams();
+  const navigate = useNavigate();
+  const { project, detail } = useProjectDetail(projectId);
+
+  if (!project || !detail) {
+    return (
+      <PageFrame title="Project not found" backLink={{ label: "Projects", to: "/studio/projects" }}>
+        <EmptyState iconName="anchor" title="This project isn't here" description="It may have been archived. Go back to Projects to pick another one." />
+      </PageFrame>
+    );
+  }
+
+  const { vessel, summary } = project;
+
+  return (
+    <PageFrame
+      title={vessel?.name ?? "Project"}
+      description={vessel ? `${vessel.vesselType} · ${vessel.lengthInMetres} m · ${vessel.owner}` : undefined}
+      backLink={{ label: "Projects", to: "/studio/projects" }}
+      actions={
+        <>
+          <StatusBadge label={summary.stage} tone="neutral" />
+          <Button variant="glass" onClick={() => navigate("/studio/hull-checks")}>
+            <StudioIcon name="upload" />
+            Check a drawing
+          </Button>
+          <Button variant="solid" onClick={() => navigate("/studio/quotations")}>
+            <StudioIcon name="plus" />
+            New quote
+          </Button>
+        </>
+      }
+    >
+      <div className="project-detail-page">
+        <ProjectOverview project={project} />
+        <div className="project-detail-page-columns">
+          <ProjectWorkList detail={detail} />
+          <ProjectSidebar project={project} detail={detail} />
+        </div>
+      </div>
+    </PageFrame>
+  );
+};
