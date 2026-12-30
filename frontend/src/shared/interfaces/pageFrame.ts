@@ -1,8 +1,15 @@
 import type { ReactNode } from "react";
 import type { StudioIconName } from "./icon";
 
+export interface PageBackLink {
+  label: string;
+  to: string;
+}
+
 export interface PageFrameProps {
   title?: string;
+  description?: string;
+  backLink?: PageBackLink;
   actions?: ReactNode;
   children: ReactNode;
   bodyClassName?: string;
