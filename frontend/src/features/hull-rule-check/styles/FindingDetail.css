@@ -1,17 +1,8 @@
 .finding-detail {
   padding: 14px 16px;
   border: 1px solid var(--border-subtle);
-  border-left-width: 3px;
   border-radius: 12px;
   animation: fade-in-up var(--motion-duration-hover) var(--motion-ease-out);
-}
-
-.finding-detail-failing {
-  border-left-color: var(--status-negative);
-}
-
-.finding-detail-passing {
-  border-left-color: var(--status-positive);
 }
 
 .finding-detail-title {
