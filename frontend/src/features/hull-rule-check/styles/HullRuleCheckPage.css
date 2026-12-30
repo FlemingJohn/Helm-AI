@@ -1,12 +1,20 @@
+.hull-rule-check-page {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
 .hull-rule-check-page-columns {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 320px;
+  grid-template-columns: minmax(0, 1fr) 360px;
   gap: 16px;
   align-items: start;
 }
 
-.hull-rule-check-page-main {
-  min-width: 0;
+.hull-rule-check-page-side {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
 }
 
 @media (max-width: 1100px) {
