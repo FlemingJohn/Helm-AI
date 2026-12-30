@@ -1,0 +1,133 @@
+.settings-rail {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 18px 14px 14px;
+  border-right: 1px solid var(--border-faint);
+}
+
+.settings-rail-identity {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border-faint);
+}
+
+.settings-rail-avatar {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-pill);
+  font-size: 12px;
+}
+
+.settings-rail-name {
+  display: block;
+  font-size: 14px;
+}
+
+.settings-rail-workspace {
+  display: block;
+  color: var(--text-muted);
+  font-size: 12px;
+}
+
+.settings-rail-search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 32px;
+  padding: 0 10px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-small);
+  color: var(--text-muted);
+}
+
+.settings-rail-search-input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  background: transparent;
+  color: var(--text-primary);
+  font-size: 13px;
+  outline: none;
+}
+
+.settings-rail-navigation {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.settings-rail-group {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.settings-rail-group-title {
+  margin: 0 8px 4px;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: var(--tracking-eyebrow);
+  text-transform: uppercase;
+}
+
+.settings-rail-link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 32px;
+  padding: 0 8px;
+  border-radius: var(--radius-small);
+  color: var(--text-secondary);
+  font-size: 14px;
+}
+
+.settings-rail-link:hover {
+  background: var(--surface-hover);
+  color: var(--text-primary);
+}
+
+.settings-rail-link-active {
+  background: var(--surface-glass);
+  color: var(--text-primary);
+}
+
+.settings-rail-usage {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: auto;
+  padding: 12px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+}
+
+.settings-rail-usage-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+}
+
+.settings-rail-usage-left {
+  margin-left: auto;
+  color: var(--text-muted);
+}
+
+.settings-rail-usage-link {
+  display: flex;
+  justify-content: center;
+  height: 30px;
+  align-items: center;
+  border-radius: var(--radius-small);
+  background: var(--surface-glass);
+  font-size: 13px;
+}
