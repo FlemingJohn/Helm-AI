@@ -1,8 +1,11 @@
-import { Link } from "react-router-dom";
 import { account } from "../../mock-data/account";
 import { accountMenuLinks } from "../../mock-data/accountMenuLinks";
 import { usageQuotas } from "../../mock-data/usageQuotas";
+import { Avatar } from "../Avatar/Avatar";
 import { StudioIcon } from "../Icons/StudioIcon";
+import { MenuOption } from "../MenuOption/MenuOption";
+import { MenuSection } from "../MenuSection/MenuSection";
+import { ProgressBar } from "../ProgressBar/ProgressBar";
 import "../../styles/AccountMenu.css";
 
 export const AccountMenu = () => {
@@ -10,42 +13,45 @@ export const AccountMenu = () => {
 
   return (
     <div className="account-menu">
-      <div className="account-menu-identity">
-        <span className="account-menu-avatar">{account.initials}</span>
-        <div>
-          <p className="account-menu-name">{account.workspaceName}</p>
-          <p className="account-menu-plan">{account.planName} plan</p>
-        </div>
-      </div>
-      {runQuota ? (
-        <div className="account-menu-usage">
-          <div className="account-menu-usage-row">
-            <span>{runQuota.name}</span>
-            <span>
-              {runQuota.used} of {runQuota.quota}
-            </span>
+      <MenuSection>
+        <div className="account-menu-identity">
+          <Avatar initials={account.initials} />
+          <div>
+            <p className="account-menu-name">{account.workspaceName}</p>
+            <p className="account-menu-plan">{account.planName} plan</p>
           </div>
-          <progress className="account-menu-usage-bar" value={runQuota.used} max={runQuota.quota} />
         </div>
-      ) : null}
-      <div className="account-menu-links">
+        {runQuota ? (
+          <div className="account-menu-usage">
+            <div className="account-menu-usage-row">
+              <span>{runQuota.name}</span>
+              <span>
+                {runQuota.used} of {runQuota.quota}
+              </span>
+            </div>
+            <ProgressBar label={runQuota.name} value={runQuota.used} max={runQuota.quota} />
+          </div>
+        ) : null}
+      </MenuSection>
+      <MenuSection>
         {accountMenuLinks.map((link) => (
-          <Link key={link.path} to={link.path} className="account-menu-link" role="menuitem">
-            <StudioIcon name={link.iconName} />
-            {link.label}
-          </Link>
+          <MenuOption key={link.path} label={link.label} iconName={link.iconName} to={link.path} />
         ))}
-        <Link to="/studio/settings/appearance" className="account-menu-link" role="menuitem">
-          <StudioIcon name="moon" />
-          Appearance
-          <span className="account-menu-link-value">Dark</span>
-          <StudioIcon name="chevron-right" size={12} />
-        </Link>
-      </div>
-      <Link to="/" className="account-menu-link account-menu-logout" role="menuitem">
-        <StudioIcon name="logout" />
-        Log out
-      </Link>
+        <MenuOption
+          label="Appearance"
+          iconName="moon"
+          to="/studio/settings/appearance"
+          trailing={
+            <>
+              Dark
+              <StudioIcon name="chevron-right" size={12} />
+            </>
+          }
+        />
+      </MenuSection>
+      <MenuSection>
+        <MenuOption label="Log out" iconName="logout" to="/" />
+      </MenuSection>
     </div>
   );
 };
