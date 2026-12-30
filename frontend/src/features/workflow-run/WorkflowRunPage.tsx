@@ -89,10 +89,6 @@ export const WorkflowRunPage = () => {
       title="Runs and approvals"
       iconName="run"
       description="Follow each workflow run step by step and approve drafts before anything goes out."
-      metaItems={[
-        { iconName: "run", label: `${workflowRun.runs.length} runs` },
-        { iconName: "shield", label: `${openApprovals.length} waiting for approval` },
-      ]}
       actions={<SegmentedTabs label="Runs view" options={viewOptions} selectedValue={runsView} onSelect={setRunsView} />}
     >
       <div className="workflow-run-page">
