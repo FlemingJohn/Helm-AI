@@ -4,42 +4,55 @@
   overflow: hidden;
   pointer-events: none;
   z-index: 0;
+  background: #1c1416;
+  animation: grain-base-cycle var(--motion-duration-gradient) var(--motion-ease-in-out) infinite;
 }
 
 .grain-background-layer {
   position: absolute;
-  inset: -20%;
-  filter: blur(90px);
+  inset: -25%;
+  filter: blur(80px);
   opacity: 0;
   animation: gradient-cycle var(--motion-duration-gradient) var(--motion-ease-in-out) infinite;
 }
 
 .grain-background-teal {
-  background: radial-gradient(45% 50% at 30% 35%, var(--accent-teal), transparent 70%);
+  background:
+    radial-gradient(38% 30% at 28% 30%, rgba(122, 190, 176, 0.75), transparent 70%),
+    radial-gradient(60% 50% at 60% 55%, #1f6b66, transparent 75%),
+    radial-gradient(40% 30% at 75% 85%, rgba(160, 205, 190, 0.55), transparent 70%);
 }
 
 .grain-background-wine {
-  background: radial-gradient(45% 50% at 70% 30%, var(--accent-wine), transparent 70%);
+  background:
+    radial-gradient(40% 28% at 72% 22%, rgba(214, 160, 150, 0.7), transparent 70%),
+    radial-gradient(65% 55% at 40% 50%, #6b2332, transparent 75%),
+    radial-gradient(45% 30% at 30% 88%, rgba(200, 150, 140, 0.55), transparent 70%);
   animation-delay: calc(var(--motion-duration-gradient) / -3);
 }
 
 .grain-background-steel {
-  background: radial-gradient(50% 45% at 50% 60%, var(--accent-steel), transparent 70%);
+  background:
+    radial-gradient(40% 30% at 50% 20%, rgba(150, 180, 220, 0.6), transparent 70%),
+    radial-gradient(65% 55% at 55% 55%, #2f4b6e, transparent 75%),
+    radial-gradient(40% 30% at 20% 80%, rgba(140, 170, 205, 0.5), transparent 70%);
   animation-delay: calc(var(--motion-duration-gradient) / -1.5);
 }
 
 .grain-background-dots {
   position: absolute;
   inset: 0;
-  background-image: radial-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1px);
-  background-size: 16px 16px;
-  mask-image: linear-gradient(to bottom, transparent 40%, black 85%);
+  background-image: radial-gradient(rgba(255, 255, 255, 0.09) 1px, transparent 1.2px);
+  background-size: 14px 14px;
+  mask-image:
+    radial-gradient(30% 45% at 6% 50%, black, transparent),
+    radial-gradient(30% 45% at 94% 45%, black, transparent);
 }
 
 .grain-background-noise {
   position: absolute;
   inset: 0;
-  opacity: 0.12;
+  opacity: 0.22;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   mix-blend-mode: overlay;
 }
@@ -47,26 +60,46 @@
 .grain-background-fade {
   position: absolute;
   inset: 0;
-  background: linear-gradient(to bottom, transparent 55%, var(--surface-base) 100%);
+  background: linear-gradient(to bottom, rgba(10, 10, 10, 0.25) 0%, transparent 25%, transparent 70%, var(--surface-base) 100%);
+}
+
+@keyframes grain-base-cycle {
+  0%,
+  100% {
+    background-color: #142220;
+  }
+  33% {
+    background-color: #221418;
+  }
+  66% {
+    background-color: #141a24;
+  }
 }
 
 @keyframes gradient-cycle {
   0%,
   100% {
     opacity: 0;
+    transform: translate3d(-3%, 0, 0) scale(1);
   }
   15%,
   40% {
-    opacity: 0.9;
+    opacity: 1;
+    transform: translate3d(2%, 2%, 0) scale(1.08);
   }
   55% {
     opacity: 0;
+    transform: translate3d(4%, -2%, 0) scale(1.12);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .grain-background,
   .grain-background-layer {
     animation: none;
-    opacity: 0.6;
+  }
+
+  .grain-background-teal {
+    opacity: 1;
   }
 }
