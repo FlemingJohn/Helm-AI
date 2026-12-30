@@ -19,14 +19,36 @@
   padding: 20px 20px 20px 12px;
 }
 
+.app-shell-backdrop {
+  display: none;
+}
+
 @media (max-width: 900px) {
-  .app-shell {
-    grid-template-columns: 1fr;
-    height: auto;
-    overflow: visible;
+  .app-shell,
+  .app-shell-collapsed {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr);
+    height: 100dvh;
   }
 
   .app-shell-main {
-    padding: 12px;
+    padding: 8px;
+  }
+
+  .app-shell-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 30;
+    display: block;
+    border: none;
+    background: rgba(0, 0, 0, 0.55);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--motion-duration-hover) var(--motion-ease-out);
+  }
+
+  .app-shell-navigation-open .app-shell-backdrop {
+    opacity: 1;
+    pointer-events: auto;
   }
 }
