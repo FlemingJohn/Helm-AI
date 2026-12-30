@@ -1,44 +1,97 @@
 .sidebar {
-  position: sticky;
-  top: 0;
-  height: 100vh;
   display: flex;
   flex-direction: column;
-  padding: 20px 14px;
-  border-right: 1px solid var(--border-faint);
-  background: var(--surface-raised);
+  gap: 12px;
+  min-height: 0;
+  position: relative;
+  z-index: 5;
+  padding: 18px 12px 14px;
+}
+
+.sidebar-brand-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 2px 0 4px;
 }
 
 .sidebar-brand {
   display: inline-flex;
-  padding: 4px 8px 22px;
 }
 
 .sidebar-logo {
-  height: 32px;
+  height: 22px;
 }
 
-.sidebar-group-label {
-  margin: 0 8px 10px;
+.sidebar-brand-actions {
+  display: flex;
+  gap: 2px;
 }
 
-.sidebar-links {
+.sidebar-icon-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border: none;
+  border-radius: var(--radius-small);
+  background: transparent;
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+
+.sidebar-icon-button:hover {
+  background: var(--surface-hover);
+  color: var(--text-primary);
+}
+
+.sidebar-mode-switch {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  padding: 3px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+  background: var(--app-panel);
+}
+
+.sidebar-mode-option {
+  height: 26px;
+  border: none;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.sidebar-mode-option-active {
+  background: var(--app-panel-raised);
+  color: var(--text-primary);
+  box-shadow: inset 0 0 0 1px var(--border-faint);
+}
+
+.sidebar-navigation {
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: 1px;
 }
 
 .sidebar-link {
   display: flex;
   align-items: center;
   gap: 10px;
-  padding: 9px 10px;
+  height: 32px;
+  padding: 0 8px;
+  border: none;
   border-radius: var(--radius-small);
+  background: transparent;
   color: var(--text-secondary);
   font-size: 14px;
-  transition:
-    background-color var(--motion-duration-hover) var(--motion-ease-out),
-    color var(--motion-duration-hover) var(--motion-ease-out);
+  text-align: left;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color var(--motion-duration-hover) var(--motion-ease-out);
 }
 
 .sidebar-link:hover {
@@ -53,44 +106,177 @@
 
 .sidebar-link-label {
   flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .sidebar-link-badge {
-  min-width: 20px;
-  padding: 1px 6px;
+  min-width: 18px;
+  padding: 0 5px;
   border-radius: var(--radius-pill);
   background: var(--accent-signal-soft);
   color: var(--accent-signal);
   font-family: var(--font-mono);
   font-size: 11px;
+  line-height: 18px;
   text-align: center;
 }
 
+.sidebar-recents {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+}
+
+.sidebar-recents-header {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 2px 0 8px;
+}
+
+.sidebar-recents-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: var(--tracking-eyebrow);
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.sidebar-recents-list {
+  margin: 4px 0 0;
+  padding: 0;
+  list-style: none;
+  overflow-y: auto;
+}
+
+.sidebar-recent-item {
+  width: 100%;
+  height: 30px;
+  padding: 0 8px;
+  border: none;
+  border-radius: var(--radius-small);
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 13px;
+  text-align: left;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  cursor: pointer;
+}
+
+.sidebar-recent-item:hover {
+  background: var(--surface-hover);
+  color: var(--text-primary);
+}
+
 .sidebar-footer {
-  margin-top: auto;
-  padding: 14px 10px 4px;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  padding-top: 10px;
   border-top: 1px solid var(--border-faint);
 }
 
-.sidebar-footer .text-eyebrow {
-  margin: 0 0 4px;
+.sidebar-footer-anchor {
+  position: relative;
 }
 
-.sidebar-footer-value {
-  margin: 0;
-  font-size: 13px;
-  color: var(--text-secondary);
+.sidebar-footer-button {
+  width: 100%;
+}
+
+.sidebar-account-button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  height: 40px;
+  margin-top: 6px;
+  padding: 0 6px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--text-primary);
+  cursor: pointer;
+}
+
+.sidebar-account-button:hover,
+.sidebar-account-button[aria-expanded="true"] {
+  border-color: var(--border-subtle);
+  background: var(--app-panel);
+}
+
+.sidebar-account-avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-subtle);
+  font-size: 12px;
+}
+
+.sidebar-account-name {
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+.sidebar-account-plan {
+  color: var(--text-muted);
+  font-size: 12px;
+}
+
+.progress-ring-track,
+.progress-ring-fill {
+  fill: none;
+  stroke-width: 1.6;
+}
+
+.progress-ring-track {
+  stroke: var(--border-strong);
+}
+
+.progress-ring-fill {
+  stroke: var(--status-positive);
+  stroke-linecap: round;
+}
+
+.app-shell-collapsed .sidebar-link-label,
+.app-shell-collapsed .sidebar-link-badge,
+.app-shell-collapsed .sidebar-mode-switch,
+.app-shell-collapsed .sidebar-recents,
+.app-shell-collapsed .sidebar-account-name,
+.app-shell-collapsed .sidebar-account-plan,
+.app-shell-collapsed .progress-ring {
+  display: none;
+}
+
+.app-shell-collapsed .sidebar-brand-row {
+  flex-direction: column;
+  gap: 8px;
+}
+
+.app-shell-collapsed .sidebar-brand-actions {
+  flex-direction: column;
+}
+
+.app-shell-collapsed .sidebar-footer {
+  margin-top: auto;
 }
 
 @media (max-width: 900px) {
-  .sidebar {
-    position: static;
-    height: auto;
-    border-right: none;
-    border-bottom: 1px solid var(--border-faint);
-  }
-
-  .sidebar-footer {
+  .sidebar-recents {
     display: none;
   }
 }
