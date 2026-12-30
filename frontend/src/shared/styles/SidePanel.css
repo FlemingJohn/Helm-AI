@@ -58,3 +58,10 @@
   flex-shrink: 0;
   min-width: 0;
 }
+
+@media (max-width: 1100px) {
+  .side-panel-inline {
+    position: static;
+    max-height: 80vh;
+  }
+}
