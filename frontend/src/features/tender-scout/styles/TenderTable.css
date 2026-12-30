@@ -1,0 +1,121 @@
+.tender-table-frame {
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+  overflow-x: auto;
+}
+
+.tender-table {
+  width: 100%;
+  font-size: 14px;
+}
+
+.tender-table th {
+  height: 40px;
+  padding: 0 14px;
+  border-bottom: 1px solid var(--border-subtle);
+  background: var(--app-panel-raised);
+  color: var(--text-muted);
+  font-size: 13px;
+  font-weight: var(--font-weight-regular);
+  text-align: left;
+  white-space: nowrap;
+}
+
+.tender-row {
+  cursor: pointer;
+}
+
+.tender-row td {
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--border-faint);
+  vertical-align: middle;
+}
+
+.tender-row:last-child td {
+  border-bottom: none;
+}
+
+.tender-row:hover {
+  background: var(--app-row-hover);
+}
+
+.tender-row-selected {
+  background: var(--surface-hover);
+}
+
+.tender-row-title {
+  margin: 0;
+}
+
+.tender-row-buyer {
+  margin: 3px 0 0;
+  color: var(--text-muted);
+  font-size: 13px;
+}
+
+.tender-row-muted {
+  color: var(--text-secondary);
+  font-size: 13px;
+}
+
+.tender-row-number,
+.tender-row-closes {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.tender-row-closes-soon {
+  color: var(--status-warning);
+}
+
+.fit-score {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.fit-score-meter {
+  width: 64px;
+  height: 4px;
+  appearance: none;
+  border: none;
+  border-radius: var(--radius-pill);
+  background: var(--surface-glass);
+}
+
+.fit-score-meter::-webkit-meter-bar {
+  height: 4px;
+  border: none;
+  border-radius: var(--radius-pill);
+  background: var(--surface-glass);
+}
+
+.fit-score-meter::-webkit-meter-optimum-value,
+.fit-score-meter::-webkit-meter-suboptimum-value,
+.fit-score-meter::-webkit-meter-even-less-good-value {
+  border-radius: var(--radius-pill);
+  background: currentColor;
+}
+
+.fit-score-meter::-moz-meter-bar {
+  border-radius: var(--radius-pill);
+  background: currentColor;
+}
+
+.fit-score-value {
+  font-family: var(--font-mono);
+  font-size: 13px;
+}
+
+.fit-score-strong {
+  color: var(--status-positive);
+}
+
+.fit-score-fair {
+  color: var(--status-warning);
+}
+
+.fit-score-weak {
+  color: var(--text-muted);
+}
