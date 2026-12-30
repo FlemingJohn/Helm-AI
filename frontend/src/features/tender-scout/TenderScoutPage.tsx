@@ -1,6 +1,7 @@
 import { Button } from "../../shared/components/Button/Button";
 import { FilterChips } from "../../shared/components/FilterChips/FilterChips";
 import { PageFrame } from "../../shared/components/PageFrame/PageFrame";
+import { PageToolbar } from "../../shared/components/PageToolbar/PageToolbar";
 import { SearchField } from "../../shared/components/SearchField/SearchField";
 import { TenderDrawer } from "./components/TenderDrawer/TenderDrawer";
 import { TenderTable } from "./components/TenderTable/TenderTable";
@@ -25,13 +26,10 @@ export const TenderScoutPage = () => {
 
   return (
     <PageFrame title="Tender Scout" actions={<Button variant="glass">Manage portals</Button>}>
-      <div className="tender-scout-toolbar">
-        <p className="tender-scout-note">Read from 2 portals at 7 AM today and scored against your past projects.</p>
-        <div className="tender-scout-filters">
-          <SearchField label="Search tenders" value={searchText} onChange={setSearchText} />
-          <FilterChips label="Filter tenders by status" options={statusOptions} selectedValue={selectedStatus} onSelect={setSelectedStatus} />
-        </div>
-      </div>
+      <PageToolbar note="Read from 2 portals at 7 AM today and scored against your past projects.">
+        <SearchField label="Search tenders" value={searchText} onChange={setSearchText} />
+        <FilterChips label="Filter tenders by status" options={statusOptions} selectedValue={selectedStatus} onSelect={setSelectedStatus} />
+      </PageToolbar>
       <div className={selectedTender ? "tender-scout-layout tender-scout-layout-open" : "tender-scout-layout"}>
         <TenderTable tenders={visibleTenders} selectedTenderId={selectedTenderId} today={today} onSelectTender={setSelectedTenderId} />
         {selectedTender ? <TenderDrawer tender={selectedTender} today={today} onClose={closeTender} /> : null}
