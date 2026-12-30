@@ -1,0 +1,41 @@
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-faint);
+  background: var(--surface-hover);
+  color: var(--text-secondary);
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.status-badge-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: var(--radius-pill);
+  background: currentColor;
+}
+
+.status-badge-positive {
+  color: var(--status-positive);
+}
+
+.status-badge-warning {
+  color: var(--status-warning);
+}
+
+.status-badge-negative {
+  color: var(--status-negative);
+}
+
+.status-badge-signal {
+  color: var(--accent-signal);
+  background: var(--accent-signal-soft);
+  border-color: rgba(255, 90, 31, 0.3);
+}
+
+.status-badge-signal .status-badge-dot {
+  animation: pulse-dot 1.6s var(--motion-ease-in-out) infinite;
+}
