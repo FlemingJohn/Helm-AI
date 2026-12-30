@@ -3,6 +3,9 @@
 }
 
 .finding-list-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
   font-weight: var(--font-weight-medium);
 }
 
