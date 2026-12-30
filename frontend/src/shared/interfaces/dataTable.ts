@@ -1,5 +1,4 @@
 import type { ReactNode } from "react";
-import type { StatusTone } from "./statusBadge";
 
 export type DataTableCellKind = "text" | "muted" | "number";
 
@@ -22,7 +21,6 @@ export interface DataTableProps<RowType> {
   getRowId: (row: RowType) => string;
   selectedRowId?: string;
   onRowClick?: (row: RowType) => void;
-  getRowTone?: (row: RowType) => StatusTone;
   emptyMessage?: string;
   isLoading?: boolean;
   isPaginated?: boolean;
