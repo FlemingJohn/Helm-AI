@@ -28,49 +28,6 @@
   gap: 2px;
 }
 
-.sidebar-icon-button {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 28px;
-  height: 28px;
-  border: none;
-  border-radius: var(--radius-small);
-  background: transparent;
-  color: var(--text-secondary);
-  cursor: pointer;
-}
-
-.sidebar-icon-button:hover {
-  background: var(--surface-hover);
-  color: var(--text-primary);
-}
-
-.sidebar-mode-switch {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  padding: 3px;
-  border: 1px solid var(--border-subtle);
-  border-radius: 10px;
-  background: var(--app-panel);
-}
-
-.sidebar-mode-option {
-  height: 26px;
-  border: none;
-  border-radius: 7px;
-  background: transparent;
-  color: var(--text-secondary);
-  font-size: 13px;
-  cursor: pointer;
-}
-
-.sidebar-mode-option-active {
-  background: var(--app-panel-raised);
-  color: var(--text-primary);
-  box-shadow: inset 0 0 0 1px var(--border-faint);
-}
-
 .sidebar-navigation {
   display: flex;
   flex-direction: column;
@@ -214,17 +171,6 @@
 .sidebar-account-button[aria-expanded="true"] {
   border-color: var(--border-subtle);
   background: var(--app-panel);
-}
-
-.sidebar-account-avatar {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 26px;
-  height: 26px;
-  border-radius: var(--radius-pill);
-  border: 1px solid var(--border-subtle);
-  font-size: 12px;
 }
 
 .sidebar-account-name {
