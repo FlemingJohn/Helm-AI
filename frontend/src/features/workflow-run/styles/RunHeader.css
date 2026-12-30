@@ -1,0 +1,28 @@
+.run-header {
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--border-faint);
+}
+
+.run-header-title {
+  margin: 0;
+  font-size: 24px;
+  font-weight: var(--font-weight-regular);
+  letter-spacing: var(--tracking-title);
+}
+
+.run-header-metrics {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 18px;
+}
+
+.run-metric .text-eyebrow {
+  margin: 0;
+}
+
+.run-metric-value {
+  margin: 6px 0 0;
+  font-family: var(--font-mono);
+  font-size: 14px;
+}
