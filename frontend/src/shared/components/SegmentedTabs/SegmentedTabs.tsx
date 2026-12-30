@@ -1,8 +1,8 @@
 import type { SegmentedTabsProps } from "../../interfaces/pageFrame";
 import "../../styles/SegmentedTabs.css";
 
-export const SegmentedTabs = <ValueType extends string>({ label, options, selectedValue, onSelect }: SegmentedTabsProps<ValueType>) => (
-  <div className="segmented-tabs" role="tablist" aria-label={label}>
+export const SegmentedTabs = <ValueType extends string>({ label, isStretched = false, options, selectedValue, onSelect }: SegmentedTabsProps<ValueType>) => (
+  <div className={isStretched ? "segmented-tabs segmented-tabs-stretched" : "segmented-tabs"} role="tablist" aria-label={label}>
     {options.map((option) => {
       const isSelected = option.value === selectedValue;
       return (
