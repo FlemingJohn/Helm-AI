@@ -1,16 +1,3 @@
-.finding-list-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 14px;
-}
-
-.finding-list-title {
-  margin: 0;
-  font-size: 15px;
-  font-weight: var(--font-weight-medium);
-}
-
 .finding-list-items {
   display: flex;
   flex-direction: column;
@@ -56,18 +43,4 @@
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 16px;
   margin-top: 16px;
-}
-
-.finding-card-values .text-eyebrow {
-  margin: 0;
-}
-
-.finding-card-value {
-  margin: 6px 0 0;
-  font-family: var(--font-mono);
-  font-size: 14px;
-}
-
-.finding-card-failing .finding-card-actual {
-  color: var(--status-negative);
 }
