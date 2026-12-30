@@ -69,17 +69,6 @@
   border-bottom: 1px solid var(--border-faint);
 }
 
-.flow-node-card-icon {
-  display: inline-flex;
-  flex-shrink: 0;
-  align-items: center;
-  justify-content: center;
-  width: 30px;
-  height: 30px;
-  border: 1px solid var(--border-subtle);
-  border-radius: 7px;
-}
-
 .flow-node-card-titles {
   display: flex;
   flex-direction: column;
@@ -95,30 +84,6 @@
   overflow: hidden;
   color: var(--text-muted);
   font-size: 12px;
-  white-space: nowrap;
-  text-overflow: ellipsis;
-}
-
-.flow-node-card-details {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-
-.flow-node-card-detail {
-  display: flex;
-  justify-content: space-between;
-  gap: 12px;
-  font-size: 12px;
-}
-
-.flow-node-card-term {
-  color: var(--text-muted);
-}
-
-.flow-node-card-value {
-  overflow: hidden;
-  font-weight: var(--font-weight-medium);
   white-space: nowrap;
   text-overflow: ellipsis;
 }
