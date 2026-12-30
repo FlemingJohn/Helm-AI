@@ -1,4 +1,4 @@
-import type { MaterialPriceSheet, Quotation, QuotationLineItem } from "../../../shared/types/quotation";
+import type { MaterialPriceSheet, Quotation, QuotationEnquiry, QuotationLineItem } from "../../../shared/types/quotation";
 import type { Vessel } from "../../../shared/types/vessel";
 
 export interface PricedLineItem extends QuotationLineItem {
@@ -27,4 +27,14 @@ export interface PricingPanelProps {
   marginInRupees: number;
   totalInRupees: number;
   onMarginChange: (marginPercent: number) => void;
+}
+
+export interface EnquirySourceProps {
+  enquiry: QuotationEnquiry;
+  workItemCount: number;
+}
+
+export interface ApprovalPanelProps {
+  approver: string;
+  totalInRupees: number;
 }
