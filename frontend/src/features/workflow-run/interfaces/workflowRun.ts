@@ -9,12 +9,6 @@ export interface RunsTableProps {
   onSelectRun: (runId: string) => void;
 }
 
-export interface RunsTableRowProps {
-  run: WorkflowRun;
-  isSelected: boolean;
-  onSelect: () => void;
-}
-
 export interface RunDetailProps {
   run: WorkflowRun;
   completedStepCount: number;
