@@ -39,6 +39,7 @@ export const useHullRuleCheck = (checkId: string) => {
   const numberedFindings = useMemo(() => sortFindings(complianceCheck?.findings ?? []), [complianceCheck]);
   const [selectedFindingId, setSelectedFindingId] = useState(numberedFindings[0]?.id ?? "");
 
+
   const findingCounts = useMemo<FindingCounts>(() => {
     const failingFindings = numberedFindings.filter((finding) => !finding.isPassing);
     return {
@@ -67,7 +68,6 @@ export const useHullRuleCheck = (checkId: string) => {
     status,
     vessel,
     findingCounts,
-    numberedFindings,
     failingFindings: visibleFindings.filter((finding) => !finding.isPassing),
     passingFindings: visibleFindings.filter((finding) => finding.isPassing),
     filterOptions,
