@@ -1,0 +1,27 @@
+.avatar {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-pill);
+  color: var(--text-primary);
+}
+
+.avatar-small {
+  width: 26px;
+  height: 26px;
+  font-size: 11px;
+}
+
+.avatar-medium {
+  width: 32px;
+  height: 32px;
+  font-size: 12px;
+}
+
+.avatar-large {
+  width: 60px;
+  height: 60px;
+  font-size: 16px;
+}
