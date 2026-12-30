@@ -2,6 +2,7 @@
   display: inline-flex;
   flex-shrink: 0;
   align-items: center;
+  gap: 5px;
   padding: 2px 8px;
   border: 1px solid transparent;
   border-radius: 6px;
@@ -22,4 +23,19 @@
 .tag-warning {
   background: rgba(232, 176, 74, 0.14);
   color: var(--status-warning);
+}
+
+.tag-positive {
+  background: rgba(95, 191, 143, 0.14);
+  color: var(--status-positive);
+}
+
+.tag-negative {
+  background: rgba(255, 107, 90, 0.14);
+  color: var(--status-negative);
+}
+
+.tag-signal {
+  background: var(--accent-signal-soft);
+  color: var(--accent-signal);
 }
