@@ -1,23 +1,14 @@
 import type { NavigationMenuPanelProps } from "../../interfaces/navigation";
+import { AgentsMenu } from "./AgentsMenu";
+import { PlatformMenu } from "./PlatformMenu";
+import { ResourcesMenu } from "./ResourcesMenu";
+import { WhyHelmMenu } from "./WhyHelmMenu";
 
-export const NavigationMenuPanel = ({ entry, onSelectTarget }: NavigationMenuPanelProps) => (
+export const NavigationMenuPanel = ({ menu, onSelectTarget }: NavigationMenuPanelProps) => (
   <div className="navigation-menu-panel" role="menu">
-    <div className="navigation-menu-panel-inner">
-      <p className="text-eyebrow navigation-menu-panel-label">{entry.label}</p>
-      <div className="navigation-menu-panel-items">
-        {entry.menuItems?.map((menuItem) => (
-          <button
-            key={menuItem.title}
-            type="button"
-            role="menuitem"
-            className="navigation-menu-item"
-            onClick={() => onSelectTarget(menuItem.targetId)}
-          >
-            <span className="navigation-menu-item-title">{menuItem.title}</span>
-            <span className="navigation-menu-item-description">{menuItem.description}</span>
-          </button>
-        ))}
-      </div>
-    </div>
+    {menu.layout === "platform" ? <PlatformMenu menu={menu} onSelectTarget={onSelectTarget} /> : null}
+    {menu.layout === "agents" ? <AgentsMenu menu={menu} onSelectTarget={onSelectTarget} /> : null}
+    {menu.layout === "why" ? <WhyHelmMenu menu={menu} onSelectTarget={onSelectTarget} /> : null}
+    {menu.layout === "resources" ? <ResourcesMenu menu={menu} onSelectTarget={onSelectTarget} /> : null}
   </div>
 );
