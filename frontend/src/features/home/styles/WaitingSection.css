@@ -1,0 +1,71 @@
+.waiting-section {
+  margin-bottom: 34px;
+}
+
+.waiting-section-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.waiting-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+  color: var(--text-secondary);
+  transition: border-color var(--motion-duration-hover) var(--motion-ease-out);
+}
+
+.waiting-card:hover {
+  border-color: var(--border-strong);
+}
+
+.waiting-card-icon {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 9px;
+  color: var(--text-primary);
+}
+
+.waiting-card-text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.waiting-card-kind {
+  color: var(--accent-signal);
+  font-size: 12px;
+}
+
+.waiting-card-kind-live {
+  color: var(--status-positive);
+}
+
+.waiting-card-title {
+  overflow: hidden;
+  color: var(--text-primary);
+  font-size: 14px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.waiting-card-detail {
+  color: var(--text-muted);
+  font-size: 12px;
+}
+
+@media (max-width: 1100px) {
+  .waiting-section-grid {
+    grid-template-columns: 1fr;
+  }
+}
