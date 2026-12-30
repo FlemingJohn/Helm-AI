@@ -1,0 +1,69 @@
+.stage-track {
+  display: flex;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.stage-track-item {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.stage-track-item::after {
+  content: "";
+  position: absolute;
+  top: 8px;
+  left: 22px;
+  right: 6px;
+  height: 2px;
+  border-radius: var(--radius-pill);
+  background: var(--border-subtle);
+}
+
+.stage-track-item:last-child::after {
+  display: none;
+}
+
+.stage-track-item-done::after {
+  background: var(--status-positive);
+}
+
+.stage-track-dot {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-pill);
+  background: var(--app-panel-raised);
+  color: var(--surface-base);
+}
+
+.stage-track-item-done .stage-track-dot {
+  border-color: var(--status-positive);
+  background: var(--status-positive);
+}
+
+.stage-track-item-current .stage-track-dot {
+  border-color: var(--accent-signal);
+  box-shadow: 0 0 0 4px var(--accent-signal-soft);
+}
+
+.stage-track-label {
+  overflow: hidden;
+  color: var(--text-muted);
+  font-size: 12px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.stage-track-item-done .stage-track-label,
+.stage-track-item-current .stage-track-label {
+  color: var(--text-primary);
+}
