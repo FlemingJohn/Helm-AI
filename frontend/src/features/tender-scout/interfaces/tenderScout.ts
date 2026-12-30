@@ -10,13 +10,6 @@ export interface TenderTableProps {
   onSelectTender: (tenderId: string) => void;
 }
 
-export interface TenderRowProps {
-  tender: Tender;
-  isSelected: boolean;
-  today: Date;
-  onSelect: () => void;
-}
-
 export interface FitScoreProps {
   score: number;
 }
