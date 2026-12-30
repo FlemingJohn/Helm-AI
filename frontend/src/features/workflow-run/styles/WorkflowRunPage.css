@@ -1,0 +1,19 @@
+.workflow-run-page-columns {
+  display: grid;
+  grid-template-columns: 240px minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+
+.workflow-run-page-detail {
+  padding: 24px;
+  border-radius: var(--radius-large);
+  border: 1px solid var(--border-faint);
+  background: var(--surface-raised);
+}
+
+@media (max-width: 900px) {
+  .workflow-run-page-columns {
+    grid-template-columns: 1fr;
+  }
+}
