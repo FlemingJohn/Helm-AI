@@ -1,0 +1,38 @@
+.tender-scout-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.tender-scout-note {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 14px;
+}
+
+.tender-scout-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.tender-scout-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+
+.tender-scout-layout-open {
+  grid-template-columns: minmax(0, 1fr) 340px;
+}
+
+@media (max-width: 1100px) {
+  .tender-scout-layout-open {
+    grid-template-columns: 1fr;
+  }
+}
