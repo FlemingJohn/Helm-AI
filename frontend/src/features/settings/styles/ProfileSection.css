@@ -20,15 +20,8 @@
   border-bottom: 1px solid var(--border-faint);
 }
 
-.profile-section-avatar {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 60px;
-  height: 60px;
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-pill);
-  font-size: 16px;
+.profile-section-names {
+  flex: 1;
 }
 
 .profile-section-name {
@@ -40,35 +33,4 @@
   display: block;
   color: var(--text-secondary);
   font-size: 13px;
-}
-
-.profile-section-role {
-  margin-left: auto;
-  padding: 2px 8px;
-  border-radius: 6px;
-  background: var(--surface-glass);
-  font-size: 12px;
-}
-
-.profile-section-facts {
-  margin: 0;
-}
-
-.profile-section-facts div {
-  display: grid;
-  grid-template-columns: 200px 1fr;
-  padding: 14px 20px;
-  font-size: 14px;
-}
-
-.profile-section-facts div + div {
-  border-top: 1px solid var(--border-faint);
-}
-
-.profile-section-facts dt {
-  color: var(--text-muted);
-}
-
-.profile-section-facts dd {
-  margin: 0;
 }
