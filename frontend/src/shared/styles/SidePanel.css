@@ -9,6 +9,13 @@
   animation: popover-enter 160ms var(--motion-ease-out);
 }
 
+.side-panel-inline {
+  position: sticky;
+  top: 0;
+  max-height: calc(100vh - 150px);
+  overflow-y: auto;
+}
+
 .side-panel-floating {
   position: absolute;
   top: 12px;
@@ -33,4 +40,8 @@
   gap: 6px;
   color: var(--text-secondary);
   font-size: 13px;
+}
+
+.side-panel-inline > * {
+  flex-shrink: 0;
 }
