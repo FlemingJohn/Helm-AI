@@ -57,19 +57,6 @@
   background: var(--surface-hover);
 }
 
-.check-setup-radio {
-  flex-shrink: 0;
-  width: 14px;
-  height: 14px;
-  margin-top: 2px;
-  border: 1px solid var(--border-strong);
-  border-radius: var(--radius-pill);
-}
-
-.check-setup-rule-book-selected .check-setup-radio {
-  border: 4px solid var(--text-primary);
-}
-
 .check-setup-rule-book-title {
   display: block;
   font-size: 13px;
