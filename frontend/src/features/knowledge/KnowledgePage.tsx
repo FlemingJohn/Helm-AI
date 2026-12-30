@@ -7,17 +7,21 @@ import { SearchField } from "../../shared/components/SearchField/SearchField";
 import { SettingGroup } from "../../shared/components/SettingGroup/SettingGroup";
 import { SettingRow } from "../../shared/components/SettingRow/SettingRow";
 import { ToggleSwitch } from "../../shared/components/ToggleSwitch/ToggleSwitch";
+import { useSimulatedLoading } from "../../shared/hooks/useSimulatedLoading";
 import { useToggle } from "../../shared/hooks/useToggle";
 import { KnowledgeTable } from "./components/KnowledgeTable/KnowledgeTable";
+import "./styles/KnowledgePage.css";
 import { useKnowledgeFilters } from "./hooks/useKnowledgeFilters";
 
 export const KnowledgePage = () => {
   const readBeforeAnswering = useToggle(true);
   const { kindOptions, selectedKind, searchText, visibleDocuments, setSelectedKind, setSearchText } = useKnowledgeFilters();
+  const isLoading = useSimulatedLoading();
 
   return (
     <PageFrame
       title="Knowledge"
+      description="Rule books, rate sheets, past quotes and drawing standards that agents read before they answer, so their work matches how your team does it."
       actions={
         <Button variant="solid">
           <StudioIcon name="upload" />
@@ -25,6 +29,7 @@ export const KnowledgePage = () => {
         </Button>
       }
     >
+      <div className="knowledge-page">
       <SettingGroup>
         <SettingRow
           title="Read before answering"
@@ -35,7 +40,8 @@ export const KnowledgePage = () => {
       <PageToolbar leading={<FilterChips label="Filter documents by kind" options={kindOptions} selectedValue={selectedKind} onSelect={setSelectedKind} />}>
         <SearchField label="Search documents" value={searchText} onChange={setSearchText} />
       </PageToolbar>
-      <KnowledgeTable documents={visibleDocuments} />
+      <KnowledgeTable documents={visibleDocuments} isLoading={isLoading} />
+      </div>
     </PageFrame>
   );
 };
