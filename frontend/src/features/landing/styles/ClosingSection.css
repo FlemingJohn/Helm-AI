@@ -1,0 +1,40 @@
+.closing-section {
+  position: relative;
+  padding: 144px 32px;
+  overflow: hidden;
+  text-align: center;
+}
+
+.closing-section-glow {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(40% 60% at 50% 100%, rgba(107, 35, 50, 0.75), transparent 70%),
+    radial-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+  background-size: auto, 16px 16px;
+}
+
+.closing-section-content {
+  position: relative;
+}
+
+.closing-section-title {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  font-size: var(--text-statement);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--line-height-title);
+  letter-spacing: var(--tracking-title);
+}
+
+.closing-section-title-muted {
+  color: var(--text-muted);
+}
+
+.closing-section-actions {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 36px;
+}
