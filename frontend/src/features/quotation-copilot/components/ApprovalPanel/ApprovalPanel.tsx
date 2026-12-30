@@ -1,26 +1,28 @@
 import { Card } from "../../../../shared/components/Card/Card";
-import { StudioIcon } from "../../../../shared/components/Icons/StudioIcon";
+import { StepTimeline } from "../../../../shared/components/StepTimeline/StepTimeline";
 import { formatRupees } from "../../../../shared/formatters/formatRupees";
+import type { StepTimelineItem } from "../../../../shared/interfaces/stepTimeline";
 import type { ApprovalPanelProps } from "../../interfaces/quotation";
-import "../../styles/ApprovalPanel.css";
 
-export const ApprovalPanel = ({ approver, totalInRupees }: ApprovalPanelProps) => (
-  <Card eyebrow="Approval" title="Before it goes out">
-    <ol className="approval-panel-steps">
-      <li className="approval-panel-step">
-        <StudioIcon name="shield" size={14} />
-        <span>
-          {approver} approves {formatRupees(totalInRupees)}
-        </span>
-      </li>
-      <li className="approval-panel-step">
-        <StudioIcon name="mail" size={14} />
-        <span>Quote PDF goes to the sender of the enquiry</span>
-      </li>
-      <li className="approval-panel-step">
-        <StudioIcon name="history" size={14} />
-        <span>Every change is kept as a new version</span>
-      </li>
-    </ol>
-  </Card>
-);
+export const ApprovalPanel = ({ approver, senderName, status, totalInRupees }: ApprovalPanelProps) => {
+  const isWaiting = status === "waiting_for_approval";
+  const items: StepTimelineItem[] = [
+    { id: "priced", iconName: "agent", iconTone: "agent", state: "done", title: "Priced by the costing agent", meta: "From the December rate sheet" },
+    {
+      id: "approve",
+      iconName: "shield",
+      iconTone: "approval",
+      state: isWaiting ? "current" : "upcoming",
+      title: `${approver} approves`,
+      meta: isWaiting ? `Waiting on ${formatRupees(totalInRupees)}` : "After you send it for approval",
+    },
+    { id: "send", iconName: "mail", iconTone: "action", state: "upcoming", title: "Quote PDF goes to the client", meta: senderName },
+    { id: "version", iconName: "history", state: "upcoming", title: "Every change is kept as a version", meta: "So you can compare drafts later" },
+  ];
+
+  return (
+    <Card eyebrow="Approval" title="Before it goes out" iconName="shield" iconTone="approval">
+      <StepTimeline label="Approval steps" items={items} />
+    </Card>
+  );
+};
