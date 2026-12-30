@@ -36,19 +36,6 @@
   padding: 8px 14px 12px;
 }
 
-.composer-attach {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 28px;
-  height: 28px;
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-small);
-  background: transparent;
-  color: var(--text-primary);
-  cursor: pointer;
-}
-
 .composer-credits {
   margin-left: 14px;
   color: var(--text-primary);
