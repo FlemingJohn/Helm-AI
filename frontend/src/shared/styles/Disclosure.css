@@ -1,0 +1,31 @@
+.disclosure + .disclosure {
+  margin-top: 10px;
+}
+
+.disclosure-summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 2px;
+  color: var(--text-secondary);
+  font-size: 13px;
+  list-style: none;
+  cursor: pointer;
+}
+
+.disclosure-summary::-webkit-details-marker {
+  display: none;
+}
+
+.disclosure-chevron {
+  display: inline-flex;
+  transition: transform var(--motion-duration-hover) var(--motion-ease-out);
+}
+
+.disclosure[open] .disclosure-chevron {
+  transform: rotate(90deg);
+}
+
+.disclosure-content {
+  margin-top: 8px;
+}
