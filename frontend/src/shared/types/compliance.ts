@@ -2,11 +2,6 @@ import type { ApprovalStatus } from "./approval";
 
 export type FindingSeverity = "critical" | "major" | "minor";
 
-export interface DrawingPoint {
-  x: number;
-  y: number;
-}
-
 export interface ComplianceFinding {
   id: string;
   itemChecked: string;
@@ -16,7 +11,6 @@ export interface ComplianceFinding {
   isPassing: boolean;
   severity: FindingSeverity;
   suggestion: string;
-  drawingPoint: DrawingPoint;
 }
 
 export interface ComplianceCheck {
