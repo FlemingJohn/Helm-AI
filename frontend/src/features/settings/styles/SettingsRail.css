@@ -14,18 +14,6 @@
   border-bottom: 1px solid var(--border-faint);
 }
 
-.settings-rail-avatar {
-  display: inline-flex;
-  flex-shrink: 0;
-  align-items: center;
-  justify-content: center;
-  width: 32px;
-  height: 32px;
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-pill);
-  font-size: 12px;
-}
-
 .settings-rail-name {
   display: block;
   font-size: 14px;
@@ -35,27 +23,6 @@
   display: block;
   color: var(--text-muted);
   font-size: 12px;
-}
-
-.settings-rail-search {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  height: 32px;
-  padding: 0 10px;
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-small);
-  color: var(--text-muted);
-}
-
-.settings-rail-search-input {
-  flex: 1;
-  min-width: 0;
-  border: none;
-  background: transparent;
-  color: var(--text-primary);
-  font-size: 13px;
-  outline: none;
 }
 
 .settings-rail-navigation {
@@ -130,4 +97,8 @@
   border-radius: var(--radius-small);
   background: var(--surface-glass);
   font-size: 13px;
+}
+
+.settings-rail .search-field {
+  width: 100%;
 }
