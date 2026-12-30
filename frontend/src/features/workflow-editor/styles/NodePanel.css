@@ -1,50 +1,3 @@
-.node-panel {
-  position: absolute;
-  top: 12px;
-  right: 12px;
-  bottom: 64px;
-  z-index: 10;
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-  width: 340px;
-  padding: 14px;
-  border: 1px solid var(--border-subtle);
-  border-radius: 12px;
-  background: var(--app-panel-raised);
-  box-shadow: var(--shadow-card);
-  overflow-y: auto;
-  animation: popover-enter 160ms var(--motion-ease-out);
-}
-
-.node-panel-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-
-.node-panel-kind {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  color: var(--text-secondary);
-  font-size: 13px;
-}
-
-.node-panel-close {
-  display: inline-flex;
-  padding: 4px;
-  border: none;
-  border-radius: 6px;
-  background: transparent;
-  color: var(--text-secondary);
-  cursor: pointer;
-}
-
-.node-panel-close:hover {
-  background: var(--surface-hover);
-}
-
 .node-panel-identity {
   display: flex;
   align-items: center;
@@ -52,17 +5,6 @@
   padding: 12px;
   border: 1px solid var(--border-subtle);
   border-radius: 10px;
-}
-
-.node-panel-icon {
-  display: inline-flex;
-  flex-shrink: 0;
-  align-items: center;
-  justify-content: center;
-  width: 32px;
-  height: 32px;
-  border: 1px solid var(--border-subtle);
-  border-radius: 8px;
 }
 
 .node-panel-title {
@@ -89,12 +31,6 @@
 .node-panel-field {
   display: flex;
   flex-direction: column;
-  gap: 8px;
-}
-
-.node-panel-label {
-  color: var(--text-secondary);
-  font-size: 13px;
 }
 
 .node-panel-textarea {
@@ -107,35 +43,6 @@
   font-size: 13px;
   line-height: 1.5;
   resize: vertical;
-}
-
-.node-panel-details {
-  display: flex;
-  flex-direction: column;
-  margin: 0;
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-small);
-}
-
-.node-panel-detail {
-  display: flex;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 9px 12px;
-  font-size: 13px;
-}
-
-.node-panel-detail + .node-panel-detail {
-  border-top: 1px solid var(--border-faint);
-}
-
-.node-panel-detail dt {
-  color: var(--text-muted);
-}
-
-.node-panel-detail dd {
-  margin: 0;
-  text-align: right;
 }
 
 .node-panel-footer {
