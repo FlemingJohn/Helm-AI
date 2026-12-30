@@ -1,0 +1,124 @@
+.flow-node-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 250px;
+  padding: 10px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+  background: var(--app-panel);
+  color: var(--text-primary);
+  text-align: left;
+  cursor: pointer;
+  transition: border-color var(--motion-duration-hover) var(--motion-ease-out);
+}
+
+.flow-node-card:hover {
+  border-color: var(--border-strong);
+}
+
+.flow-node-card-selected {
+  border-color: var(--text-secondary);
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.06);
+}
+
+.flow-node-card-kind {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 2px;
+  color: var(--text-secondary);
+  font-size: 13px;
+}
+
+.flow-node-card-trigger .flow-node-card-kind svg {
+  color: #5b8cff;
+}
+
+.flow-node-card-agent .flow-node-card-kind svg {
+  color: #a58bff;
+}
+
+.flow-node-card-action .flow-node-card-kind svg {
+  color: #4fc3b0;
+}
+
+.flow-node-card-approval .flow-node-card-kind svg {
+  color: var(--status-warning);
+}
+
+.flow-node-card-condition .flow-node-card-kind svg {
+  color: var(--accent-signal);
+}
+
+.flow-node-card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 9px;
+  background: var(--app-panel-raised);
+}
+
+.flow-node-card-heading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border-faint);
+}
+
+.flow-node-card-icon {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 7px;
+}
+
+.flow-node-card-titles {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.flow-node-card-title {
+  font-size: 14px;
+  font-weight: var(--font-weight-medium);
+}
+
+.flow-node-card-subtitle {
+  overflow: hidden;
+  color: var(--text-muted);
+  font-size: 12px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.flow-node-card-details {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.flow-node-card-detail {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 12px;
+}
+
+.flow-node-card-term {
+  color: var(--text-muted);
+}
+
+.flow-node-card-value {
+  overflow: hidden;
+  font-weight: var(--font-weight-medium);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
