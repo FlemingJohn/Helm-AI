@@ -1,27 +1,19 @@
 import { Button } from "../../../../shared/components/Button/Button";
-import { StudioIcon } from "../../../../shared/components/Icons/StudioIcon";
-import type { NodePanelProps } from "../../interfaces/workflowEditor";
+import { DetailList } from "../../../../shared/components/DetailList/DetailList";
+import { IconTile } from "../../../../shared/components/IconTile/IconTile";
+import { SectionHeading } from "../../../../shared/components/SectionHeading/SectionHeading";
+import { SidePanel } from "../../../../shared/components/SidePanel/SidePanel";
 import { flowNodeKindStyles } from "../../content/flowNodeKindStyles";
+import type { NodePanelProps } from "../../interfaces/workflowEditor";
 import "../../styles/NodePanel.css";
 
 export const NodePanel = ({ node, onClose }: NodePanelProps) => {
   const kindStyle = flowNodeKindStyles[node.kind];
 
   return (
-    <aside className="node-panel" aria-label={`${kindStyle.label} settings`}>
-      <header className="node-panel-header">
-        <span className="node-panel-kind">
-          <StudioIcon name={kindStyle.iconName} size={14} />
-          {kindStyle.label}
-        </span>
-        <button type="button" className="node-panel-close" aria-label="Close" onClick={onClose}>
-          <StudioIcon name="close" />
-        </button>
-      </header>
+    <SidePanel label={`${kindStyle.label} settings`} eyebrow={kindStyle.label} eyebrowIconName={kindStyle.iconName} onClose={onClose} placement="floating">
       <div className="node-panel-identity">
-        <span className="node-panel-icon">
-          <StudioIcon name={node.iconName} />
-        </span>
+        <IconTile iconName={node.iconName} />
         <span>
           <span className="node-panel-title">{node.title}</span>
           <span className="node-panel-subtitle">{node.subtitle}</span>
@@ -31,24 +23,17 @@ export const NodePanel = ({ node, onClose }: NodePanelProps) => {
         </button>
       </div>
       <label className="node-panel-field">
-        <span className="node-panel-label">Instructions</span>
+        <SectionHeading title="Instructions" size="small" />
         <textarea className="node-panel-textarea" defaultValue={node.instructions} />
       </label>
-      <div className="node-panel-field">
-        <span className="node-panel-label">Settings</span>
-        <dl className="node-panel-details">
-          {node.details.map((detail) => (
-            <div key={detail.term} className="node-panel-detail">
-              <dt>{detail.term}</dt>
-              <dd>{detail.value}</dd>
-            </div>
-          ))}
-        </dl>
-      </div>
+      <section>
+        <SectionHeading title="Settings" size="small" />
+        <DetailList layout="boxed" items={node.details} />
+      </section>
       <footer className="node-panel-footer">
         <Button variant="ghost">Delete step</Button>
         <Button variant="glass">Done</Button>
       </footer>
-    </aside>
+    </SidePanel>
   );
 };
