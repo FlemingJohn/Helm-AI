@@ -1,0 +1,116 @@
+.run-diagram-section {
+  max-width: var(--layout-max-width);
+  margin: 0 auto;
+  padding: 112px 32px;
+}
+
+.run-diagram-heading {
+  max-width: 640px;
+  margin-bottom: 48px;
+}
+
+.run-diagram-subtext {
+  margin: 16px 0 0;
+  color: var(--text-secondary);
+  line-height: var(--line-height-body);
+}
+
+.run-diagram-track {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.run-node-card {
+  position: relative;
+  padding: 20px 18px;
+  border-radius: var(--radius-medium);
+  border: 1px solid var(--border-faint);
+  background: var(--surface-raised);
+  transition:
+    border-color var(--motion-duration-panel) var(--motion-ease-out),
+    background-color var(--motion-duration-panel) var(--motion-ease-out);
+}
+
+.run-node-card-active {
+  border-color: var(--border-strong);
+  background: var(--surface-card);
+}
+
+.run-node-card-gate {
+  border-style: dashed;
+}
+
+.run-node-card-connector {
+  position: absolute;
+  top: 50%;
+  right: -14px;
+  width: 14px;
+  height: 1px;
+  background: var(--border-subtle);
+}
+
+.run-node-card:last-child .run-node-card-connector {
+  display: none;
+}
+
+.run-node-card-pulse {
+  position: absolute;
+  top: -3px;
+  left: 0;
+  width: 7px;
+  height: 7px;
+  border-radius: var(--radius-pill);
+  background: var(--accent-signal);
+  animation: connector-travel 2.6s var(--motion-ease-in-out) infinite;
+}
+
+@keyframes connector-travel {
+  from {
+    transform: translateX(-4px);
+    opacity: 0;
+  }
+  30% {
+    opacity: 1;
+  }
+  to {
+    transform: translateX(14px);
+    opacity: 0;
+  }
+}
+
+.run-node-card-number {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text-muted);
+  transition: color var(--motion-duration-panel) var(--motion-ease-out);
+}
+
+.run-node-card-active .run-node-card-number {
+  color: var(--accent-signal);
+}
+
+.run-node-card-title {
+  margin: 28px 0 8px;
+  font-size: 17px;
+  font-weight: var(--font-weight-regular);
+  letter-spacing: var(--tracking-title);
+}
+
+.run-node-card-description {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+@media (max-width: 900px) {
+  .run-diagram-track {
+    grid-template-columns: 1fr;
+  }
+
+  .run-node-card-connector {
+    display: none;
+  }
+}
