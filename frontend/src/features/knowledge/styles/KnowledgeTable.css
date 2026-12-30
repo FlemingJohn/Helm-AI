@@ -1,0 +1,51 @@
+.knowledge-table-frame {
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+  overflow-x: auto;
+}
+
+.knowledge-table {
+  width: 100%;
+  font-size: 14px;
+}
+
+.knowledge-table th {
+  height: 40px;
+  padding: 0 14px;
+  border-bottom: 1px solid var(--border-subtle);
+  background: var(--app-panel-raised);
+  color: var(--text-muted);
+  font-size: 13px;
+  font-weight: var(--font-weight-regular);
+  text-align: left;
+}
+
+.knowledge-row td {
+  height: 48px;
+  padding: 0 14px;
+  border-bottom: 1px solid var(--border-faint);
+}
+
+.knowledge-row:last-child td {
+  border-bottom: none;
+}
+
+.knowledge-row:hover {
+  background: var(--app-row-hover);
+}
+
+.knowledge-row-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.knowledge-row-muted {
+  color: var(--text-secondary);
+  font-size: 13px;
+}
+
+.knowledge-row-number {
+  font-family: var(--font-mono);
+  font-size: 13px;
+}
