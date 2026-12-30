@@ -1,0 +1,32 @@
+.segmented-tabs {
+  display: inline-flex;
+  gap: 2px;
+  padding: 3px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+  background: var(--app-panel-raised);
+}
+
+.segmented-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 26px;
+  padding: 0 10px;
+  border: none;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.segmented-tab-selected {
+  background: var(--surface-glass);
+  color: var(--text-primary);
+}
+
+.segmented-tab-count {
+  color: var(--text-muted);
+  font-size: 12px;
+}
