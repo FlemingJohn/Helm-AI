@@ -1,23 +1,3 @@
-.search-dialog-backdrop {
-  position: fixed;
-  inset: 0;
-  z-index: 60;
-  display: flex;
-  justify-content: center;
-  padding-top: 14vh;
-  background: rgba(0, 0, 0, 0.6);
-}
-
-.search-dialog {
-  width: min(560px, calc(100vw - 32px));
-  height: fit-content;
-  padding: 8px;
-  border: 1px solid var(--border-subtle);
-  border-radius: 14px;
-  background: var(--app-panel-raised);
-  box-shadow: var(--shadow-card);
-}
-
 .search-dialog-field {
   display: flex;
   align-items: center;
@@ -35,35 +15,4 @@
   color: var(--text-primary);
   font-size: 15px;
   outline: none;
-}
-
-.search-dialog-group {
-  margin: 12px 12px 6px;
-  color: var(--text-muted);
-  font-size: 12px;
-}
-
-.search-dialog-results {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.search-dialog-result {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  width: 100%;
-  height: 36px;
-  padding: 0 12px;
-  border: none;
-  border-radius: var(--radius-small);
-  background: transparent;
-  color: var(--text-primary);
-  font-size: 14px;
-  cursor: pointer;
-}
-
-.search-dialog-result:hover {
-  background: var(--surface-hover);
 }
