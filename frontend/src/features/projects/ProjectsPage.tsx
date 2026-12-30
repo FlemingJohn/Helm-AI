@@ -18,7 +18,6 @@ export const ProjectsPage = () => {
       title="Projects"
       iconName="anchor"
       description="Keeps the quotes, tenders and rule checks for each vessel or client job in one place."
-      metaItems={[{ iconName: "anchor", label: `${projectStats.activeCount} active projects` }]}
       actions={
         <Button variant="solid">
           <StudioIcon name="plus" />
