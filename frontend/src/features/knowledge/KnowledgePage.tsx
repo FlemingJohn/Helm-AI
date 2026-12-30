@@ -23,10 +23,6 @@ export const KnowledgePage = () => {
       title="Knowledge"
       iconName="book"
       description="The rule books, rate sheets and past quotes that agents read before they answer."
-      metaItems={[
-        { iconName: "book", label: `${kindOptions[0]?.count ?? 0} documents` },
-        { iconName: "check", label: readBeforeAnswering.isOn ? "Read before answering is on" : "Read before answering is off" },
-      ]}
       actions={
         <Button variant="solid">
           <StudioIcon name="upload" />
