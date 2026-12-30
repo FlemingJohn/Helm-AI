@@ -6,7 +6,7 @@ import { RecommendedWorkflowCard } from "./RecommendedWorkflowCard";
 
 export const RecommendedWorkflows = ({ templates }: RecommendedWorkflowsProps) => (
   <section>
-    <SectionHeading title="Recommended workflows" />
+    <SectionHeading title="Recommended workflows" iconName="layers" iconTone="agent" />
     <CardGrid layout="three-columns">
       {templates.map((template) => (
         <RecommendedWorkflowCard key={template.id} template={template} />
