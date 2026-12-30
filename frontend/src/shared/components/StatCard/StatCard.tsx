@@ -6,7 +6,9 @@ export const StatCard = ({ iconName, label, value, caption }: StatCardProps) => 
   <article className="stat-card">
     <p className="stat-card-label">
       <IconTile iconName={iconName} size="small" />
-      {label}
+      <span className="stat-card-label-text" title={label}>
+        {label}
+      </span>
     </p>
     <p className="stat-card-value">{value}</p>
     {caption ? <p className="stat-card-caption">{caption}</p> : null}
