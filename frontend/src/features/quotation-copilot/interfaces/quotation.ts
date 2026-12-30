@@ -17,10 +17,6 @@ export interface LineItemsTableProps {
   pricedLineItems: PricedLineItem[];
 }
 
-export interface LineItemRowProps {
-  pricedLineItem: PricedLineItem;
-}
-
 export interface PricingPanelProps {
   subtotalInRupees: number;
   marginPercent: number;
