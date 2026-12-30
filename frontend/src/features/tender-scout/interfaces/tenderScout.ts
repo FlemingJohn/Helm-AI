@@ -1,5 +1,5 @@
 import type { FilterChipOption } from "../../../shared/interfaces/pageFrame";
-import type { Tender, TenderStatus } from "../../../shared/types/tender";
+import type { Tender, TenderFitReason, TenderStatus } from "../../../shared/types/tender";
 
 export type TenderStatusFilter = TenderStatus | "all";
 
@@ -42,6 +42,21 @@ export interface TenderDrawerProps {
   onShortlist: () => void;
   onStartBid: () => void;
   onDrop: () => void;
+}
+
+export interface TenderReasonTableProps {
+  label: string;
+  reasons: TenderFitReason[];
+  emptyMessage: string;
+}
+
+export interface TenderDocumentRow {
+  name: string;
+  isReady: boolean;
+}
+
+export interface TenderDocumentTableProps {
+  documents: TenderDocumentRow[];
 }
 
 export interface DropTenderDialogProps {
