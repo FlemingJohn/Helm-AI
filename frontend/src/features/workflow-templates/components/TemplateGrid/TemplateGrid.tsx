@@ -1,7 +1,7 @@
+import { CardGrid } from "../../../../shared/components/CardGrid/CardGrid";
 import { EmptyState } from "../../../../shared/components/EmptyState/EmptyState";
 import type { TemplateGridProps } from "../../interfaces/workflowTemplates";
 import { TemplateCard } from "./TemplateCard";
-import "../../styles/TemplateGrid.css";
 
 export const TemplateGrid = ({ templates }: TemplateGridProps) => {
   if (templates.length === 0) {
@@ -9,10 +9,10 @@ export const TemplateGrid = ({ templates }: TemplateGridProps) => {
   }
 
   return (
-    <div className="template-grid">
+    <CardGrid layout="auto-narrow">
       {templates.map((template) => (
         <TemplateCard key={template.id} template={template} />
       ))}
-    </div>
+    </CardGrid>
   );
 };
