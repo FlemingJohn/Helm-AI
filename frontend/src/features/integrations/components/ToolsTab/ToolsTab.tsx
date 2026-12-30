@@ -1,26 +1,31 @@
 import { EmptyState } from "../../../../shared/components/EmptyState/EmptyState";
-import { SectionHeading } from "../../../../shared/components/SectionHeading/SectionHeading";
+import { StudioIcon } from "../../../../shared/components/Icons/StudioIcon";
+import { integrationGroups } from "../../content/integrationGroups";
 import type { ToolsTabProps } from "../../interfaces/integrations";
 import { IntegrationCard } from "./IntegrationCard";
 import "../../styles/ToolsTab.css";
 
-export const ToolsTab = ({ groups, onConnect }: ToolsTabProps) => {
-  if (groups.length === 0) {
+export const ToolsTab = ({ integrations, groupDescription, onConnect }: ToolsTabProps) => {
+  if (integrations.length === 0) {
     return <EmptyState iconName="plug" title="No apps match" description="Try another word or pick All." />;
   }
 
   return (
     <div className="tools-tab">
-      {groups.map((group) => (
-        <section key={group.content.name} className="tools-tab-group" aria-label={group.content.name}>
-          <SectionHeading title={group.content.name} description={group.content.description} iconName={group.content.iconName} />
-          <div className="tools-tab-grid">
-            {group.integrations.map((integration) => (
-              <IntegrationCard key={integration.id} integration={integration} onConnect={() => onConnect(integration)} />
-            ))}
-          </div>
-        </section>
-      ))}
+      <p className="tools-tab-note">
+        <StudioIcon name="lightbulb" size={14} />
+        {groupDescription}
+      </p>
+      <div className="tools-tab-grid">
+        {integrations.map((integration) => (
+          <IntegrationCard
+            key={integration.id}
+            integration={integration}
+            group={integrationGroups.find((group) => group.name === integration.groupName)}
+            onConnect={() => onConnect(integration)}
+          />
+        ))}
+      </div>
     </div>
   );
 };
