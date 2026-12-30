@@ -35,12 +35,13 @@ export const ProjectSidebar = ({ project, detail }: ProjectSidebarProps) => {
     iconTone: activityTones[activity.kind],
     state: "done",
     title: activity.title,
-    meta: `${activity.detail} · ${formatDate(activity.happenedOn)}`,
+    meta: activity.detail,
+    trailing: <span className="project-sidebar-date">{formatDate(activity.happenedOn)}</span>,
   }));
 
   return (
     <aside className="project-sidebar">
-      <Card eyebrow="Vessel" title="Particulars" iconName="anchor" iconTone="trigger">
+      <Card eyebrow="Vessel and team" title="Particulars" iconName="anchor" iconTone="trigger">
         <DetailList
           layout="boxed"
           items={[
@@ -50,13 +51,11 @@ export const ProjectSidebar = ({ project, detail }: ProjectSidebarProps) => {
             { term: "Work in hand", value: formatRupees(summary.valueInRupees) },
           ]}
         />
-      </Card>
-      <Card eyebrow="Team" title={formatCount(summary.memberNames.length, "person", "people")} iconName="users">
+        <p className="project-sidebar-team-title">{formatCount(summary.memberNames.length, "person", "people")} on this project</p>
         <ul className="project-sidebar-team">
           {summary.memberNames.map((memberName) => (
-            <li key={memberName}>
+            <li key={memberName} title={memberName}>
               <Avatar initials={formatInitials(memberName)} size="small" />
-              {memberName}
             </li>
           ))}
         </ul>
