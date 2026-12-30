@@ -1,0 +1,48 @@
+.icon-tile {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--border-subtle);
+  background: var(--app-panel-raised);
+  color: var(--text-primary);
+}
+
+.icon-tile-small {
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+}
+
+.icon-tile-medium {
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+}
+
+.icon-tile-large {
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+  color: var(--text-secondary);
+}
+
+.icon-tile-trigger {
+  color: #5b8cff;
+}
+
+.icon-tile-agent {
+  color: #a58bff;
+}
+
+.icon-tile-action {
+  color: #4fc3b0;
+}
+
+.icon-tile-approval {
+  color: var(--status-warning);
+}
+
+.icon-tile-condition {
+  color: var(--accent-signal);
+}
