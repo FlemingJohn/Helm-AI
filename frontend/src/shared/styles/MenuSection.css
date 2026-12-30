@@ -1,0 +1,15 @@
+.menu-section {
+  display: flex;
+  flex-direction: column;
+  padding: 6px;
+}
+
+.menu-section + .menu-section {
+  border-top: 1px solid var(--border-faint);
+}
+
+.menu-section-title {
+  margin: 4px 10px 6px;
+  color: var(--text-muted);
+  font-size: 12px;
+}
