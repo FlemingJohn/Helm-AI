@@ -1,5 +1,4 @@
 import { Avatar } from "../../../../shared/components/Avatar/Avatar";
-import { MetaChipRow } from "../../../../shared/components/MetaChip/MetaChipRow";
 import { ProgressBar } from "../../../../shared/components/ProgressBar/ProgressBar";
 import { StatusBadge } from "../../../../shared/components/StatusBadge/StatusBadge";
 import { StudioIcon } from "../../../../shared/components/Icons/StudioIcon";
@@ -20,7 +19,7 @@ export const ProjectCard = ({ project }: ProjectCardProps) => {
       iconName="anchor"
       topEnd={<StatusBadge label={summary.stage} tone="neutral" />}
       title={vessel?.name ?? "Unnamed vessel"}
-      subtitle={vessel ? vessel.owner : "No owner"}
+      subtitle={vessel ? `${vessel.vesselType}, ${vessel.lengthInMetres} m, ${vessel.owner}` : "No vessel details"}
       footerStart={
         <span className={hasOpenFindings ? "project-card-findings project-card-findings-open" : "project-card-findings"}>
           <StudioIcon name={hasOpenFindings ? "alert" : "check"} size={14} />
@@ -29,13 +28,6 @@ export const ProjectCard = ({ project }: ProjectCardProps) => {
       }
       footerEnd={<span>Updated {formatDate(summary.updatedOn)}</span>}
     >
-      <MetaChipRow
-        label="Vessel details"
-        items={[
-          { iconName: "anchor", label: vessel ? vessel.vesselType : "Unknown type" },
-          { iconName: "ruler", label: vessel ? `${vessel.lengthInMetres} m` : "Unknown length" },
-        ]}
-      />
       <span className="project-card-stage">
         <span className="project-card-stage-label">
           <span>{projectStages[summary.stageIndex]}</span>
