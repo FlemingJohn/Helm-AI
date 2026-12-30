@@ -10,6 +10,12 @@ export interface SidebarProps {
   onOpenSearch: () => void;
 }
 
+export interface MobileTopBarProps {
+  isNavigationOpen: boolean;
+  onToggleNavigation: () => void;
+  onOpenSearch: () => void;
+}
+
 export interface SidebarBrandRowProps {
   isCollapsed: boolean;
   onToggleCollapsed: () => void;
