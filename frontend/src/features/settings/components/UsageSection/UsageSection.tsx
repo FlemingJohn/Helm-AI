@@ -27,6 +27,6 @@ const usageColumns: DataTableColumn<UsageQuota>[] = [
 export const UsageSection = () => (
   <section>
     <SectionHeading title="Usage" description="What this workspace has used in the pilot so far. Resets on the 1st of each month." size="large" />
-    <DataTable label="Usage in this plan" columns={usageColumns} rows={usageQuotas} getRowId={(quota) => quota.id} />
+    <DataTable isPaginated={false} label="Usage in this plan" columns={usageColumns} rows={usageQuotas} getRowId={(quota) => quota.id} />
   </section>
 );
