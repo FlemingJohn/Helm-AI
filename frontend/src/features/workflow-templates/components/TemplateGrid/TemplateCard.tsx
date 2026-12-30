@@ -1,6 +1,5 @@
 import { StudioIcon } from "../../../../shared/components/Icons/StudioIcon";
 import { Tag } from "../../../../shared/components/Tag/Tag";
-import { MetaChipRow } from "../../../../shared/components/MetaChip/MetaChipRow";
 import { TileCard } from "../../../../shared/components/TileCard/TileCard";
 import { formatCount } from "../../../../shared/formatters/formatCount";
 import type { WorkflowCategory } from "../../../../shared/types/workflowTemplate";
@@ -20,15 +19,7 @@ export const TemplateCard = ({ template }: TemplateCardProps) => (
     topEnd={<Tag label={categoryLabels[template.category]} />}
     title={template.title}
     description={template.description}
-    footerStart={
-      <MetaChipRow
-        label="Workflow size"
-        items={[
-          { iconName: "layers", label: formatCount(template.stepCount, "step", "steps") },
-          { iconName: "agent", label: formatCount(template.agentCount, "agent", "agents") },
-        ]}
-      />
-    }
+    footerStart={`${formatCount(template.stepCount, "step", "steps")}, ${formatCount(template.agentCount, "agent", "agents")}`}
     footerEnd={<StudioIcon name={template.toolIconName} />}
   />
 );
