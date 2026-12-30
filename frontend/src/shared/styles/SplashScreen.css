@@ -36,9 +36,9 @@
 }
 
 .splash-screen-wheel {
-  width: 84px;
-  height: 84px;
-  animation: splash-spin 1.6s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+  display: block;
+  width: 92px;
+  height: 92px;
 }
 
 .splash-screen-name {
@@ -67,16 +67,6 @@
   animation: progress-fill 1.5s var(--motion-ease-out) both;
 }
 
-@keyframes splash-spin {
-  0% {
-    transform: rotate(-90deg);
-  }
-  60%,
-  100% {
-    transform: rotate(270deg);
-  }
-}
-
 @keyframes splash-halo {
   from {
     opacity: 0.8;
@@ -103,7 +93,6 @@
   .splash-screen-mark,
   .splash-screen-name,
   .splash-screen-halo,
-  .splash-screen-wheel,
   .splash-screen-progress {
     animation: none;
   }
