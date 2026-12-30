@@ -1,0 +1,30 @@
+.search-field {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 240px;
+  height: var(--app-control-height);
+  padding: 0 10px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-small);
+  background: var(--app-panel);
+  color: var(--text-muted);
+}
+
+.search-field:focus-within {
+  border-color: var(--border-strong);
+}
+
+.search-field-input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  background: transparent;
+  color: var(--text-primary);
+  font-size: 14px;
+  outline: none;
+}
+
+.search-field-input::placeholder {
+  color: var(--text-muted);
+}
