@@ -1,0 +1,244 @@
+.product-film-section {
+  max-width: 1208px;
+  margin: 0 auto;
+  padding: 64px 32px 0;
+}
+
+.product-film-frame {
+  position: relative;
+  padding: 32px 56px 0;
+  border-radius: var(--radius-medium);
+  overflow: hidden;
+}
+
+.product-film-window {
+  position: relative;
+  height: 580px;
+  border-radius: var(--radius-medium) var(--radius-medium) 0 0;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-bottom: none;
+  background: #151617;
+  overflow: hidden;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.55);
+}
+
+.product-film-window-bar {
+  height: 22px;
+  border-bottom: 1px solid var(--border-faint);
+  background: #111213;
+}
+
+.product-film-window-body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 96px 110px 0;
+}
+
+.product-film-title {
+  margin: 0 0 22px;
+  font-size: 32px;
+  font-weight: var(--font-weight-regular);
+  letter-spacing: var(--tracking-title);
+}
+
+.film-prompt {
+  width: 100%;
+  border-radius: var(--radius-medium);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: #1d1e20;
+}
+
+.film-prompt-main {
+  padding: 16px 14px 12px 16px;
+  border-radius: var(--radius-medium);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  background: #0f1011;
+}
+
+.film-prompt-text {
+  min-height: 44px;
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.film-prompt-caret {
+  display: inline-block;
+  width: 1px;
+  height: 17px;
+  margin-left: 1px;
+  vertical-align: text-bottom;
+  background: var(--text-primary);
+  animation: film-caret-blink 1s steps(1) infinite;
+}
+
+@keyframes film-caret-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+.film-prompt-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 14px;
+  font-size: 13px;
+}
+
+.film-prompt-plus {
+  display: inline-flex;
+  color: var(--text-muted);
+}
+
+.film-prompt-select {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 10px;
+  border-radius: var(--radius-small);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.film-prompt-credits {
+  color: var(--text-secondary);
+}
+
+.film-prompt-credits-value {
+  color: var(--text-muted);
+}
+
+.film-prompt-spacer {
+  flex: 1;
+}
+
+.film-prompt-option {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--text-secondary);
+  font-size: 13px;
+}
+
+.film-prompt-send {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.2);
+  color: var(--surface-base);
+  transform: rotate(-90deg);
+  transition: background-color 0.3s var(--motion-ease-out);
+}
+
+.film-prompt-send-ready {
+  background: #ffffff;
+}
+
+.film-prompt-context {
+  display: flex;
+  gap: 24px;
+  padding: 11px 16px;
+}
+
+.product-film-chips {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 24px;
+}
+
+.product-film-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 10px;
+  border-radius: var(--radius-small);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+  font-size: 13px;
+}
+
+.product-film-workflows-heading {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  margin-top: 72px;
+  font-size: 14px;
+}
+
+.product-film-view-all {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--text-secondary);
+  font-size: 13px;
+}
+
+.product-film-workflows {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  width: 100%;
+  margin-top: 16px;
+}
+
+.film-workflow-card {
+  padding: 16px;
+  border-radius: var(--radius-medium);
+  border: 1px solid var(--border-faint);
+  background: #18191b;
+}
+
+.film-workflow-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.film-workflow-card-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: var(--radius-small);
+  border: 1px solid var(--border-subtle);
+}
+
+.film-workflow-card-tools {
+  display: inline-flex;
+  gap: 6px;
+  color: var(--text-secondary);
+}
+
+.film-workflow-card-title {
+  margin: 16px 0 6px;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.film-workflow-card-description {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 12.5px;
+  line-height: 1.45;
+}
+
+@media (max-width: 960px) {
+  .product-film-frame {
+    padding: 20px 16px 0;
+  }
+
+  .product-film-window-body {
+    padding: 48px 20px 0;
+  }
+
+  .product-film-workflows {
+    grid-template-columns: 1fr;
+  }
+}
