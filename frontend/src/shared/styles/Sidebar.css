@@ -222,7 +222,45 @@
 }
 
 @media (max-width: 900px) {
-  .sidebar-recents {
+  .sidebar {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 40;
+    width: min(300px, 86vw);
+    border-right: 1px solid var(--border-subtle);
+    background: var(--app-canvas);
+    overflow-y: auto;
+    transform: translateX(-100%);
+    visibility: hidden;
+    transition:
+      transform 220ms var(--motion-ease-out),
+      visibility 220ms;
+  }
+
+  .app-shell-navigation-open .sidebar {
+    transform: translateX(0);
+    visibility: visible;
+  }
+
+  .sidebar-brand-actions .icon-button:first-child {
     display: none;
+  }
+
+  .app-shell-collapsed .sidebar-link-label,
+  .app-shell-collapsed .sidebar-link-badge,
+  .app-shell-collapsed .sidebar-mode-switch,
+  .app-shell-collapsed .sidebar-recents,
+  .app-shell-collapsed .sidebar-account-name,
+  .app-shell-collapsed .sidebar-account-plan,
+  .app-shell-collapsed .progress-ring {
+    display: revert;
+  }
+}
+
+@media (max-width: 900px) and (prefers-reduced-motion: reduce) {
+  .sidebar {
+    transition: none;
   }
 }
