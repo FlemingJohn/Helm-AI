@@ -1,4 +1,7 @@
+import { useState } from "react";
 import { Link } from "react-router-dom";
+import { Avatar } from "../../../../shared/components/Avatar/Avatar";
+import { SearchField } from "../../../../shared/components/SearchField/SearchField";
 import { StudioIcon } from "../../../../shared/components/Icons/StudioIcon";
 import { account } from "../../../../shared/mock-data/account";
 import { usageQuotas } from "../../../../shared/mock-data/usageQuotas";
@@ -7,12 +10,13 @@ import type { SettingsRailProps } from "../../interfaces/settings";
 import "../../styles/SettingsRail.css";
 
 export const SettingsRail = ({ activeSection }: SettingsRailProps) => {
+  const [searchText, setSearchText] = useState("");
   const runQuota = usageQuotas[0];
 
   return (
     <aside className="settings-rail" aria-label="Settings navigation">
       <div className="settings-rail-identity">
-        <span className="settings-rail-avatar">{account.initials}</span>
+        <Avatar initials={account.initials} />
         <span>
           <span className="settings-rail-name">{account.name}</span>
           <span className="settings-rail-workspace">
@@ -20,10 +24,7 @@ export const SettingsRail = ({ activeSection }: SettingsRailProps) => {
           </span>
         </span>
       </div>
-      <label className="settings-rail-search">
-        <StudioIcon name="search" />
-        <input className="settings-rail-search-input" type="search" placeholder="Search" aria-label="Search settings" />
-      </label>
+      <SearchField label="Search settings" value={searchText} onChange={setSearchText} />
       <nav className="settings-rail-navigation" aria-label="Settings pages">
         {settingsLinkGroups.map((group) => (
           <div key={group.title} className="settings-rail-group">
