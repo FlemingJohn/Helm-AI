@@ -41,3 +41,19 @@
   letter-spacing: var(--tracking-title);
   transition: color var(--motion-duration-hover) var(--motion-ease-out);
 }
+
+.pricing-panel-hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--text-muted);
+  font-size: 12px;
+}
+
+.pricing-panel-hint-warning {
+  color: var(--status-warning);
+}
+
+.pricing-panel-margin input:disabled {
+  opacity: 0.5;
+}
