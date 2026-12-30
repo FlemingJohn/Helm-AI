@@ -37,10 +37,6 @@ export const IntegrationsPage = () => {
       title="Integrations"
       iconName="plug"
       description="Connect the apps Helm reads from and writes to, and see what each agent may do there."
-      metaItems={[
-        { iconName: "plug", label: `${integrationState.connectedCount} of ${integrationState.totalCount} connected` },
-        { iconName: "server", label: `${integrationState.connectors.length} MCP servers` },
-      ]}
     >
       <PageToolbar leading={<SegmentedTabs label="Integration sections" options={sectionOptions} selectedValue={integrationState.section} onSelect={integrationState.setSection} />}>
         {integrationState.section === "apps" ? (
