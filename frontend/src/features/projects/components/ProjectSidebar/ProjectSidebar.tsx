@@ -1,6 +1,6 @@
 import { Avatar } from "../../../../shared/components/Avatar/Avatar";
 import { Card } from "../../../../shared/components/Card/Card";
-import { DetailList } from "../../../../shared/components/DetailList/DetailList";
+import { FactTable } from "../../../../shared/components/FactTable/FactTable";
 import { StepTimeline } from "../../../../shared/components/StepTimeline/StepTimeline";
 import { formatCount } from "../../../../shared/formatters/formatCount";
 import { formatDate } from "../../../../shared/formatters/formatDate";
@@ -42,8 +42,8 @@ export const ProjectSidebar = ({ project, detail }: ProjectSidebarProps) => {
   return (
     <aside className="project-sidebar">
       <Card eyebrow="Vessel and team" title="Particulars" iconName="anchor" iconTone="trigger">
-        <DetailList
-          layout="boxed"
+        <FactTable
+          label="Vessel particulars"
           items={[
             { term: "Type", value: vessel?.vesselType ?? "Unknown" },
             { term: "Length", value: vessel ? `${vessel.lengthInMetres} m` : "Unknown" },
