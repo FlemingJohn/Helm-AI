@@ -2,12 +2,11 @@ import { useCallback, useState } from "react";
 import { Button } from "../../shared/components/Button/Button";
 import { StudioIcon } from "../../shared/components/Icons/StudioIcon";
 import { PageFrame } from "../../shared/components/PageFrame/PageFrame";
-import { StatusBadge } from "../../shared/components/StatusBadge/StatusBadge";
-import { getApprovalStatusLabel, getApprovalStatusTone } from "../../shared/formatters/formatApprovalStatus";
+import { getApprovalStatusLabel } from "../../shared/formatters/formatApprovalStatus";
+import { formatDate } from "../../shared/formatters/formatDate";
 import { useToast } from "../../shared/hooks/useToast";
 import { CheckSetup } from "./components/CheckSetup/CheckSetup";
 import { CheckSummary } from "./components/CheckSummary/CheckSummary";
-import { DrawingPreview } from "./components/DrawingPreview/DrawingPreview";
 import { FindingDetail } from "./components/FindingDetail/FindingDetail";
 import { FindingList } from "./components/FindingList/FindingList";
 import { SignOffDialog } from "./components/SignOffDialog/SignOffDialog";
@@ -38,11 +37,19 @@ export const HullRuleCheckPage = () => {
 
   return (
     <PageFrame
-      title="Hull Rule Check · Midship section, revision C"
-      description="Reads a drawing, checks each member against the class rule book and shows what fails, with the clause and a suggested fix."
+      title="Hull Rule Check"
+      iconName="hull"
+      description="Checks each drawing against the class rule book and shows what fails and how to fix it."
+      metaItems={[
+        { iconName: "anchor", label: ruleCheck.vessel ? ruleCheck.vessel.name : "No vessel" },
+        { iconName: "drawing", label: complianceCheck.documentName },
+        { iconName: "layers", label: "Midship section" },
+        { iconName: "history", label: "Revision C" },
+        { iconName: "clock", label: `Checked ${formatDate(complianceCheck.checkedOn)}` },
+        { iconName: status === "draft" ? "pencil" : "shield", label: getApprovalStatusLabel(status) },
+      ]}
       actions={
         <>
-          <StatusBadge label={getApprovalStatusLabel(status)} tone={getApprovalStatusTone(status)} />
           <Button variant="glass">
             <StudioIcon name="download" />
             Export report
@@ -56,7 +63,7 @@ export const HullRuleCheckPage = () => {
       }
     >
       <div className="hull-rule-check-page">
-        <CheckSummary complianceCheck={complianceCheck} vessel={ruleCheck.vessel} findingCounts={findingCounts} />
+        <CheckSummary complianceCheck={complianceCheck} findingCounts={findingCounts} />
         <div className="hull-rule-check-page-columns">
           <FindingList
             failingFindings={ruleCheck.failingFindings}
@@ -68,12 +75,6 @@ export const HullRuleCheckPage = () => {
             onSelectFinding={ruleCheck.setSelectedFindingId}
           />
           <aside className="hull-rule-check-page-side">
-            <DrawingPreview
-              documentName={complianceCheck.documentName}
-              findings={ruleCheck.numberedFindings}
-              selectedFindingId={ruleCheck.selectedFindingId}
-              onSelectFinding={ruleCheck.setSelectedFindingId}
-            />
             {ruleCheck.selectedFinding ? <FindingDetail finding={ruleCheck.selectedFinding} /> : null}
             <CheckSetup
               complianceCheck={complianceCheck}
