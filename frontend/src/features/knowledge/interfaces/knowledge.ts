@@ -7,4 +7,5 @@ export type KnowledgeKindOption = FilterChipOption<KnowledgeKindFilter>;
 
 export interface KnowledgeTableProps {
   documents: KnowledgeDocument[];
+  isLoading: boolean;
 }
