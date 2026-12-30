@@ -1,0 +1,6 @@
+.landing-page {
+  position: relative;
+  min-height: 100vh;
+  background: var(--surface-base);
+  overflow-x: hidden;
+}
