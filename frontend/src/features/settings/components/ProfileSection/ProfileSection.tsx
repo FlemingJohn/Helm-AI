@@ -1,39 +1,33 @@
+import { Avatar } from "../../../../shared/components/Avatar/Avatar";
+import { DetailList } from "../../../../shared/components/DetailList/DetailList";
+import { SectionHeading } from "../../../../shared/components/SectionHeading/SectionHeading";
+import { Tag } from "../../../../shared/components/Tag/Tag";
 import { account } from "../../../../shared/mock-data/account";
 import { formatDate } from "../../../../shared/formatters/formatDate";
-import { SettingsSectionHeading } from "../SettingsSectionHeading";
 import "../../styles/ProfileSection.css";
 
 export const ProfileSection = () => (
   <section>
-    <SettingsSectionHeading title="Profile" description="Your name and email come from your company sign-in." />
+    <SectionHeading title="Profile" description="Your name and email come from your company sign-in." size="large" />
     <div className="profile-section-card">
       <div className="profile-section-banner" />
       <div className="profile-section-identity">
-        <span className="profile-section-avatar">{account.initials}</span>
-        <span>
+        <Avatar initials={account.initials} size="large" />
+        <span className="profile-section-names">
           <span className="profile-section-name">{account.name}</span>
           <span className="profile-section-email">{account.email}</span>
         </span>
-        <span className="profile-section-role">{account.role}</span>
+        <Tag label={account.role} tone="filled" />
       </div>
-      <dl className="profile-section-facts">
-        <div>
-          <dt>Name</dt>
-          <dd>{account.name}</dd>
-        </div>
-        <div>
-          <dt>Email address</dt>
-          <dd>{account.email}</dd>
-        </div>
-        <div>
-          <dt>Role</dt>
-          <dd>{account.role}</dd>
-        </div>
-        <div>
-          <dt>Joined on</dt>
-          <dd>{formatDate(account.joinedOn)}</dd>
-        </div>
-      </dl>
+      <DetailList
+        layout="table"
+        items={[
+          { term: "Name", value: account.name },
+          { term: "Email address", value: account.email },
+          { term: "Role", value: account.role },
+          { term: "Joined on", value: formatDate(account.joinedOn) },
+        ]}
+      />
     </div>
   </section>
 );
