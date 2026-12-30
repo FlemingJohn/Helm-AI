@@ -46,3 +46,16 @@
 .icon-tile-condition {
   color: var(--accent-signal);
 }
+
+.icon-tile-positive {
+  color: var(--status-positive);
+}
+
+.icon-tile-negative {
+  color: var(--status-negative);
+}
+
+.icon-tile-tinted {
+  border-color: color-mix(in srgb, currentColor 28%, transparent);
+  background: color-mix(in srgb, currentColor 12%, transparent);
+}
