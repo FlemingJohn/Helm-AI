@@ -9,7 +9,11 @@
 .quotation-copilot-page-side {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 14px;
+}
+
+.quotation-copilot-page-main > .segmented-tabs {
+  align-self: flex-start;
 }
 
 @media (max-width: 1100px) {
