@@ -1,0 +1,12 @@
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--text-muted);
+  font-size: 12px;
+  transition: color var(--motion-duration-hover) var(--motion-ease-out);
+}
+
+.back-link:hover {
+  color: var(--text-primary);
+}
