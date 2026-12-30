@@ -1,0 +1,12 @@
+.workflow-editor-body {
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  overflow: hidden;
+}
+
+.workflow-editor-stage {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+}
