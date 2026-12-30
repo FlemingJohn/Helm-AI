@@ -21,7 +21,7 @@ export const quotations: Quotation[] = [
       { id: "line-3", description: "Replace sacrificial anodes", materialName: "Zinc anode, 6 kg", quantity: 24, unit: "piece", unitRateInRupees: 4200, labourHours: 16, labourRateInRupees: 650 },
     ],
     marginPercent: 18,
-    status: "waiting_for_approval",
+    status: "draft",
     approver: "Commercial Head (sample)",
     version: 2,
     updatedOn: "2026-12-29",
