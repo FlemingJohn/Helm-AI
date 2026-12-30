@@ -154,3 +154,19 @@
   color: var(--text-primary);
   font-size: 12px;
 }
+
+@media (max-width: 900px) {
+  .data-table-headed .data-table-cell,
+  .data-table-headed .data-table-header {
+    white-space: nowrap;
+  }
+
+  .data-table-headed .data-table-cell-wrap {
+    min-width: 200px;
+    white-space: normal;
+  }
+
+  .data-table-cell-term {
+    width: auto;
+  }
+}
