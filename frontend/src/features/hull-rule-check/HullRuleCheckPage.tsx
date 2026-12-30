@@ -6,7 +6,6 @@ import { StatusBadge } from "../../shared/components/StatusBadge/StatusBadge";
 import { getApprovalStatusLabel, getApprovalStatusTone } from "../../shared/formatters/formatApprovalStatus";
 import { useToast } from "../../shared/hooks/useToast";
 import { CheckSetup } from "./components/CheckSetup/CheckSetup";
-import { CheckSummary } from "./components/CheckSummary/CheckSummary";
 import { FindingDetail } from "./components/FindingDetail/FindingDetail";
 import { FindingList } from "./components/FindingList/FindingList";
 import { SignOffDialog } from "./components/SignOffDialog/SignOffDialog";
@@ -56,29 +55,26 @@ export const HullRuleCheckPage = () => {
       }
     >
       <div className="hull-rule-check-page">
-        <CheckSummary complianceCheck={complianceCheck} findingCounts={findingCounts} />
-        <div className="hull-rule-check-page-columns">
-          <FindingList
-            failingFindings={ruleCheck.failingFindings}
-            passingFindings={ruleCheck.passingFindings}
-            filterOptions={ruleCheck.filterOptions}
-            selectedFilter={ruleCheck.selectedFilter}
-            selectedFindingId={ruleCheck.selectedFindingId}
-            onFilterChange={ruleCheck.setSelectedFilter}
-            onSelectFinding={ruleCheck.setSelectedFindingId}
+        <FindingList
+          failingFindings={ruleCheck.failingFindings}
+          passingFindings={ruleCheck.passingFindings}
+          filterOptions={ruleCheck.filterOptions}
+          selectedFilter={ruleCheck.selectedFilter}
+          selectedFindingId={ruleCheck.selectedFindingId}
+          onFilterChange={ruleCheck.setSelectedFilter}
+          onSelectFinding={ruleCheck.setSelectedFindingId}
+        />
+        <aside className="hull-rule-check-page-side">
+          {ruleCheck.selectedFinding ? <FindingDetail finding={ruleCheck.selectedFinding} /> : null}
+          <CheckSetup
+            complianceCheck={complianceCheck}
+            ruleBooks={ruleCheck.ruleBooks}
+            selectedRuleBookId={ruleCheck.selectedRuleBookId}
+            isChecking={isChecking}
+            onSelectRuleBook={ruleCheck.setSelectedRuleBookId}
+            onCheckAgain={startCheck}
           />
-          <aside className="hull-rule-check-page-side">
-            {ruleCheck.selectedFinding ? <FindingDetail finding={ruleCheck.selectedFinding} /> : null}
-            <CheckSetup
-              complianceCheck={complianceCheck}
-              ruleBooks={ruleCheck.ruleBooks}
-              selectedRuleBookId={ruleCheck.selectedRuleBookId}
-              isChecking={isChecking}
-              onSelectRuleBook={ruleCheck.setSelectedRuleBookId}
-              onCheckAgain={startCheck}
-            />
-          </aside>
-        </div>
+        </aside>
       </div>
       {isConfirmingSignOff ? (
         <SignOffDialog failingCount={findingCounts.failing} signOffBy={complianceCheck.signOffBy} onConfirm={confirmSignOff} onCancel={() => setIsConfirmingSignOff(false)} />
