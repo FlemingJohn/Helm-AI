@@ -35,3 +35,10 @@
   color: var(--text-secondary);
   font-size: 14px;
 }
+
+.section-heading-text {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
