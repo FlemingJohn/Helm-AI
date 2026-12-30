@@ -1,7 +1,6 @@
 import type { FilterChipOption } from "../../../shared/interfaces/pageFrame";
 import type { ComplianceCheck, ComplianceFinding, FindingSeverity } from "../../../shared/types/compliance";
 import type { KnowledgeDocument } from "../../../shared/types/knowledge";
-import type { Vessel } from "../../../shared/types/vessel";
 
 export interface FindingCounts {
   passing: number;
@@ -21,7 +20,6 @@ export interface NumberedFinding extends ComplianceFinding {
 
 export interface CheckSummaryProps {
   complianceCheck: ComplianceCheck;
-  vessel: Vessel | undefined;
   findingCounts: FindingCounts;
 }
 
@@ -37,13 +35,6 @@ export interface FindingListProps {
 
 export interface FindingTableProps {
   label: string;
-  findings: NumberedFinding[];
-  selectedFindingId: string;
-  onSelectFinding: (findingId: string) => void;
-}
-
-export interface DrawingPreviewProps {
-  documentName: string;
   findings: NumberedFinding[];
   selectedFindingId: string;
   onSelectFinding: (findingId: string) => void;
