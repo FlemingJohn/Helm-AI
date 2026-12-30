@@ -1,43 +1,39 @@
 import { useMemo, useState } from "react";
 import { integrations as startingIntegrations, mcpConnectors } from "../../../shared/mock-data/integrations";
-import type { Integration } from "../../../shared/types/integration";
 import { integrationGroups } from "../content/integrationGroups";
-import type { InstallFilter, InstallFilterOption, IntegrationGroup, IntegrationSection } from "../interfaces/integrations";
+import type { GroupFilterOption, IntegrationSection } from "../interfaces/integrations";
 
-const matchesInstallFilter = (integration: Integration, installFilter: InstallFilter): boolean => {
-  if (installFilter === "installed") {
-    return integration.isInstalled;
-  }
-  if (installFilter === "not_installed") {
-    return !integration.isInstalled;
-  }
-  return true;
-};
+const allGroups = "All";
+
+const allAppsDescription = "Connected apps show which agents use them. Pick a group to see only its apps.";
 
 export const useIntegrations = () => {
   const [integrations, setIntegrations] = useState(startingIntegrations);
   const [section, setSection] = useState<IntegrationSection>("apps");
-  const [installFilter, setInstallFilter] = useState<InstallFilter>("all");
+  const [selectedGroup, setSelectedGroup] = useState(allGroups);
   const [searchText, setSearchText] = useState("");
 
   const connectedCount = integrations.filter((integration) => integration.isInstalled).length;
 
-  const installFilterOptions: InstallFilterOption[] = [
-    { value: "all", label: "All", count: integrations.length },
-    { value: "installed", label: "Connected", count: connectedCount },
-    { value: "not_installed", label: "Not connected", count: integrations.length - connectedCount },
+  const groupOptions: GroupFilterOption[] = [
+    { value: allGroups, label: allGroups, count: integrations.length },
+    ...integrationGroups.map((group) => ({
+      value: group.name,
+      label: group.name,
+      count: integrations.filter((integration) => integration.groupName === group.name).length,
+    })),
   ];
 
-  const visibleGroups = useMemo<IntegrationGroup[]>(() => {
+  const visibleIntegrations = useMemo(() => {
     const normalisedSearch = searchText.trim().toLowerCase();
-    const visibleIntegrations = integrations.filter((integration) => {
+    return integrations.filter((integration) => {
+      const matchesGroup = selectedGroup === allGroups || integration.groupName === selectedGroup;
       const searchableText = `${integration.name} ${integration.description}`.toLowerCase();
-      return searchableText.includes(normalisedSearch) && matchesInstallFilter(integration, installFilter);
+      return matchesGroup && searchableText.includes(normalisedSearch);
     });
-    return integrationGroups
-      .map((content) => ({ content, integrations: visibleIntegrations.filter((integration) => integration.groupName === content.name) }))
-      .filter((group) => group.integrations.length > 0);
-  }, [integrations, installFilter, searchText]);
+  }, [integrations, selectedGroup, searchText]);
+
+  const selectedGroupContent = integrationGroups.find((group) => group.name === selectedGroup);
 
   const connectIntegration = (integrationId: string) => {
     setIntegrations((currentIntegrations) =>
@@ -48,12 +44,13 @@ export const useIntegrations = () => {
   return {
     section,
     setSection,
-    installFilter,
-    setInstallFilter,
-    installFilterOptions,
+    groupOptions,
+    selectedGroup,
+    setSelectedGroup,
     searchText,
     setSearchText,
-    visibleGroups,
+    visibleIntegrations,
+    groupDescription: selectedGroupContent?.description ?? allAppsDescription,
     connectedCount,
     totalCount: integrations.length,
     connectors: mcpConnectors,
