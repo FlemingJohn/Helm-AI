@@ -17,7 +17,7 @@ export const PricingPanel = ({
   };
 
   return (
-    <Card eyebrow="Pricing" title="Quote total" className="pricing-panel">
+    <Card eyebrow="Pricing" title="Quote total">
       <PricingRow label="Subtotal" value={formatRupees(subtotalInRupees)} />
       <label className="pricing-panel-margin">
         <span className="pricing-panel-margin-header">
