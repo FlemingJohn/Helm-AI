@@ -1,0 +1,144 @@
+.tender-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.tender-list-empty {
+  color: var(--text-muted);
+}
+
+.tender-card {
+  display: grid;
+  grid-template-columns: 72px minmax(0, 1fr) 140px;
+  gap: 20px;
+  padding: 20px;
+  border-radius: var(--radius-large);
+  border: 1px solid var(--border-faint);
+  background: var(--surface-raised);
+  animation: fade-in-up var(--motion-duration-panel) var(--motion-ease-out) both;
+  transition: border-color var(--motion-duration-hover) var(--motion-ease-out);
+}
+
+.tender-card:hover {
+  border-color: var(--border-strong);
+}
+
+.tender-card-score {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 72px;
+  height: 72px;
+  border-radius: var(--radius-medium);
+  border: 1px solid var(--border-subtle);
+}
+
+.tender-card-score-high {
+  background: rgba(95, 191, 143, 0.12);
+  color: var(--status-positive);
+}
+
+.tender-card-score-medium {
+  background: rgba(232, 176, 74, 0.12);
+  color: var(--status-warning);
+}
+
+.tender-card-score-low {
+  background: var(--surface-hover);
+  color: var(--text-muted);
+}
+
+.tender-card-score-value {
+  font-size: 26px;
+  letter-spacing: var(--tracking-title);
+}
+
+.tender-card-score-label {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-eyebrow);
+}
+
+.tender-card-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.tender-card-title {
+  margin: 0;
+  font-size: 18px;
+  font-weight: var(--font-weight-regular);
+  letter-spacing: var(--tracking-title);
+}
+
+.tender-card-meta {
+  margin: 6px 0 0;
+  color: var(--text-muted);
+  font-size: 13px;
+}
+
+.tender-card-reasons {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 14px;
+}
+
+.tender-card-reasons li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.tender-card-reason-positive {
+  color: var(--status-positive);
+}
+
+.tender-card-reason-negative {
+  color: var(--status-warning);
+}
+
+.tender-card-documents {
+  margin: 14px 0 0;
+  color: var(--text-secondary);
+  font-size: 13px;
+}
+
+.tender-card-deadline {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+  color: var(--text-muted);
+  text-align: right;
+}
+
+.tender-card-days {
+  margin: 4px 0 0;
+  color: var(--text-primary);
+  font-size: 18px;
+}
+
+.tender-card-closes {
+  margin: 0;
+  font-size: 13px;
+}
+
+@media (max-width: 900px) {
+  .tender-card {
+    grid-template-columns: 1fr;
+  }
+
+  .tender-card-deadline {
+    align-items: flex-start;
+    text-align: left;
+  }
+}
