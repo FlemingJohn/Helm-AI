@@ -65,26 +65,6 @@
   text-align: center;
 }
 
-.data-table-row-tone-positive .data-table-cell:first-child {
-  box-shadow: inset 3px 0 0 var(--status-positive);
-}
-
-.data-table-row-tone-warning .data-table-cell:first-child {
-  box-shadow: inset 3px 0 0 var(--status-warning);
-}
-
-.data-table-row-tone-negative .data-table-cell:first-child {
-  box-shadow: inset 3px 0 0 var(--status-negative);
-}
-
-.data-table-row-tone-signal .data-table-cell:first-child {
-  box-shadow: inset 3px 0 0 var(--accent-signal);
-}
-
-.data-table-row-tone-neutral .data-table-cell:first-child {
-  box-shadow: inset 3px 0 0 var(--border-strong);
-}
-
 .data-table-row-clickable:focus-visible {
   outline: 2px solid var(--accent-signal);
   outline-offset: -2px;
