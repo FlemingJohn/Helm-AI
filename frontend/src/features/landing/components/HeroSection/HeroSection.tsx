@@ -1,6 +1,10 @@
 import { GrainBackground } from "../../../../shared/components/GrainBackground/GrainBackground";
+import { StudioIcon } from "../../../../shared/components/Icons/StudioIcon";
 import { useHeroPrompt } from "../../hooks/useHeroPrompt";
+import { AudienceStrip } from "./AudienceStrip";
+import { HeroHeadline } from "./HeroHeadline";
 import { PromptBox } from "./PromptBox";
+import { WireframeCard } from "./WireframeCard";
 import "../../styles/HeroSection.css";
 
 export const HeroSection = () => {
@@ -9,18 +13,18 @@ export const HeroSection = () => {
   return (
     <section className="hero-section" id="top">
       <GrainBackground />
-      <div className="hero-section-content">
-        <span className="hero-section-badge">
-          <span className="hero-section-badge-tag">New</span>
-          Agent studio for marine design and engineering
-        </span>
+      <WireframeCard position="left" />
+      <WireframeCard position="bottom-left" />
+      <WireframeCard position="right" />
 
-        <h1 className="hero-section-headline">
-          <span className="hero-section-line">Quotes, tenders and hull checks,</span>
-          <span className="hero-section-line hero-section-line-second">
-            run by agents you approve<span className="text-signal-stop">.</span>
-          </span>
-        </h1>
+      <div className="hero-section-content">
+        <a className="hero-section-badge" href="#platform">
+          <span className="hero-section-badge-tag">New</span>
+          Introducing Helm, the agent studio for marine engineering
+          <StudioIcon name="arrow-right" size={13} />
+        </a>
+
+        <HeroHeadline />
 
         <PromptBox
           promptText={promptText}
@@ -30,6 +34,8 @@ export const HeroSection = () => {
           onSubmitPrompt={submitPrompt}
         />
       </div>
+
+      <AudienceStrip />
     </section>
   );
 };
