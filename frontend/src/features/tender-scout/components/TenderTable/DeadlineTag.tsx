@@ -7,10 +7,10 @@ export const DeadlineTag = ({ closesOn, today }: DeadlineTagProps) => {
   const closesOnLabel = new Date(closesOn).toLocaleDateString("en-IN", { day: "numeric", month: "short" });
 
   if (daysLeft <= 7) {
-    return <Tag label={`${daysLeft} days · ${closesOnLabel}`} iconName="clock" tone="negative" />;
+    return <Tag label={`${closesOnLabel}, in ${daysLeft} days`} iconName="clock" tone="negative" />;
   }
   if (daysLeft <= 14) {
-    return <Tag label={`${daysLeft} days · ${closesOnLabel}`} iconName="clock" tone="warning" />;
+    return <Tag label={`${closesOnLabel}, in ${daysLeft} days`} iconName="clock" tone="warning" />;
   }
-  return <Tag label={`${daysLeft} days · ${closesOnLabel}`} iconName="clock" />;
+  return <Tag label={`${closesOnLabel}, in ${daysLeft} days`} iconName="clock" />;
 };
