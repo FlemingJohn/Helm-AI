@@ -1,4 +1,5 @@
 import type { ComplianceCheck, ComplianceFinding, FindingSeverity } from "../../../shared/types/compliance";
+import type { KnowledgeDocument } from "../../../shared/types/knowledge";
 import type { Vessel } from "../../../shared/types/vessel";
 
 export interface FindingCounts {
@@ -12,10 +13,19 @@ export interface CheckSummaryProps {
   findingCounts: FindingCounts;
 }
 
+export type FindingView = "all" | "failing";
+
 export interface FindingListProps {
   findings: ComplianceFinding[];
-  showFailingOnly: boolean;
-  onToggleFailingOnly: () => void;
+  findingView: FindingView;
+  onFindingViewChange: (findingView: FindingView) => void;
+}
+
+export interface CheckSetupProps {
+  complianceCheck: ComplianceCheck;
+  ruleBooks: KnowledgeDocument[];
+  selectedRuleBookId: string;
+  onSelectRuleBook: (ruleBookId: string) => void;
 }
 
 export interface FindingCardProps {
