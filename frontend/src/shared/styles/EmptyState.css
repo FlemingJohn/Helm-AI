@@ -9,18 +9,6 @@
   text-align: center;
 }
 
-.empty-state-icon {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 42px;
-  height: 42px;
-  border: 1px solid var(--border-subtle);
-  border-radius: 10px;
-  background: var(--app-panel-raised);
-  color: var(--text-secondary);
-}
-
 .empty-state-title {
   margin: 16px 0 8px;
   font-size: 17px;
