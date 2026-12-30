@@ -1,14 +1,26 @@
 import type { ReactNode } from "react";
 import type { StudioIconName } from "./icon";
+import type { MetaItem } from "./metaChip";
 
 export interface PageBackLink {
   label: string;
   to: string;
 }
 
+export interface PageHeaderProps {
+  title: string;
+  iconName?: StudioIconName;
+  description?: string;
+  metaItems?: MetaItem[];
+  backLink?: PageBackLink;
+  actions?: ReactNode;
+}
+
 export interface PageFrameProps {
   title?: string;
+  iconName?: StudioIconName;
   description?: string;
+  metaItems?: MetaItem[];
   backLink?: PageBackLink;
   actions?: ReactNode;
   children: ReactNode;
