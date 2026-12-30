@@ -1,0 +1,78 @@
+.tools-tab-note {
+  margin: 0 0 20px;
+  color: var(--text-secondary);
+  font-size: 14px;
+}
+
+.tools-tab-group {
+  margin-bottom: 20px;
+}
+
+.tools-tab-group-title {
+  margin: 0 0 10px;
+  color: var(--text-secondary);
+  font-size: 14px;
+  font-weight: var(--font-weight-regular);
+}
+
+.tools-tab-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 410px));
+  gap: 16px;
+}
+
+.integration-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 16px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+}
+
+.integration-card-text {
+  flex: 1;
+}
+
+.integration-card-name {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-size: 15px;
+  font-weight: var(--font-weight-regular);
+}
+
+.integration-card-description {
+  margin: 8px 0 0;
+  color: var(--text-secondary);
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.integration-card-add {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 7px;
+  background: transparent;
+  color: var(--text-primary);
+  cursor: pointer;
+}
+
+.integration-card-add:hover {
+  border-color: var(--border-strong);
+}
+
+.integration-card-connected {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 6px;
+  color: var(--status-positive);
+  font-size: 12px;
+}
