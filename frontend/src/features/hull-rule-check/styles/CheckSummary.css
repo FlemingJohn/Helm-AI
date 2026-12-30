@@ -10,25 +10,6 @@
   background: linear-gradient(180deg, var(--app-panel-raised), transparent);
 }
 
-.check-summary-document {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  min-width: 0;
-}
-
-.check-summary-file {
-  margin: 0;
-  font-family: var(--font-mono);
-  font-size: 14px;
-}
-
-.check-summary-detail {
-  margin: 3px 0 0;
-  color: var(--text-muted);
-  font-size: 12px;
-}
-
 .check-summary-counts {
   display: flex;
   flex-wrap: wrap;
