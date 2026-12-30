@@ -16,7 +16,9 @@ export const ProjectsPage = () => {
   return (
     <PageFrame
       title="Projects"
-      description="One project for each vessel or client job. Its quotes, tenders and rule checks stay together, with the next step on top."
+      iconName="anchor"
+      description="Keeps the quotes, tenders and rule checks for each vessel or client job in one place."
+      metaItems={[{ iconName: "anchor", label: `${projectStats.activeCount} active projects` }]}
       actions={
         <Button variant="solid">
           <StudioIcon name="plus" />
