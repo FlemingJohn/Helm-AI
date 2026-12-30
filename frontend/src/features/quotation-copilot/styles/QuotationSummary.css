@@ -2,10 +2,9 @@
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 20px;
-  padding: 20px 22px;
-  border-radius: var(--radius-large);
-  border: 1px solid var(--border-faint);
-  background: var(--surface-raised);
+  padding: 16px 18px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
 }
 
 .summary-field-label {
