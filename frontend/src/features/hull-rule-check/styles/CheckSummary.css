@@ -2,14 +2,13 @@
   display: grid;
   grid-template-columns: minmax(0, 2fr) 120px 120px minmax(0, 1.4fr);
   gap: 16px;
-  margin-bottom: 28px;
+  margin-bottom: 20px;
 }
 
 .check-summary > div {
-  padding: 20px;
-  border-radius: var(--radius-large);
-  border: 1px solid var(--border-faint);
-  background: var(--surface-raised);
+  padding: 16px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
 }
 
 .check-summary .text-eyebrow {
@@ -31,7 +30,7 @@
 
 .check-summary-count-value {
   margin: 0 0 10px;
-  font-size: 40px;
+  font-size: 32px;
   letter-spacing: var(--tracking-title);
 }
 
