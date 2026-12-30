@@ -28,4 +28,16 @@ export const workflowRuns: WorkflowRun[] = [
       { id: "step-4", label: "Naval architect signs off", detail: "Report waits for sign-off", agentName: "Approval gate", status: "running", needsApproval: true },
     ],
   },
+  {
+    id: "run-3",
+    workflowName: "Morning tender digest",
+    startedOn: "2026-12-30T07:00:00",
+    elapsedSeconds: 96,
+    costInRupees: 12,
+    steps: [
+      { id: "step-1", label: "Portals read", detail: "2 portals, 31 new notices", agentName: "Tender agent", status: "done", needsApproval: false },
+      { id: "step-2", label: "Tenders scored", detail: "4 tenders above a fit of 50", agentName: "Tender agent", status: "done", needsApproval: false },
+      { id: "step-3", label: "Digest sent", detail: "Mailed to the bids team", agentName: "Delivery agent", status: "done", needsApproval: false },
+    ],
+  },
 ];
