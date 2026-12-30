@@ -36,7 +36,7 @@ export const DataTable = <RowType,>({
   return (
     <div className="data-table-frame">
       <div className="data-table-scroll">
-        <table className="data-table" aria-label={label} aria-busy={isLoading}>
+        <table className={isHeaderHidden ? "data-table" : "data-table data-table-headed"} aria-label={label} aria-busy={isLoading}>
           {isHeaderHidden ? null : (
             <thead>
               <tr>
