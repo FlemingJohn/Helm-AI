@@ -7,16 +7,6 @@
   border-radius: 12px;
 }
 
-.summary-field-label {
-  margin: 0;
-}
-
-.summary-field-value {
-  margin: 8px 0 0;
-  font-size: 14px;
-  line-height: 1.4;
-}
-
 .quotation-summary-status {
   display: flex;
   flex-direction: column;
