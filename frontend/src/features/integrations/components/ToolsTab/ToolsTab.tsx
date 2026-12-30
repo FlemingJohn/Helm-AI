@@ -1,4 +1,5 @@
 import { EmptyState } from "../../../../shared/components/EmptyState/EmptyState";
+import { SectionHeading } from "../../../../shared/components/SectionHeading/SectionHeading";
 import type { ToolsTabProps } from "../../interfaces/integrations";
 import { IntegrationCard } from "./IntegrationCard";
 import "../../styles/ToolsTab.css";
@@ -13,7 +14,7 @@ export const ToolsTab = ({ groups }: ToolsTabProps) => {
       <p className="tools-tab-note">Tools do fixed jobs the same way every time: read the inbox, pull a rate sheet, post a won quote.</p>
       {groups.map((group) => (
         <section key={group.name} className="tools-tab-group" aria-label={group.name}>
-          <h2 className="tools-tab-group-title">{group.name}</h2>
+          <SectionHeading title={group.name} size="small" />
           <div className="tools-tab-grid">
             {group.integrations.map((integration) => (
               <IntegrationCard key={integration.id} integration={integration} />
