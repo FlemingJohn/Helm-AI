@@ -1,21 +1,11 @@
-import { IconTile } from "../../../../shared/components/IconTile/IconTile";
+import { MetaChipRow } from "../../../../shared/components/MetaChip/MetaChipRow";
 import { StudioIcon } from "../../../../shared/components/Icons/StudioIcon";
 import { Tag } from "../../../../shared/components/Tag/Tag";
-import { formatDate } from "../../../../shared/formatters/formatDate";
 import type { CheckSummaryProps } from "../../interfaces/hullRuleCheck";
 import "../../styles/CheckSummary.css";
 
-export const CheckSummary = ({ complianceCheck, vessel, findingCounts }: CheckSummaryProps) => (
+export const CheckSummary = ({ complianceCheck, findingCounts }: CheckSummaryProps) => (
   <section className="check-summary" aria-label="Check summary">
-    <div className="check-summary-document">
-      <IconTile iconName="drawing" tone="trigger" isTinted />
-      <div className="check-summary-document-text">
-        <p className="check-summary-file">{complianceCheck.documentName}</p>
-        <p className="check-summary-detail">
-          {vessel?.name ?? "No vessel"} · {complianceCheck.ruleBookName}
-        </p>
-      </div>
-    </div>
     <div className="check-summary-counts">
       <span className="check-summary-result check-summary-result-failing">
         <StudioIcon name="alert" size={14} />
@@ -30,8 +20,12 @@ export const CheckSummary = ({ complianceCheck, vessel, findingCounts }: CheckSu
         {findingCounts.passing} passing
       </span>
     </div>
-    <p className="check-summary-detail">
-      Checked {formatDate(complianceCheck.checkedOn)} · sign-off by {complianceCheck.signOffBy}
-    </p>
+    <MetaChipRow
+      label="Rule book and sign-off"
+      items={[
+        { iconName: "book", label: complianceCheck.ruleBookName },
+        { iconName: "user", label: `Sign-off by ${complianceCheck.signOffBy}` },
+      ]}
+    />
   </section>
 );
