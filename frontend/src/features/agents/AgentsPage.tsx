@@ -10,13 +10,18 @@ import { useAgentFilters } from "./hooks/useAgentFilters";
 import "./styles/AgentsPage.css";
 
 export const AgentsPage = () => {
-  const { searchText, setSearchText, getAgents, totalCount } = useAgentFilters();
+  const { searchText, setSearchText, getAgents } = useAgentFilters();
   const isLoading = useSimulatedLoading();
 
   return (
     <PageFrame
       title="Agents"
-      description="Agents do the reading and drafting inside your workflows. Each one has its own tools, skills and instructions."
+      iconName="agent"
+      description="Agents do the reading and drafting inside your workflows, each with its own tools and instructions."
+      metaItems={[
+        { iconName: "shield", label: `${getAgents("system").length} system` },
+        { iconName: "users", label: `${getAgents("custom").length} custom` },
+      ]}
       actions={
         <Button variant="solid">
           <StudioIcon name="plus" />
@@ -25,7 +30,7 @@ export const AgentsPage = () => {
       }
     >
       <div className="agents-page">
-        <PageToolbar note={`${totalCount} agents in this workspace.`}>
+        <PageToolbar>
           <SearchField label="Search agents" value={searchText} onChange={setSearchText} />
         </PageToolbar>
         {agentSections.map((section) => (
