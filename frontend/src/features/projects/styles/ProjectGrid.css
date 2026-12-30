@@ -1,50 +1,7 @@
-.project-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-  gap: 12px;
-}
-
-.project-card {
-  display: flex;
-  flex-direction: column;
-  padding: 16px;
-  border: 1px solid var(--border-subtle);
-  border-radius: 12px;
-}
-
-.project-card-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 14px;
-}
-
-.project-card-icon {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 36px;
-  height: 36px;
-  border: 1px solid var(--border-subtle);
-  border-radius: 9px;
-  background: var(--app-panel-raised);
-}
-
-.project-card-title {
-  margin: 0;
-  font-size: 15px;
-  font-weight: var(--font-weight-medium);
-}
-
-.project-card-meta {
-  margin: 4px 0 14px;
-  color: var(--text-muted);
-  font-size: 13px;
-}
-
 .project-card-counts {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-top: 14px;
   border: 1px solid var(--border-faint);
   border-radius: var(--radius-small);
 }
@@ -65,15 +22,6 @@
 }
 
 .project-count-label {
-  color: var(--text-muted);
-  font-size: 12px;
-}
-
-.project-card-footer {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-top: 14px;
   color: var(--text-muted);
   font-size: 12px;
 }
