@@ -19,9 +19,8 @@ export const SettingsRail = ({ activeSection }: SettingsRailProps) => {
         <Avatar initials={account.initials} />
         <span>
           <span className="settings-rail-name">{account.name}</span>
-          <span className="settings-rail-workspace">
-            {account.workspaceName} · {account.planName}
-          </span>
+          <span className="settings-rail-workspace">{account.workspaceName}</span>
+          <span className="settings-rail-workspace">{account.planName} plan</span>
         </span>
       </div>
       <SearchField label="Search settings" value={searchText} onChange={setSearchText} />
