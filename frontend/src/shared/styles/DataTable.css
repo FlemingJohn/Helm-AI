@@ -48,6 +48,18 @@
   background: var(--surface-hover);
 }
 
+.data-table-cell-wrap {
+  overflow-wrap: anywhere;
+  line-height: 1.4;
+}
+
+.data-table-cell-term {
+  width: 40%;
+  color: var(--text-muted);
+  font-size: 13px;
+  white-space: nowrap;
+}
+
 .data-table-cell-muted {
   color: var(--text-secondary);
   font-size: 13px;
