@@ -1,6 +1,6 @@
 import { formatRupees } from "../../../../shared/formatters/formatRupees";
 import type { RunHeaderProps } from "../../interfaces/workflowRun";
-import { RunMetric } from "./RunMetric";
+import { StatField } from "../../../../shared/components/StatField/StatField";
 import "../../styles/RunHeader.css";
 
 export const RunHeader = ({ run, completedStepCount }: RunHeaderProps) => {
@@ -15,10 +15,10 @@ export const RunHeader = ({ run, completedStepCount }: RunHeaderProps) => {
     <header className="run-header">
       <h2 className="run-header-title">{run.workflowName}</h2>
       <div className="run-header-metrics">
-        <RunMetric label="Started" value={startedAt} />
-        <RunMetric label="Steps done" value={`${completedStepCount} of ${run.steps.length}`} />
-        <RunMetric label="Time" value={`${run.elapsedSeconds} seconds`} />
-        <RunMetric label="Cost" value={formatRupees(run.costInRupees)} />
+        <StatField isMono label="Started" value={startedAt} />
+        <StatField isMono label="Steps done" value={`${completedStepCount} of ${run.steps.length}`} />
+        <StatField isMono label="Time" value={`${run.elapsedSeconds} seconds`} />
+        <StatField isMono label="Cost" value={formatRupees(run.costInRupees)} />
       </div>
     </header>
   );
