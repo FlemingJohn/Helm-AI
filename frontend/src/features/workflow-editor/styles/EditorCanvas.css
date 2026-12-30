@@ -87,20 +87,5 @@
 }
 
 .editor-canvas-add {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 32px;
-  height: 32px;
   margin: 87px 0 0 24px;
-  border: 1px dashed var(--border-strong);
-  border-radius: var(--radius-small);
-  background: var(--app-panel);
-  color: var(--text-secondary);
-  cursor: pointer;
-}
-
-.editor-canvas-add:hover {
-  color: var(--text-primary);
-  border-color: var(--text-secondary);
 }
