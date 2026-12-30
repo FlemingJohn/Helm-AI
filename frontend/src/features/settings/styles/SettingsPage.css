@@ -1,25 +1,7 @@
-.settings-page {
-  position: fixed;
-  inset: 0;
-  z-index: 50;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 24px;
-  background: rgba(0, 0, 0, 0.62);
-}
-
-.settings-dialog {
+.settings-layout {
   display: grid;
   grid-template-columns: 216px minmax(0, 1fr);
-  width: min(1080px, 100%);
-  height: min(700px, 100%);
-  border: 1px solid var(--border-subtle);
-  border-radius: 14px;
-  background: var(--app-panel);
-  box-shadow: var(--shadow-card);
-  overflow: hidden;
-  animation: popover-enter 160ms var(--motion-ease-out);
+  height: 100%;
 }
 
 .settings-content {
@@ -32,32 +14,4 @@
   position: absolute;
   top: 20px;
   right: 20px;
-  display: inline-flex;
-  padding: 4px;
-  border: none;
-  border-radius: 6px;
-  background: transparent;
-  color: var(--text-secondary);
-  cursor: pointer;
-}
-
-.settings-close:hover {
-  background: var(--surface-hover);
-  color: var(--text-primary);
-}
-
-.settings-section-heading {
-  margin-bottom: 20px;
-}
-
-.settings-section-title {
-  margin: 0;
-  font-size: 18px;
-  font-weight: var(--font-weight-medium);
-}
-
-.settings-section-description {
-  margin: 4px 0 0;
-  color: var(--text-secondary);
-  font-size: 14px;
 }
