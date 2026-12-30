@@ -1,13 +1,15 @@
 .stat-card {
   display: grid;
   grid-template-areas:
-    "label"
-    "value"
-    "caption";
-  grid-template-columns: minmax(0, 1fr);
+    "label label"
+    "value chart"
+    "caption chart";
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-rows: auto auto 1fr;
   align-content: start;
+  column-gap: 16px;
   row-gap: 8px;
-  padding: 14px 16px;
+  padding: 16px 18px;
   border: 1px solid var(--border-subtle);
   border-radius: 12px;
   background: var(--app-panel-raised);
@@ -33,8 +35,8 @@
 
 .stat-card-value {
   grid-area: value;
-  margin: 0;
-  font-size: 26px;
+  margin: 4px 0 0;
+  font-size: 28px;
   font-variant-numeric: tabular-nums;
   letter-spacing: var(--tracking-title);
   line-height: 1.1;
@@ -43,11 +45,17 @@
 .stat-card-caption {
   grid-area: caption;
   margin: 0;
-  overflow: hidden;
   color: var(--text-muted);
   font-size: 12px;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  line-height: 1.4;
+}
+
+.stat-card-chart {
+  display: flex;
+  grid-area: chart;
+  align-items: flex-end;
+  align-self: end;
+  justify-content: flex-end;
 }
 
 @media (max-width: 640px) {
@@ -56,20 +64,23 @@
       "label value"
       "caption value";
     grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-rows: auto auto;
     align-items: center;
-    column-gap: 16px;
     row-gap: 4px;
     padding: 12px 14px;
   }
 
   .stat-card-value {
+    margin: 0;
     font-size: 24px;
     text-align: right;
   }
 
   .stat-card-caption {
     padding-left: 36px;
-    line-height: 1.4;
-    white-space: normal;
+  }
+
+  .stat-card-chart {
+    display: none;
   }
 }
