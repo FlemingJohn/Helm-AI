@@ -1,19 +1,13 @@
-import { StatusBadge } from "../../../../shared/components/StatusBadge/StatusBadge";
-import { getApprovalStatusLabel, getApprovalStatusTone } from "../../../../shared/formatters/formatApprovalStatus";
+import { StatField } from "../../../../shared/components/StatField/StatField";
 import { formatDate } from "../../../../shared/formatters/formatDate";
 import type { QuotationSummaryProps } from "../../interfaces/quotation";
-import { StatField } from "../../../../shared/components/StatField/StatField";
 import "../../styles/QuotationSummary.css";
 
 export const QuotationSummary = ({ quotation, vessel, priceSheet }: QuotationSummaryProps) => (
-  <section className="quotation-summary">
-    <StatField label="Client" value={quotation.clientName} />
-    <StatField label="Vessel" value={vessel ? `${vessel.name}, ${vessel.lengthInMetres} m` : "Not linked"} />
-    <StatField label="Rate sheet" value={`${priceSheet.fileName} · ${priceSheet.rowCount} rows`} />
-    <StatField label="Version" value={`v${quotation.version} · ${formatDate(quotation.updatedOn)}`} />
-    <div className="quotation-summary-status">
-      <StatusBadge label={getApprovalStatusLabel(quotation.status)} tone={getApprovalStatusTone(quotation.status)} />
-      <p className="quotation-summary-approver">Approver: {quotation.approver}</p>
-    </div>
+  <section className="quotation-summary" aria-label="Quote details">
+    <StatField iconName="user" label="Client" value={quotation.clientName} />
+    <StatField iconName="anchor" label="Vessel" value={vessel ? `${vessel.name}, ${vessel.lengthInMetres} m` : "Not linked"} />
+    <StatField iconName="sheet" label="Rate sheet" value={`${priceSheet.fileName} · ${priceSheet.rowCount} rows`} />
+    <StatField iconName="history" label="Version" value={`v${quotation.version} · ${formatDate(quotation.updatedOn)}`} />
   </section>
 );
