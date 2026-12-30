@@ -1,5 +1,5 @@
 import { Button } from "../../../../shared/components/Button/Button";
-import { StudioIcon } from "../../../../shared/components/Icons/StudioIcon";
+import { IconTile } from "../../../../shared/components/IconTile/IconTile";
 import { formatDate } from "../../../../shared/formatters/formatDate";
 import type { ApprovalInboxRowProps } from "../../interfaces/workflowRun";
 
@@ -8,9 +8,7 @@ export const ApprovalInboxRow = ({ approval, onDecide }: ApprovalInboxRowProps) 
 
   return (
     <li className="approval-inbox-row">
-      <span className="approval-inbox-icon">
-        <StudioIcon name={isQuotation ? "quotation" : "hull"} />
-      </span>
+      <IconTile iconName={isQuotation ? "quotation" : "hull"} />
       <div className="approval-inbox-text">
         <p className="approval-inbox-title">{approval.title}</p>
         <p className="approval-inbox-meta">
