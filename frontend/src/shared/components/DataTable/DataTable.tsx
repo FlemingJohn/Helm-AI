@@ -15,7 +15,6 @@ export const DataTable = <RowType,>({
   getRowId,
   selectedRowId,
   onRowClick,
-  getRowTone,
   emptyMessage,
   isLoading = false,
   isPaginated = true,
@@ -57,8 +56,7 @@ export const DataTable = <RowType,>({
                 ))
               : table.pageRows.map((row) => {
                   const rowId = getRowId(row);
-                  const rowToneClassName = getRowTone ? `data-table-row-tone-${getRowTone(row)}` : "";
-                  const rowClassNames = ["data-table-row", isClickable ? "data-table-row-clickable" : "", rowId === selectedRowId ? "data-table-row-selected" : "", rowToneClassName]
+                  const rowClassNames = ["data-table-row", isClickable ? "data-table-row-clickable" : "", rowId === selectedRowId ? "data-table-row-selected" : ""]
                     .filter(Boolean)
                     .join(" ");
                   return (
