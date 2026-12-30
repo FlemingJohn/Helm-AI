@@ -39,9 +39,7 @@ const runColumns: DataTableColumn<WorkflowRun>[] = [
         <IconTile iconName={run.iconName} tone="agent" size="small" isTinted />
         <span>
           <span className="runs-table-name">{run.workflowName}</span>
-          <span className="runs-table-trigger">
-            {run.triggerLabel} · {run.projectName}
-          </span>
+          <span className="runs-table-trigger">{run.projectName}</span>
         </span>
       </span>
     ),
@@ -83,7 +81,6 @@ export const RunsTable = ({ runs, selectedRunId, isLoading, isCompact, onSelectR
     columns={isCompact ? compactColumns : runColumns}
     rows={runs}
     getRowId={(run) => run.id}
-    getRowTone={getRunTone}
     selectedRowId={selectedRunId}
     onRowClick={(run) => onSelectRun(run.id)}
     isLoading={isLoading}
