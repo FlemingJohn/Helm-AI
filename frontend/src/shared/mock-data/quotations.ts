@@ -26,5 +26,12 @@ export const quotations: Quotation[] = [
     version: 2,
     updatedOn: "2026-12-29",
     priceSheetId: "sheet-1",
+    enquiry: {
+      senderName: "Procurement desk, Coastal Authority (sample)",
+      subject: "RFQ: hull plate renewal and repaint, patrol boat 32 m",
+      receivedOn: "2026-12-27",
+      attachmentNames: ["repair-list.pdf", "hull-survey-photos.zip"],
+      excerpt: "Please quote for renewal of bottom shell plates, full blast and repaint, and replacement of anodes during the January dry-dock.",
+    },
   },
 ];
