@@ -1,0 +1,36 @@
+.side-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 16px 18px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+  background: var(--app-panel-raised);
+  animation: popover-enter 160ms var(--motion-ease-out);
+}
+
+.side-panel-floating {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  bottom: 64px;
+  z-index: 10;
+  width: 340px;
+  box-shadow: var(--shadow-card);
+  overflow-y: auto;
+}
+
+.side-panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 28px;
+}
+
+.side-panel-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--text-secondary);
+  font-size: 13px;
+}
