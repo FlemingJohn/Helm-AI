@@ -1,0 +1,27 @@
+.stat-bars,
+.stat-ring {
+  flex-shrink: 0;
+}
+
+.stat-bars-bar {
+  fill: var(--surface-glass);
+}
+
+.stat-bars-bar-latest {
+  fill: var(--accent-signal);
+}
+
+.stat-ring-track,
+.stat-ring-fill {
+  fill: none;
+  stroke-width: 4;
+}
+
+.stat-ring-track {
+  stroke: var(--surface-glass);
+}
+
+.stat-ring-fill {
+  stroke: var(--accent-signal);
+  stroke-linecap: round;
+}
