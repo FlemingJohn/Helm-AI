@@ -1,9 +1,10 @@
 import { useState } from "react";
+import { MenuOption } from "../../../../shared/components/MenuOption/MenuOption";
+import { MenuSection } from "../../../../shared/components/MenuSection/MenuSection";
 import { Popover } from "../../../../shared/components/Popover/Popover";
 import { SearchField } from "../../../../shared/components/SearchField/SearchField";
-import { StudioIcon } from "../../../../shared/components/Icons/StudioIcon";
-import type { AddNodeMenuProps } from "../../interfaces/workflowEditor";
 import { addNodeOptions } from "../../content/addNodeOptions";
+import type { AddNodeMenuProps } from "../../interfaces/workflowEditor";
 import "../../styles/AddNodeMenu.css";
 
 export const AddNodeMenu = ({ isOpen, onClose }: AddNodeMenuProps) => {
@@ -13,21 +14,22 @@ export const AddNodeMenu = ({ isOpen, onClose }: AddNodeMenuProps) => {
 
   return (
     <Popover isOpen={isOpen} onClose={onClose} className="add-node-menu">
-      <p className="add-node-menu-title">Add a step</p>
-      <SearchField label="Search steps" value={searchText} onChange={setSearchText} />
-      <div className="add-node-menu-options">
+      <MenuSection title="Add a step">
+        <SearchField label="Search steps" value={searchText} onChange={setSearchText} />
+      </MenuSection>
+      <MenuSection>
         {matchingOptions.map((option) => (
-          <button key={option.kind} type="button" className="add-node-menu-option" onClick={onClose}>
-            <span className={`add-node-menu-icon add-node-menu-icon-${option.kind}`}>
-              <StudioIcon name={option.iconName} />
-            </span>
-            <span>
-              <span className="add-node-menu-label">{option.label}</span>
-              <span className="add-node-menu-description">{option.description}</span>
-            </span>
-          </button>
+          <MenuOption
+            key={option.kind}
+            label={option.label}
+            description={option.description}
+            iconName={option.iconName}
+            iconTone="tile"
+            iconTileTone={option.kind}
+            onSelect={onClose}
+          />
         ))}
-      </div>
+      </MenuSection>
     </Popover>
   );
 };
