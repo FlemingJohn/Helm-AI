@@ -1,0 +1,27 @@
+.popover {
+  position: absolute;
+  z-index: 40;
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+  background: var(--app-panel-raised);
+  box-shadow: var(--shadow-card);
+  animation: popover-enter 140ms var(--motion-ease-out);
+}
+
+.recents-filter-popover {
+  top: 30px;
+  left: -10px;
+  width: 238px;
+}
+
+.get-started-popover {
+  bottom: 0;
+  left: calc(100% + 14px);
+  width: 300px;
+}
+
+.account-popover {
+  bottom: calc(100% + 8px);
+  left: -6px;
+  width: 262px;
+}
