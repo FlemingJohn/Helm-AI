@@ -3,3 +3,9 @@
   align-items: center;
   gap: 10px;
 }
+
+.knowledge-table-used-by {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
