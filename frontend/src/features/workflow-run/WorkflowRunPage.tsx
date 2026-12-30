@@ -23,7 +23,7 @@ import "./styles/WorkflowRunPage.css";
 export const WorkflowRunPage = () => {
   const [runsView, setRunsView] = useState<RunsView>("runs");
   const workflowRun = useWorkflowRun();
-  const { openApprovals, decideApproval } = useApprovalInbox();
+  const { openApprovals, selectedApprovalId, setSelectedApprovalId, decideApproval } = useApprovalInbox();
   const runStats = useRunStats(workflowRun.runs);
   const { pendingDecision, askForDecision, confirmDecision, cancelDecision } = usePendingDecision();
   const { showToast } = useToast();
@@ -87,7 +87,12 @@ export const WorkflowRunPage = () => {
   return (
     <PageFrame
       title="Runs and approvals"
-      description="Every workflow run, step by step, and the drafts that wait for a person before anything goes out."
+      iconName="run"
+      description="Follow each workflow run step by step and approve drafts before anything goes out."
+      metaItems={[
+        { iconName: "run", label: `${workflowRun.runs.length} runs` },
+        { iconName: "shield", label: `${openApprovals.length} waiting for approval` },
+      ]}
       actions={<SegmentedTabs label="Runs view" options={viewOptions} selectedValue={runsView} onSelect={setRunsView} />}
     >
       <div className="workflow-run-page">
@@ -114,6 +119,8 @@ export const WorkflowRunPage = () => {
         ) : (
           <ApprovalInbox
             approvals={openApprovals}
+            selectedApprovalId={selectedApprovalId}
+            onSelect={setSelectedApprovalId}
             onApprove={(approval) => askAboutApproval("approve", approval)}
             onSendBack={(approval) => askAboutApproval("send_back", approval)}
           />
