@@ -1,0 +1,81 @@
+.editor-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 54px;
+  padding: 8px 16px 8px 18px;
+  border-bottom: 1px solid var(--app-panel-border);
+}
+
+.editor-header-back {
+  display: inline-flex;
+  padding: 4px;
+  border-radius: 6px;
+  color: var(--text-secondary);
+}
+
+.editor-header-back:hover {
+  background: var(--surface-hover);
+  color: var(--text-primary);
+}
+
+.editor-header-divider {
+  width: 1px;
+  height: 20px;
+  background: var(--border-subtle);
+}
+
+.editor-header-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 7px;
+}
+
+.editor-header-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.editor-header-name-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.editor-header-name {
+  margin: 0;
+  font-size: 15px;
+  font-weight: var(--font-weight-regular);
+}
+
+.editor-header-rename {
+  display: inline-flex;
+  padding: 2px;
+  border: none;
+  background: transparent;
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+
+.editor-header-pill {
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: rgba(232, 176, 74, 0.14);
+  color: var(--status-warning);
+  font-size: 12px;
+}
+
+.editor-header-subtitle {
+  margin: 2px 0 0;
+  color: var(--text-muted);
+  font-size: 12px;
+}
+
+.editor-header-actions {
+  display: flex;
+  gap: 8px;
+}
