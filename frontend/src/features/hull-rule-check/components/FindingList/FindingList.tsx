@@ -1,3 +1,4 @@
+import { SectionHeading } from "../../../../shared/components/SectionHeading/SectionHeading";
 import { SegmentedTabs } from "../../../../shared/components/SegmentedTabs/SegmentedTabs";
 import type { FilterChipOption } from "../../../../shared/interfaces/pageFrame";
 import type { FindingListProps, FindingView } from "../../interfaces/hullRuleCheck";
@@ -11,10 +12,10 @@ const findingViewOptions: FilterChipOption<FindingView>[] = [
 
 export const FindingList = ({ findings, findingView, onFindingViewChange }: FindingListProps) => (
   <section className="finding-list">
-    <header className="finding-list-header">
-      <h2 className="finding-list-title">Findings</h2>
-      <SegmentedTabs label="Finding view" options={findingViewOptions} selectedValue={findingView} onSelect={onFindingViewChange} />
-    </header>
+    <SectionHeading
+      title="Findings"
+      action={<SegmentedTabs label="Finding view" options={findingViewOptions} selectedValue={findingView} onSelect={onFindingViewChange} />}
+    />
     <div className="finding-list-items">
       {findings.map((finding) => (
         <FindingCard key={finding.id} finding={finding} />
