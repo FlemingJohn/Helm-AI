@@ -3,36 +3,36 @@ import { agents } from "../../../shared/mock-data/agents";
 import { composerModes, effortOptions, modelOptions } from "../../../shared/mock-data/composerOptions";
 import { usageQuotas } from "../../../shared/mock-data/usageQuotas";
 import { vessels } from "../../../shared/mock-data/vessels";
-import type { ComposerDropdownOption } from "../interfaces/home";
+import type { DropdownOption } from "../../../shared/interfaces/menu";
 
-const agentOptions: ComposerDropdownOption[] = agents
+const agentOptions: DropdownOption[] = agents
   .filter((agent) => agent.origin === "system")
   .map((agent) => ({ value: agent.id, label: agent.name, description: agent.description }));
 
-const modeOptions: ComposerDropdownOption[] = composerModes.map((mode) => ({
+const modeOptions: DropdownOption[] = composerModes.map((mode) => ({
   value: mode.value,
   label: mode.label,
   description: mode.description,
 }));
 
-const modelDropdownOptions: ComposerDropdownOption[] = modelOptions.map((model) => ({
+const modelDropdownOptions: DropdownOption[] = modelOptions.map((model) => ({
   value: model.id,
   label: model.label,
   description: model.provider,
 }));
 
-const effortDropdownOptions: ComposerDropdownOption[] = effortOptions.map((effort) => ({
+const effortDropdownOptions: DropdownOption[] = effortOptions.map((effort) => ({
   value: effort.value,
   label: effort.label,
 }));
 
-const projectOptions: ComposerDropdownOption[] = vessels.map((vessel) => ({
+const projectOptions: DropdownOption[] = vessels.map((vessel) => ({
   value: vessel.id,
   label: vessel.name,
   description: vessel.owner,
 }));
 
-const findLabel = (options: ComposerDropdownOption[], value: string): string => {
+const findLabel = (options: DropdownOption[], value: string): string => {
   const matchingOption = options.find((option) => option.value === value);
   return matchingOption ? matchingOption.label : "";
 };
