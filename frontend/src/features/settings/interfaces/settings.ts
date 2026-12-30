@@ -23,8 +23,3 @@ export interface ThemeOption {
   value: ThemeChoice;
   label: string;
 }
-
-export interface SettingsSectionHeadingProps {
-  title: string;
-  description: string;
-}
