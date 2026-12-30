@@ -1,7 +1,7 @@
+import { CardGrid } from "../../../../shared/components/CardGrid/CardGrid";
 import { EmptyState } from "../../../../shared/components/EmptyState/EmptyState";
 import type { AgentGridProps } from "../../interfaces/agents";
 import { AgentCard } from "./AgentCard";
-import "../../styles/AgentGrid.css";
 
 export const AgentGrid = ({ agents }: AgentGridProps) => {
   if (agents.length === 0) {
@@ -9,10 +9,10 @@ export const AgentGrid = ({ agents }: AgentGridProps) => {
   }
 
   return (
-    <div className="agent-grid">
+    <CardGrid layout="three-columns">
       {agents.map((agent) => (
         <AgentCard key={agent.id} agent={agent} />
       ))}
-    </div>
+    </CardGrid>
   );
 };
