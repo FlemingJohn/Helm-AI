@@ -4,7 +4,7 @@ import type { AgentGridProps } from "../../interfaces/agents";
 import { AgentCard } from "./AgentCard";
 
 export const AgentGrid = ({ agents, origin }: AgentGridProps) => (
-  <CardGrid layout="three-columns">
+  <CardGrid layout="auto-narrow">
     {agents.map((agent) => (
       <AgentCard key={agent.id} agent={agent} />
     ))}
