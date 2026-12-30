@@ -17,7 +17,7 @@ export const OrganisationSection = () => {
       <SectionHeading title="Organisation" description={`Workspace defaults for everyone in ${account.workspaceName}.`} size="large" />
       <SettingGroup>
         <div className="organisation-section-workspace">
-          <SectionHeading title="Workspace" />
+          <SectionHeading title="Workspace" iconName="grid" />
           <dl className="organisation-section-facts">
             <div>
               <dt>Name</dt>
@@ -48,7 +48,7 @@ export const OrganisationSection = () => {
           }
         />
       </SettingGroup>
-      <SectionHeading title="Data" size="small" />
+      <SectionHeading title="Data" iconName="lock" size="small" />
       <SettingGroup>
         <SettingRow
           title="Keep data in India"
