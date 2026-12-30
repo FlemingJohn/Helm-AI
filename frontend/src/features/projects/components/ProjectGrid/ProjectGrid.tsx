@@ -1,3 +1,4 @@
+import { CardGrid } from "../../../../shared/components/CardGrid/CardGrid";
 import { EmptyState } from "../../../../shared/components/EmptyState/EmptyState";
 import type { ProjectGridProps } from "../../interfaces/projects";
 import { ProjectCard } from "./ProjectCard";
@@ -9,10 +10,10 @@ export const ProjectGrid = ({ projects }: ProjectGridProps) => {
   }
 
   return (
-    <div className="project-grid">
+    <CardGrid layout="auto-wide">
       {projects.map((project) => (
         <ProjectCard key={project.summary.id} project={project} />
       ))}
-    </div>
+    </CardGrid>
   );
 };
