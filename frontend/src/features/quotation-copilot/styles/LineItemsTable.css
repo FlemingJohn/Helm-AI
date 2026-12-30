@@ -10,12 +10,9 @@
 .line-items-table th {
   padding: 0 12px 12px 0;
   color: var(--text-muted);
-  font-family: var(--font-mono);
-  font-size: var(--text-eyebrow);
+  font-size: 13px;
   font-weight: var(--font-weight-regular);
-  letter-spacing: var(--tracking-eyebrow);
   text-align: left;
-  text-transform: uppercase;
 }
 
 .line-item-row td {
