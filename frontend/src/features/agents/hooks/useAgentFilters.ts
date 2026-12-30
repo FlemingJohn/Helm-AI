@@ -12,5 +12,5 @@ export const useAgentFilters = () => {
 
   const getAgents = (origin: AgentOrigin) => matchingAgents.filter((agent) => agent.origin === origin);
 
-  return { searchText, setSearchText, getAgents, totalCount: agents.length };
+  return { searchText, setSearchText, getAgents };
 };
