@@ -1,4 +1,5 @@
 import { Fragment } from "react";
+import { IconButton } from "../../../../shared/components/IconButton/IconButton";
 import { StudioIcon } from "../../../../shared/components/Icons/StudioIcon";
 import type { EditorCanvasProps } from "../../interfaces/workflowEditor";
 import { FlowConnector } from "./FlowConnector";
@@ -37,9 +38,9 @@ export const EditorCanvas = ({
             </div>
           </Fragment>
         ))}
-        <button type="button" className="editor-canvas-add" aria-label="Add a step" onClick={onOpenAddNode}>
-          <StudioIcon name="plus" />
-        </button>
+        <span className="editor-canvas-add">
+          <IconButton iconName="plus" label="Add a step" variant="dashed" onClick={onOpenAddNode} />
+        </span>
       </div>
     </div>
   );
