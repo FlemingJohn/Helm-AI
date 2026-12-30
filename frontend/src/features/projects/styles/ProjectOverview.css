@@ -1,0 +1,24 @@
+.project-overview {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 16px 18px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+  background: linear-gradient(180deg, var(--app-panel-raised), transparent);
+}
+
+.project-overview-next {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding-top: 12px;
+  border-top: 1px solid var(--border-faint);
+  color: var(--text-secondary);
+  font-size: 13px;
+}
+
+.project-overview-next svg {
+  color: var(--accent-signal);
+}
