@@ -1,0 +1,25 @@
+.card {
+  padding: 22px;
+  border-radius: var(--radius-large);
+  border: 1px solid var(--border-faint);
+  background: var(--surface-raised);
+}
+
+.card-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.card-eyebrow {
+  margin: 0 0 6px;
+}
+
+.card-title {
+  margin: 0;
+  font-size: var(--text-card-title);
+  font-weight: var(--font-weight-regular);
+  letter-spacing: var(--tracking-title);
+}
