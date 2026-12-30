@@ -44,7 +44,13 @@ export const TenderScoutPage = () => {
   return (
     <PageFrame
       title="Tender Scout"
-      description="Reads the tender portals every morning and scores each tender against your past projects, so you only open the ones worth a bid."
+      iconName="tender"
+      description="Finds new tenders every morning and scores each one against your past projects."
+      metaItems={[
+        { iconName: "globe", label: "2 portals" },
+        { iconName: "clock", label: "Read at 7 AM today" },
+        { iconName: "tender", label: `${tenderFilters.tenders.length} tenders` },
+      ]}
       actions={
         <Button variant="glass">
           <StudioIcon name="globe" />
@@ -54,7 +60,7 @@ export const TenderScoutPage = () => {
     >
       <div className="tender-scout-page">
         <TenderStats summary={tenderStats} />
-        <PageToolbar note="Read from 2 portals at 7 AM today.">
+        <PageToolbar>
           <SearchField label="Search tenders" value={tenderFilters.searchText} onChange={tenderFilters.setSearchText} />
           <FilterChips label="Filter tenders by status" options={tenderFilters.statusOptions} selectedValue={tenderFilters.selectedStatus} onSelect={tenderFilters.setSelectedStatus} />
         </PageToolbar>
