@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 
-export type DataTableCellKind = "text" | "muted" | "number";
+export type DataTableCellKind = "text" | "muted" | "number" | "wrap" | "term";
 
 export type DataTableSortDirection = "ascending" | "descending";
 
@@ -24,6 +24,7 @@ export interface DataTableProps<RowType> {
   emptyMessage?: string;
   isLoading?: boolean;
   isPaginated?: boolean;
+  isHeaderHidden?: boolean;
   initialPageSize?: number;
   pageSizeOptions?: number[];
 }
