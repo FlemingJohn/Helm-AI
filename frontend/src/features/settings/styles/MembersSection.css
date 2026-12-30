@@ -1,0 +1,53 @@
+.members-section-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+.members-section-table {
+  width: 100%;
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 14px;
+  overflow: hidden;
+}
+
+.members-section-table th {
+  height: 38px;
+  padding: 0 14px;
+  background: var(--app-panel-raised);
+  color: var(--text-muted);
+  font-size: 13px;
+  font-weight: var(--font-weight-regular);
+  text-align: left;
+}
+
+.members-section-table td {
+  height: 50px;
+  padding: 0 14px;
+  border-top: 1px solid var(--border-faint);
+}
+
+.members-section-name {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.members-section-avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-pill);
+  font-size: 11px;
+}
+
+.members-section-muted {
+  color: var(--text-secondary);
+}
