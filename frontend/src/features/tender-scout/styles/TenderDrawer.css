@@ -1,6 +1,12 @@
+.tender-drawer-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
 .tender-drawer-title {
   margin: 0 0 4px;
-  font-size: 17px;
+  font-size: 16px;
   font-weight: var(--font-weight-medium);
   line-height: 1.35;
 }
@@ -11,11 +17,17 @@
   font-size: 13px;
 }
 
+.tender-drawer-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
 .tender-drawer-list {
   display: flex;
   flex-direction: column;
   gap: 8px;
-  margin: 0;
+  margin: 10px 0 0;
   padding: 0;
   list-style: none;
   font-size: 13px;
@@ -37,10 +49,24 @@
 }
 
 .tender-drawer-documents li {
+  color: var(--text-muted);
+}
+
+.tender-drawer-documents .tender-drawer-document-ready {
   color: var(--text-secondary);
+}
+
+.tender-drawer-documents .tender-drawer-document-ready svg {
+  color: var(--status-positive);
+}
+
+.tender-drawer-ready {
+  color: var(--text-muted);
+  font-size: 12px;
 }
 
 .tender-drawer-actions {
   display: flex;
   gap: 8px;
+  padding-top: 4px;
 }
