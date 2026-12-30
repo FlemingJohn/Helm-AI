@@ -1,0 +1,11 @@
+.radio-mark {
+  flex-shrink: 0;
+  width: 14px;
+  height: 14px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-pill);
+}
+
+.radio-mark-selected {
+  border: 4px solid var(--text-primary);
+}
