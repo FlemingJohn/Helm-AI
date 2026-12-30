@@ -3,6 +3,7 @@ import { Button } from "../../shared/components/Button/Button";
 import { EmptyState } from "../../shared/components/EmptyState/EmptyState";
 import { StudioIcon } from "../../shared/components/Icons/StudioIcon";
 import { PageFrame } from "../../shared/components/PageFrame/PageFrame";
+import { StatusBadge } from "../../shared/components/StatusBadge/StatusBadge";
 import { ProjectOverview } from "./components/ProjectOverview/ProjectOverview";
 import { ProjectSidebar } from "./components/ProjectSidebar/ProjectSidebar";
 import { ProjectWorkList } from "./components/ProjectWorkList/ProjectWorkList";
@@ -29,15 +30,10 @@ export const ProjectDetailPage = () => {
       title={vessel?.name ?? "Project"}
       iconName="anchor"
       description="Everything for this vessel in one place, with the next step on top."
-      metaItems={[
-        { iconName: "anchor", label: vessel ? vessel.vesselType : "Unknown type" },
-        { iconName: "ruler", label: vessel ? `${vessel.lengthInMetres} m` : "Unknown length" },
-        { iconName: "user", label: vessel ? vessel.owner : "Unknown owner" },
-        { iconName: "layers", label: summary.stage },
-      ]}
       backLink={{ label: "Projects", to: "/studio/projects" }}
       actions={
         <>
+          <StatusBadge label={summary.stage} tone="neutral" />
           <Button variant="glass" onClick={() => navigate("/studio/hull-checks")}>
             <StudioIcon name="upload" />
             Check a drawing
