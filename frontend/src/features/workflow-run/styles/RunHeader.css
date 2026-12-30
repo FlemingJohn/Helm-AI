@@ -19,8 +19,10 @@
   font-weight: var(--font-weight-medium);
 }
 
-.run-header-identity .meta-chip-row {
-  margin-top: 6px;
+.run-header-trigger {
+  margin: 2px 0 0;
+  color: var(--text-muted);
+  font-size: 12px;
 }
 
 .run-header-metrics {
