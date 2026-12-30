@@ -37,3 +37,9 @@
   margin-top: 10px;
   animation: fade-in-up var(--motion-duration-hover) var(--motion-ease-out);
 }
+
+.run-timeline-detail {
+  margin: 4px 0 0;
+  color: var(--text-secondary);
+  font-size: 13px;
+}
