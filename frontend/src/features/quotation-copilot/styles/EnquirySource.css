@@ -16,8 +16,7 @@
 .enquiry-source-excerpt {
   margin: 0;
   padding: 12px 14px;
-  border-left: 2px solid #5b8cff;
-  border-radius: 0 var(--radius-small) var(--radius-small) 0;
+  border-radius: var(--radius-small);
   background: var(--app-panel-raised);
   color: var(--text-secondary);
   font-size: 14px;
