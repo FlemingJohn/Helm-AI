@@ -2,22 +2,6 @@
   padding: 16px 18px;
 }
 
-.organisation-section-facts {
-  display: flex;
-  gap: 60px;
-  margin: 0;
-}
-
-.organisation-section-facts dt {
-  color: var(--text-muted);
-  font-size: 12px;
-}
-
-.organisation-section-facts dd {
-  margin: 4px 0 0;
-  font-size: 14px;
-}
-
 .organisation-section-url {
   display: flex;
   align-items: center;
