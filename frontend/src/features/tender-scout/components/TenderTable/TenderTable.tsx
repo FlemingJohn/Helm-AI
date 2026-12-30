@@ -48,7 +48,6 @@ export const TenderTable = ({ tenders, selectedTenderId, today, isLoading, isCom
       columns={isCompact ? tenderColumns.filter((column) => compactColumnIds.includes(column.id)) : tenderColumns}
       rows={tenders}
       getRowId={(tender) => tender.id}
-      getRowTone={(tender) => getTenderStatusTone(tender.status)}
       selectedRowId={selectedTenderId}
       onRowClick={(tender) => onSelectTender(tender.id)}
       isLoading={isLoading}
