@@ -1,5 +1,6 @@
 import { useNavigate } from "react-router-dom";
-import { StudioIcon } from "../../shared/components/Icons/StudioIcon";
+import { IconButton } from "../../shared/components/IconButton/IconButton";
+import { Modal } from "../../shared/components/Modal/Modal";
 import { AppearanceSection } from "./components/AppearanceSection/AppearanceSection";
 import { MembersSection } from "./components/MembersSection/MembersSection";
 import { OrganisationSection } from "./components/OrganisationSection/OrganisationSection";
@@ -13,14 +14,18 @@ export const SettingsPage = () => {
   const navigate = useNavigate();
   const { activeSection } = useSettingsSection();
 
+  const closeSettings = () => {
+    navigate("/studio");
+  };
+
   return (
-    <div className="settings-page">
-      <div className="settings-dialog" role="dialog" aria-label="Settings">
+    <Modal label="Settings" size="large" onClose={closeSettings}>
+      <div className="settings-layout">
         <SettingsRail activeSection={activeSection} />
         <div className="settings-content">
-          <button type="button" className="settings-close" aria-label="Close settings" onClick={() => navigate("/studio")}>
-            <StudioIcon name="close" />
-          </button>
+          <span className="settings-close">
+            <IconButton iconName="close" label="Close settings" onClick={closeSettings} />
+          </span>
           {activeSection === "profile" ? <ProfileSection /> : null}
           {activeSection === "appearance" ? <AppearanceSection /> : null}
           {activeSection === "organisation" ? <OrganisationSection /> : null}
@@ -28,6 +33,6 @@ export const SettingsPage = () => {
           {activeSection === "usage" ? <UsageSection /> : null}
         </div>
       </div>
-    </div>
+    </Modal>
   );
 };
