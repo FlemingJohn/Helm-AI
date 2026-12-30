@@ -23,11 +23,10 @@
 1. [Overview](#overview)
 2. [Features](#features)
 3. [Architecture](#architecture)
-4. [Project structure](#project-structure)
-5. [Tech stack](#tech-stack)
-6. [Local setup](#local-setup)
-7. [Roadmap](#roadmap)
-8. [License](#license)
+4. [Tech stack](#tech-stack)
+5. [Local setup](#local-setup)
+6. [Roadmap](#roadmap)
+7. [License](#license)
 
 ## Overview
 
@@ -49,7 +48,7 @@ This first version is the **frontend only, running on mock data**, so the screen
 ## Architecture
 
 <p align="center">
-  <img src="docs/architecture.svg" alt="How a run moves through Helm: 1 work comes in as an enquiry with an Excel rate sheet, a hull drawing or the daily tender scan; 2 the Helm studio starts the run; 3 the API on Cloud Run hands it to the right agent; 4 a LangGraph agent, Quotation Copilot, Tender Scout or Hull Rule Check, does the work using Cloud SQL and Cloud Storage; 5 at the approval gate a person signs off or sends it back; 6 the result comes back to the studio with the run on record" width="100%">
+  <img src="docs/architecture.svg" alt="Helm architecture: the estimation team sends an enquiry and Excel rate sheet to the Helm studio, which sends a run request to the API on Cloud Run in Google Cloud. The API picks the Quotation Copilot, Tender Scout or Hull Rule Check agent, which reads rates and rules from Cloud SQL and Cloud Storage; Cloud Scheduler starts the daily tender scan. Each agent sends a draft to the approval gate, where the commercial head or naval architect signs off, and the approved result comes back to the studio" width="100%">
 </p>
 
 1. **Work comes in:** an enquiry with the Excel rate sheet, a hull drawing, or the daily tender scan.
@@ -58,39 +57,6 @@ This first version is the **frontend only, running on mock data**, so the screen
 4. **Agent works:** one LangGraph agent per job, Quotation Copilot, Tender Scout or Hull Rule Check, reading rates and rules from Cloud SQL and Cloud Storage.
 5. **Approval gate:** the commercial head or naval architect signs off, or sends the draft back to the agent for changes.
 6. **Result in studio:** the priced quote, tender shortlist or compliance report comes back to the team, with the whole run kept on record.
-
-## Project structure
-
-```text
-frontend/
-├── public/                     logos and favicon
-└── src/
-    ├── main.tsx
-    ├── routes/AppRoutes.tsx    landing page and studio routes
-    ├── features/
-    │   ├── landing/
-    │   │   ├── LandingPage.tsx
-    │   │   ├── components/     one folder per section, with its sub-components
-    │   │   ├── content/        page copy
-    │   │   ├── hooks/
-    │   │   ├── interfaces/
-    │   │   └── styles/         one CSS file per component
-    │   ├── dashboard/
-    │   ├── quotation-copilot/
-    │   ├── tender-scout/
-    │   ├── hull-rule-check/
-    │   └── workflow-run/
-    └── shared/
-        ├── components/         AppShell, Sidebar, Header, Button, Card, StatusBadge, GrainBackground, Reveal
-        ├── formatters/         rupees, dates, approval status
-        ├── hooks/              reveal on scroll, auto-advancing tabs
-        ├── interfaces/
-        ├── mock-data/
-        ├── styles/             theme, typography, motion, base
-        └── types/              quotation, tender, compliance, workflow run
-```
-
-Every feature follows the same pattern: a page, section components with their sub-components, hooks for state, interfaces for props, and one CSS file per component, with no inline styles.
 
 ## Tech stack
 
