@@ -25,7 +25,7 @@ export const PromptBox = ({
           value={promptText}
           onChange={(event) => onPromptTextChange(event.target.value)}
           onKeyDown={handleKeyDown}
-          placeholder="Ask Helm to price a job, find tenders or check a drawing..."
+          placeholder="Describe the enquiry to hand over..."
           aria-label="Ask Helm"
         />
         <div className="prompt-box-footer">
@@ -49,6 +49,7 @@ export const PromptBox = ({
               className={isSelected ? "prompt-box-suggestion prompt-box-suggestion-selected" : "prompt-box-suggestion"}
               onClick={() => onSelectSuggestion(suggestion)}
             >
+              <StudioIcon name={suggestion.iconName} size={13} />
               {suggestion.label}
             </button>
           );
