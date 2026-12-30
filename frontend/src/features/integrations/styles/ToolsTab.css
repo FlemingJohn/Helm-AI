@@ -1,53 +1,95 @@
-.tools-tab-note {
-  margin: 0 0 20px;
-  color: var(--text-secondary);
-  font-size: 14px;
-}
-
-.tools-tab-group {
-  margin-bottom: 20px;
+.tools-tab {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
 }
 
 .tools-tab-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(340px, 410px));
-  gap: 16px;
+  grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+  gap: 12px;
 }
 
 .integration-card {
   display: flex;
-  align-items: center;
-  gap: 16px;
-  padding: 14px 16px;
+  flex-direction: column;
+  gap: 14px;
+  padding: 16px;
   border: 1px solid var(--border-subtle);
-  border-radius: 10px;
+  border-radius: 12px;
 }
 
-.integration-card-text {
-  flex: 1;
+.integration-card-connected {
+  background: linear-gradient(180deg, rgba(95, 191, 143, 0.06), transparent 60%);
+}
+
+.integration-card-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.integration-card-heading {
+  min-width: 0;
 }
 
 .integration-card-name {
-  display: flex;
-  align-items: center;
-  gap: 8px;
   margin: 0;
   font-size: 15px;
-  font-weight: var(--font-weight-regular);
+  font-weight: var(--font-weight-medium);
 }
 
 .integration-card-description {
-  margin: 8px 0 0;
+  margin: 4px 0 0;
   color: var(--text-secondary);
   font-size: 13px;
   line-height: 1.45;
 }
 
-.integration-card-connected {
-  display: inline-flex;
+.integration-card-facts {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+}
+
+.integration-card-facts div {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.integration-card-facts dt {
+  width: 56px;
   flex-shrink: 0;
+  color: var(--text-muted);
+  font-size: 12px;
+}
+
+.integration-card-facts dd {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+}
+
+.integration-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border-faint);
+}
+
+.integration-card-status {
+  display: inline-flex;
   align-items: center;
   gap: 6px;
   color: var(--status-positive);
   font-size: 12px;
+}
+
+.integration-card-status-off {
+  color: var(--text-muted);
 }
