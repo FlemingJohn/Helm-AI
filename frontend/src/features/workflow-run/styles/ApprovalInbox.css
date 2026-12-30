@@ -92,8 +92,10 @@
   letter-spacing: var(--tracking-title);
 }
 
-.approval-preview-heading .meta-chip-row {
-  margin-top: 10px;
+.approval-preview-meta {
+  margin: 6px 0 0;
+  color: var(--text-muted);
+  font-size: 13px;
 }
 
 .approval-preview-figures {
