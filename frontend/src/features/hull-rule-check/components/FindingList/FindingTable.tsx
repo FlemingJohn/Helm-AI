@@ -1,4 +1,5 @@
 import { DataTable } from "../../../../shared/components/DataTable/DataTable";
+import { StudioIcon } from "../../../../shared/components/Icons/StudioIcon";
 import { Tag } from "../../../../shared/components/Tag/Tag";
 import type { DataTableColumn } from "../../../../shared/interfaces/dataTable";
 import type { TagTone } from "../../../../shared/interfaces/tag";
@@ -24,7 +25,10 @@ const findingColumns: DataTableColumn<NumberedFinding>[] = [
     sortValue: (finding) => finding.itemChecked,
     renderCell: (finding) => (
       <span className="finding-table-item">
-        <span className={finding.isPassing ? "finding-table-number finding-table-number-passing" : "finding-table-number"}>{finding.number}</span>
+        <span className={finding.isPassing ? "finding-table-result finding-table-result-passing" : "finding-table-result"} aria-label={finding.isPassing ? "Pass" : "Fail"}>
+          <StudioIcon name={finding.isPassing ? "check" : "close"} size={12} />
+        </span>
+        <span className="finding-table-number">{finding.number}</span>
         {finding.itemChecked}
       </span>
     ),
