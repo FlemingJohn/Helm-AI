@@ -1,0 +1,37 @@
+.section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.section-heading-title {
+  margin: 0;
+  font-weight: var(--font-weight-regular);
+}
+
+.section-heading-small .section-heading-title {
+  color: var(--text-secondary);
+  font-size: 13px;
+  font-weight: var(--font-weight-medium);
+}
+
+.section-heading-medium .section-heading-title {
+  font-size: 15px;
+}
+
+.section-heading-large {
+  margin-bottom: 20px;
+}
+
+.section-heading-large .section-heading-title {
+  font-size: 18px;
+  font-weight: var(--font-weight-medium);
+}
+
+.section-heading-description {
+  margin: 4px 0 0;
+  color: var(--text-secondary);
+  font-size: 14px;
+}
