@@ -1,0 +1,17 @@
+.stat-field-label {
+  margin: 0;
+}
+
+.stat-field-value {
+  margin: 6px 0 0;
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.stat-field-value-mono {
+  font-family: var(--font-mono);
+}
+
+.stat-field-value-negative {
+  color: var(--status-negative);
+}
