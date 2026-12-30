@@ -20,6 +20,7 @@ export const HomePage = () => {
     <PageFrame bodyClassName="home-page">
       <div className="home-page-column">
         <h1 className="home-page-heading">What should Helm work on?</h1>
+        <p className="home-page-description">Ask for a quote, a tender search or a drawing check. Helm plans it, runs the agents and asks you before anything goes out.</p>
         <Composer promptText={promptText} onPromptTextChange={setPromptText} />
         <PromptChips suggestions={promptSuggestions} onPick={pickPrompt} />
         <WaitingSection items={waitingItems} />
