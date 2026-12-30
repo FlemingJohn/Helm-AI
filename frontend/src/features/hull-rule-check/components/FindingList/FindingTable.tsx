@@ -1,7 +1,6 @@
 import { DataTable } from "../../../../shared/components/DataTable/DataTable";
 import { Tag } from "../../../../shared/components/Tag/Tag";
 import type { DataTableColumn } from "../../../../shared/interfaces/dataTable";
-import type { StatusTone } from "../../../../shared/interfaces/statusBadge";
 import type { TagTone } from "../../../../shared/interfaces/tag";
 import type { FindingSeverity } from "../../../../shared/types/compliance";
 import type { FindingTableProps, NumberedFinding } from "../../interfaces/hullRuleCheck";
@@ -10,12 +9,6 @@ const severityTagTones: Record<FindingSeverity, TagTone> = {
   critical: "negative",
   major: "warning",
   minor: "outline",
-};
-
-const severityRowTones: Record<FindingSeverity, StatusTone> = {
-  critical: "negative",
-  major: "warning",
-  minor: "neutral",
 };
 
 const severityLabels: Record<FindingSeverity, string> = {
@@ -58,7 +51,6 @@ export const FindingTable = ({ label, findings, selectedFindingId, onSelectFindi
     columns={findingColumns}
     rows={findings}
     getRowId={(finding) => finding.id}
-    getRowTone={(finding) => (finding.isPassing ? "positive" : severityRowTones[finding.severity])}
     selectedRowId={selectedFindingId}
     onRowClick={(finding) => onSelectFinding(finding.id)}
     isPaginated={false}
