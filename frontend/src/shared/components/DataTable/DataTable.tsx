@@ -18,6 +18,7 @@ export const DataTable = <RowType,>({
   emptyMessage,
   isLoading = false,
   isPaginated = true,
+  isHeaderHidden = false,
   initialPageSize = 10,
   pageSizeOptions = defaultPageSizeOptions,
 }: DataTableProps<RowType>) => {
@@ -36,13 +37,15 @@ export const DataTable = <RowType,>({
     <div className="data-table-frame">
       <div className="data-table-scroll">
         <table className="data-table" aria-label={label} aria-busy={isLoading}>
-          <thead>
-            <tr>
-              {columns.map((column) => (
-                <DataTableHeaderCell key={column.id} column={column} sort={table.sort} onSort={table.toggleSort} />
-              ))}
-            </tr>
-          </thead>
+          {isHeaderHidden ? null : (
+            <thead>
+              <tr>
+                {columns.map((column) => (
+                  <DataTableHeaderCell key={column.id} column={column} sort={table.sort} onSort={table.toggleSort} />
+                ))}
+              </tr>
+            </thead>
+          )}
           <tbody>
             {isLoading
               ? loadingRowNumbers.map((rowNumber) => (
