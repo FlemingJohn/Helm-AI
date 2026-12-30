@@ -102,3 +102,36 @@
 .settings-rail .search-field {
   width: 100%;
 }
+
+@media (max-width: 760px) {
+  .settings-rail {
+    gap: 0;
+    padding: 12px 56px 0 12px;
+    border-right: none;
+    border-bottom: 1px solid var(--border-faint);
+  }
+
+  .settings-rail-identity,
+  .settings-rail-usage,
+  .settings-rail-group-title {
+    display: none;
+  }
+
+  .settings-rail-navigation {
+    flex-direction: row;
+    gap: 4px;
+    padding-bottom: 10px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .settings-rail-group {
+    flex-direction: row;
+    gap: 4px;
+  }
+
+  .settings-rail-link {
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+}
