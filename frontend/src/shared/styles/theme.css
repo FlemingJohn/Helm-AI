@@ -32,5 +32,13 @@
   --shadow-card: 0 24px 60px rgba(0, 0, 0, 0.5);
   --layout-max-width: 1280px;
   --header-height: 72px;
-  --sidebar-width: 248px;
+  --app-canvas: #0b0b0c;
+  --app-panel: #141416;
+  --app-panel-raised: #1a1a1d;
+  --app-panel-border: rgba(255, 255, 255, 0.08);
+  --app-row-hover: rgba(255, 255, 255, 0.04);
+  --app-control-height: 32px;
+  --app-sidebar-width: 240px;
+  --app-sidebar-collapsed-width: 60px;
+  --app-panel-radius: 14px;
 }
