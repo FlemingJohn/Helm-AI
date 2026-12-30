@@ -1,0 +1,21 @@
+.project-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.project-sidebar-team {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 13px;
+}
+
+.project-sidebar-team li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
