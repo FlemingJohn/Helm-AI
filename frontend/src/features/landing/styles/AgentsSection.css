@@ -1,0 +1,123 @@
+.agents-section {
+  background: var(--surface-light);
+  color: var(--text-on-light);
+}
+
+.agents-section-inner {
+  max-width: var(--layout-max-width);
+  margin: 0 auto;
+  padding: 112px 32px;
+}
+
+.agents-section-eyebrow {
+  color: var(--text-on-light-secondary);
+}
+
+.agents-section-heading {
+  margin-bottom: 48px;
+}
+
+.agents-section-cards {
+  display: flex;
+  gap: 16px;
+  height: 460px;
+}
+
+.agent-card {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+  border-radius: var(--radius-large);
+  overflow: hidden;
+  background: var(--surface-light-card);
+  border: 1px solid var(--border-light);
+  transition: flex-grow var(--motion-duration-panel) var(--motion-ease-out);
+}
+
+.agent-card-expanded {
+  flex-grow: 2.2;
+}
+
+.agent-card-visual {
+  position: relative;
+  flex: 1;
+  min-height: 160px;
+  background:
+    radial-gradient(60% 80% at 30% 30%, rgba(31, 107, 102, 0.85), transparent 70%),
+    radial-gradient(50% 60% at 80% 80%, rgba(107, 35, 50, 0.75), transparent 70%),
+    #13201f;
+}
+
+.agent-card-icon {
+  position: absolute;
+  left: 20px;
+  bottom: 20px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius-medium);
+  background: rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+  backdrop-filter: blur(8px);
+}
+
+.agent-card-body {
+  padding: 22px;
+}
+
+.agent-card-name {
+  margin: 0;
+  font-size: 22px;
+  font-weight: var(--font-weight-regular);
+  letter-spacing: var(--tracking-title);
+}
+
+.agent-card-summary,
+.agent-card-outcomes,
+.agent-card-link {
+  opacity: 0;
+  transition: opacity var(--motion-duration-panel) var(--motion-ease-out);
+}
+
+.agent-card-expanded .agent-card-summary,
+.agent-card-expanded .agent-card-outcomes,
+.agent-card-expanded .agent-card-link {
+  opacity: 1;
+}
+
+.agent-card-summary {
+  margin: 10px 0 12px;
+  color: var(--text-on-light-secondary);
+  line-height: var(--line-height-body);
+}
+
+.agent-card-outcomes {
+  margin: 0 0 16px;
+  padding-left: 18px;
+  color: var(--text-on-light-secondary);
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.agent-card-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+}
+
+@media (max-width: 900px) {
+  .agents-section-cards {
+    flex-direction: column;
+    height: auto;
+  }
+
+  .agent-card-summary,
+  .agent-card-outcomes,
+  .agent-card-link {
+    opacity: 1;
+  }
+}
