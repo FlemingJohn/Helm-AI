@@ -1,15 +1,18 @@
+.tender-table-identity {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
 .tender-table-title {
-  margin: 0;
+  display: block;
 }
 
 .tender-table-buyer {
-  margin: 3px 0 0;
+  display: block;
+  margin-top: 3px;
   color: var(--text-muted);
-  font-size: 13px;
-}
-
-.tender-table-closes-soon {
-  color: var(--status-warning);
+  font-size: 12px;
 }
 
 .fit-score {
@@ -20,5 +23,40 @@
 
 .fit-score-value {
   font-family: var(--font-mono);
+  font-size: 13px;
+}
+
+.fit-score-positive {
+  color: var(--status-positive);
+}
+
+.fit-score-warning {
+  color: var(--status-warning);
+}
+
+.fit-score-muted {
+  color: var(--text-muted);
+}
+
+.fit-score-large {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 14px;
+  border: 1px solid var(--border-faint);
+  border-radius: var(--radius-small);
+  background: var(--app-panel);
+}
+
+.fit-score-large-value {
+  font-size: 30px;
+  letter-spacing: var(--tracking-title);
+}
+
+.fit-score-large-text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 8px;
   font-size: 13px;
 }
