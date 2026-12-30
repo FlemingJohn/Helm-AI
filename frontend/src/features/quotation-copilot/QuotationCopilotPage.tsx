@@ -3,7 +3,8 @@ import { Button } from "../../shared/components/Button/Button";
 import { StudioIcon } from "../../shared/components/Icons/StudioIcon";
 import { PageFrame } from "../../shared/components/PageFrame/PageFrame";
 import { SegmentedTabs } from "../../shared/components/SegmentedTabs/SegmentedTabs";
-import { getApprovalStatusLabel } from "../../shared/formatters/formatApprovalStatus";
+import { StatusBadge } from "../../shared/components/StatusBadge/StatusBadge";
+import { getApprovalStatusLabel, getApprovalStatusTone } from "../../shared/formatters/formatApprovalStatus";
 import { useToast } from "../../shared/hooks/useToast";
 import type { FilterChipOption } from "../../shared/interfaces/pageFrame";
 import { ApprovalPanel } from "./components/ApprovalPanel/ApprovalPanel";
@@ -44,16 +45,9 @@ export const QuotationCopilotPage = () => {
       title="Quotation Copilot"
       iconName="quotation"
       description="Turns a client enquiry into a priced quote and waits for your approval before it goes out."
-      metaItems={[
-        { iconName: "quotation", label: quotation.quotationNumber },
-        { iconName: "anchor", label: quote.vessel ? quote.vessel.name : "No vessel" },
-        { iconName: "user", label: quotation.clientName },
-        { iconName: "sheet", label: quote.priceSheet.fileName },
-        { iconName: "history", label: `Version ${quotation.version}` },
-        { iconName: status === "draft" ? "pencil" : "shield", label: getApprovalStatusLabel(status) },
-      ]}
       actions={
         <>
+          <StatusBadge label={getApprovalStatusLabel(status)} tone={getApprovalStatusTone(status)} />
           <Button variant="glass">
             <StudioIcon name="history" />
             Version history
