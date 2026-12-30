@@ -1,5 +1,6 @@
-import { Link } from "react-router-dom";
 import { StudioIcon } from "../../../../shared/components/Icons/StudioIcon";
+import { Tag } from "../../../../shared/components/Tag/Tag";
+import { TileCard } from "../../../../shared/components/TileCard/TileCard";
 import { formatCount } from "../../../../shared/formatters/formatCount";
 import type { WorkflowCategory } from "../../../../shared/types/workflowTemplate";
 import type { TemplateCardProps } from "../../interfaces/workflowTemplates";
@@ -12,20 +13,13 @@ const categoryLabels: Record<WorkflowCategory, string> = {
 };
 
 export const TemplateCard = ({ template }: TemplateCardProps) => (
-  <Link to="/studio/workflows/editor" className="workflow-template-card">
-    <span className="workflow-template-card-top">
-      <span className="workflow-template-card-icon">
-        <StudioIcon name={template.iconName} />
-      </span>
-      <span className="workflow-template-card-tag">{categoryLabels[template.category]}</span>
-    </span>
-    <span className="workflow-template-card-title">{template.title}</span>
-    <span className="workflow-template-card-description">{template.description}</span>
-    <span className="workflow-template-card-footer">
-      <span>
-        {formatCount(template.stepCount, "step", "steps")} · {formatCount(template.agentCount, "agent", "agents")}
-      </span>
-      <StudioIcon name={template.toolIconName} />
-    </span>
-  </Link>
+  <TileCard
+    to="/studio/workflows/editor"
+    iconName={template.iconName}
+    topEnd={<Tag label={categoryLabels[template.category]} />}
+    title={template.title}
+    description={template.description}
+    footerStart={`${formatCount(template.stepCount, "step", "steps")} · ${formatCount(template.agentCount, "agent", "agents")}`}
+    footerEnd={<StudioIcon name={template.toolIconName} />}
+  />
 );
