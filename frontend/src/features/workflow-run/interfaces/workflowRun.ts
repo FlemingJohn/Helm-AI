@@ -1,41 +1,77 @@
+import type { FilterChipOption } from "../../../shared/interfaces/pageFrame";
 import type { ApprovalItem } from "../../../shared/types/approval";
-import type { RunStep, WorkflowRun } from "../../../shared/types/workflowRun";
+import type { RunState, WorkflowRun } from "../../../shared/types/workflowRun";
 
 export type RunsView = "runs" | "approvals";
+
+export type RunStateFilter = RunState | "all";
+
+export type RunStateOption = FilterChipOption<RunStateFilter>;
+
+export type DecisionKind = "approve" | "send_back";
+
+export interface PendingDecision {
+  kind: DecisionKind;
+  title: string;
+  approver: string;
+  requestedBy: string;
+  onDecided: () => void;
+}
+
+export interface RunStatsSummary {
+  runningCount: number;
+  waitingCount: number;
+  doneTodayCount: number;
+  failedCount: number;
+  spentTodayInRupees: number;
+  oldestWaitingName: string;
+  failedRunName: string;
+}
+
+export interface RunStatsProps {
+  summary: RunStatsSummary;
+}
 
 export interface RunsTableProps {
   runs: WorkflowRun[];
   selectedRunId: string;
+  isLoading: boolean;
+  isCompact: boolean;
   onSelectRun: (runId: string) => void;
 }
 
 export interface RunDetailProps {
   run: WorkflowRun;
-  completedStepCount: number;
   onApproveStep: (stepId: string) => void;
+  onSendBackStep: (stepId: string) => void;
+  onRetry: () => void;
+  onClose: () => void;
 }
 
 export interface RunHeaderProps {
   run: WorkflowRun;
-  completedStepCount: number;
 }
 
 export interface RunTimelineProps {
-  steps: RunStep[];
+  run: WorkflowRun;
   onApproveStep: (stepId: string) => void;
-}
-
-export interface RunStepItemProps {
-  step: RunStep;
-  onApprove: () => void;
+  onSendBackStep: (stepId: string) => void;
 }
 
 export interface ApprovalInboxProps {
   approvals: ApprovalItem[];
-  onDecide: (approvalId: string) => void;
+  onApprove: (approval: ApprovalItem) => void;
+  onSendBack: (approval: ApprovalItem) => void;
 }
 
-export interface ApprovalInboxRowProps {
+export interface ApprovalCardProps {
   approval: ApprovalItem;
-  onDecide: () => void;
+  onApprove: () => void;
+  onSendBack: () => void;
+}
+
+export interface DecisionDialogProps {
+  decision: PendingDecision;
+  onConfirm: () => void;
+  onCancel: () => void;
 }
