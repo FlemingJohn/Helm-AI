@@ -1,7 +1,11 @@
+import { Avatar } from "../../../../shared/components/Avatar/Avatar";
+import { ProgressBar } from "../../../../shared/components/ProgressBar/ProgressBar";
 import { StatusBadge } from "../../../../shared/components/StatusBadge/StatusBadge";
 import { StudioIcon } from "../../../../shared/components/Icons/StudioIcon";
 import { TileCard } from "../../../../shared/components/TileCard/TileCard";
 import { formatDate } from "../../../../shared/formatters/formatDate";
+import { formatInitials } from "../../../../shared/formatters/formatInitials";
+import { projectStages } from "../../../../shared/mock-data/projectSummaries";
 import type { ProjectCardProps } from "../../interfaces/projects";
 import { ProjectCount } from "./ProjectCount";
 
@@ -11,6 +15,7 @@ export const ProjectCard = ({ project }: ProjectCardProps) => {
 
   return (
     <TileCard
+      to={`/studio/projects/${summary.id}`}
       iconName="anchor"
       topEnd={<StatusBadge label={summary.stage} tone="neutral" />}
       title={vessel?.name ?? "Unnamed vessel"}
@@ -23,10 +28,25 @@ export const ProjectCard = ({ project }: ProjectCardProps) => {
       }
       footerEnd={<span>Updated {formatDate(summary.updatedOn)}</span>}
     >
+      <span className="project-card-stage">
+        <span className="project-card-stage-label">
+          Stage {summary.stageIndex + 1} of {projectStages.length} · {projectStages[summary.stageIndex]}
+        </span>
+        <ProgressBar label="Project stage" value={summary.stageIndex + 1} max={projectStages.length} tone="positive" width="full" />
+      </span>
+      <span className="project-card-next">
+        <StudioIcon name="arrow-right" size={12} />
+        {summary.nextStep}
+      </span>
       <span className="project-card-counts">
-        <ProjectCount label="Quotes" value={summary.quotationCount} />
-        <ProjectCount label="Tenders" value={summary.tenderCount} />
-        <ProjectCount label="Rule checks" value={summary.ruleCheckCount} />
+        <ProjectCount iconName="quotation" label="Quotes" value={summary.quotationCount} />
+        <ProjectCount iconName="tender" label="Tenders" value={summary.tenderCount} />
+        <ProjectCount iconName="hull" label="Checks" value={summary.ruleCheckCount} />
+      </span>
+      <span className="project-card-team">
+        {summary.memberNames.map((memberName) => (
+          <Avatar key={memberName} initials={formatInitials(memberName)} size="small" />
+        ))}
       </span>
     </TileCard>
   );
