@@ -9,9 +9,15 @@ import "../../styles/TopNavigation.css";
 
 export const TopNavigation = () => {
   const navigate = useNavigate();
-  const { openEntryId, isScrolled, openEntry, closeEntry, scrollToSection } = useTopNavigation();
-  const openMenuEntry = navigationEntries.find((entry) => entry.id === openEntryId && entry.menuItems);
-  const shellClassNames = ["top-navigation-shell", isScrolled ? "top-navigation-shell-scrolled" : "", openMenuEntry ? "top-navigation-shell-open" : ""]
+  const { openEntryId, isScrolled, isOverLightSection, openEntry, closeEntry, scrollToSection } = useTopNavigation();
+  const openMenuEntry = navigationEntries.find((entry) => entry.id === openEntryId && entry.menu);
+  const isLight = isOverLightSection && !openMenuEntry;
+  const shellClassNames = [
+    "top-navigation-shell",
+    isScrolled ? "top-navigation-shell-scrolled" : "",
+    openMenuEntry ? "top-navigation-shell-open" : "",
+    isLight ? "top-navigation-shell-light" : "",
+  ]
     .filter(Boolean)
     .join(" ");
 
@@ -19,14 +25,14 @@ export const TopNavigation = () => {
     <div className={shellClassNames} onMouseLeave={closeEntry}>
       <header className="top-navigation">
         <a className="top-navigation-brand" href="#top" onMouseEnter={closeEntry}>
-          <HelmLogo variant="header-dark" className="top-navigation-logo" />
+          <HelmLogo variant={isLight ? "header-light" : "header-dark"} className="top-navigation-logo" />
         </a>
 
         <nav className="top-navigation-links" aria-label="Main navigation">
           {navigationEntries.map((entry) => {
             const isOpen = entry.id === openEntryId;
 
-            if (!entry.menuItems) {
+            if (!entry.menu) {
               return (
                 <button
                   key={entry.id}
@@ -50,23 +56,27 @@ export const TopNavigation = () => {
                 onClick={() => openEntry(entry.id)}
               >
                 {entry.label}
-                <StudioIcon name="chevron-down" size={12} />
+                <span className="top-navigation-chevron">
+                  <StudioIcon name="chevron-down" size={12} />
+                </span>
               </button>
             );
           })}
         </nav>
 
         <div className="top-navigation-actions" onMouseEnter={closeEntry}>
-          <Button variant="glass" onClick={() => scrollToSection("closing")}>
+          <Button variant="glass" className="top-navigation-demo" onClick={() => scrollToSection("closing")}>
             Book a demo
           </Button>
-          <Button variant="solid" onClick={() => navigate("/studio")}>
+          <Button variant="solid" className="top-navigation-start" onClick={() => navigate("/studio")}>
             Open studio
           </Button>
         </div>
       </header>
 
-      {openMenuEntry ? <NavigationMenuPanel entry={openMenuEntry} onSelectTarget={scrollToSection} /> : null}
+      {openMenuEntry?.menu ? (
+        <NavigationMenuPanel key={openMenuEntry.id} menu={openMenuEntry.menu} onSelectTarget={scrollToSection} />
+      ) : null}
     </div>
   );
 };
