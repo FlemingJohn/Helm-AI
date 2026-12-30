@@ -46,11 +46,6 @@ export const TenderScoutPage = () => {
       title="Tender Scout"
       iconName="tender"
       description="Finds new tenders every morning and scores each one against your past projects."
-      metaItems={[
-        { iconName: "globe", label: "2 portals" },
-        { iconName: "clock", label: "Read at 7 AM today" },
-        { iconName: "tender", label: `${tenderFilters.tenders.length} tenders` },
-      ]}
       actions={
         <Button variant="glass">
           <StudioIcon name="globe" />
