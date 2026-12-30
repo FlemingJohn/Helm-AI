@@ -39,11 +39,15 @@ This first version is the **frontend only, running on mock data**, so the screen
 ## Features
 
 - **Landing page:** hero with a slow cross-fading gradient and film grain, a statement that lights up word by word as you scroll, an operating model with auto-advancing tabs and a card stack, three agent cards that widen on hover, a run diagram with a travelling step highlight, and an FAQ accordion.
-- **Dashboard:** quotes sent, win rate, tender pipeline value and open findings, the approval queue, and recent runs with their progress and cost.
-- **Quotation Copilot:** a priced quotation built from the latest material rate sheet, with material and labour per line item and a margin slider that updates the total as you move it.
-- **Tender Scout:** tenders sorted by fit score, with the reasons for each score, days left to close, the documents each bid needs, status tabs and search.
-- **Hull Rule Check:** each item on a drawing with its required value, the value on the drawing and the rule clause, failing items first by severity.
-- **Workflow runs:** a timeline of every step and the agent that ran it, with an approval gate you can approve to move the run on.
+- **App shell:** a sidebar with Ask and Workflows modes, recent chats with a filter menu, a get-started checklist, search and an account menu.
+- **Home:** an "Ask Helm" prompt box with agent, mode, model and project pickers, suggested prompts, what is waiting on you, and recommended workflows.
+- **Quotation Copilot:** the enquiry it was built from, a priced quote from the latest rate sheet with material and labour per line, a margin slider, and who approves it before it goes out.
+- **Tender Scout:** a tender table sorted by fit, with status filters, search and a side drawer showing why each tender fits and the documents a bid needs.
+- **Hull Rule Check:** each item on a drawing with its required value, the value on the drawing and the rule clause, plus the drawing and rule book the check used.
+- **Workflow templates and editor:** ready-made workflows, and a canvas of trigger, agent, action, approval and if / else steps with a settings panel for each step.
+- **Runs and approvals:** every run with its cost and progress, a step-by-step timeline, and an inbox of quotes and reports waiting for sign-off.
+- **Projects, agents, integrations and knowledge:** one card per vessel or client job, the Helm agents, connected tools, and the rule books, rate sheets and past quotes agents read.
+- **Settings:** profile, appearance, organisation, members and usage.
 
 ## Architecture
 
