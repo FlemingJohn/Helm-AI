@@ -1,18 +1,29 @@
-import type { StatusBadgeProps } from "../interfaces/statusBadge";
-import type { WorkflowRun } from "../types/workflowRun";
+import type { StatusBadgeProps, StatusTone } from "../interfaces/statusBadge";
+import type { RunState, WorkflowRun } from "../types/workflowRun";
 
-export const getRunStatusDisplay = (run: WorkflowRun): StatusBadgeProps => {
+export const getRunState = (run: WorkflowRun): RunState => {
   const hasFailedStep = run.steps.some((step) => step.status === "failed");
   if (hasFailedStep) {
-    return { label: "Failed", tone: "negative" };
+    return "failed";
   }
-  const waitingApprovalStep = run.steps.find((step) => step.status === "running" && step.needsApproval);
-  if (waitingApprovalStep) {
-    return { label: "Waiting for approval", tone: "signal" };
+  const isWaitingForApproval = run.steps.some((step) => step.status === "running" && step.needsApproval);
+  if (isWaitingForApproval) {
+    return "waiting_for_approval";
   }
   const hasRunningStep = run.steps.some((step) => step.status === "running");
   if (hasRunningStep) {
-    return { label: "Running", tone: "warning" };
+    return "running";
   }
-  return { label: "Done", tone: "positive" };
+  return "done";
 };
+
+const runStateDisplays: Record<RunState, StatusBadgeProps> = {
+  failed: { label: "Failed", tone: "negative" },
+  waiting_for_approval: { label: "Waiting for approval", tone: "signal" },
+  running: { label: "Running", tone: "warning" },
+  done: { label: "Done", tone: "positive" },
+};
+
+export const getRunStatusDisplay = (run: WorkflowRun): StatusBadgeProps => runStateDisplays[getRunState(run)];
+
+export const getRunTone = (run: WorkflowRun): StatusTone => getRunStatusDisplay(run).tone;
