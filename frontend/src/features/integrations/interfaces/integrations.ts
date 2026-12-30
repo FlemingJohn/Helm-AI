@@ -4,22 +4,17 @@ import type { IntegrationGroupContent } from "../content/integrationGroups";
 
 export type IntegrationSection = "apps" | "connectors";
 
-export type InstallFilter = "all" | "installed" | "not_installed";
-
-export type InstallFilterOption = FilterChipOption<InstallFilter>;
-
-export interface IntegrationGroup {
-  content: IntegrationGroupContent;
-  integrations: Integration[];
-}
+export type GroupFilterOption = FilterChipOption<string>;
 
 export interface ToolsTabProps {
-  groups: IntegrationGroup[];
+  integrations: Integration[];
+  groupDescription: string;
   onConnect: (integration: Integration) => void;
 }
 
 export interface IntegrationCardProps {
   integration: Integration;
+  group: IntegrationGroupContent | undefined;
   onConnect: () => void;
 }
 
