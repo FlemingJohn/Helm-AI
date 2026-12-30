@@ -8,12 +8,3 @@ export type KnowledgeKindOption = FilterChipOption<KnowledgeKindFilter>;
 export interface KnowledgeTableProps {
   documents: KnowledgeDocument[];
 }
-
-export interface KnowledgeRowProps {
-  document: KnowledgeDocument;
-}
-
-export interface KnowledgeSwitchProps {
-  isOn: boolean;
-  onToggle: () => void;
-}
