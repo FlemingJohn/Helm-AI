@@ -1,5 +1,5 @@
 import { Avatar } from "../../../../shared/components/Avatar/Avatar";
-import { DetailList } from "../../../../shared/components/DetailList/DetailList";
+import { FactTable } from "../../../../shared/components/FactTable/FactTable";
 import { SectionHeading } from "../../../../shared/components/SectionHeading/SectionHeading";
 import { Tag } from "../../../../shared/components/Tag/Tag";
 import { account } from "../../../../shared/mock-data/account";
@@ -19,8 +19,8 @@ export const ProfileSection = () => (
         </span>
         <Tag label={account.role} tone="filled" />
       </div>
-      <DetailList
-        layout="table"
+      <FactTable
+        label="Profile details"
         items={[
           { term: "Name", value: account.name },
           { term: "Email address", value: account.email },
