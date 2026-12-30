@@ -1,0 +1,97 @@
+.composer {
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+  background: var(--app-panel-raised);
+}
+
+.composer-box {
+  margin: -1px -1px 0;
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+  background: #101011;
+}
+
+.composer-input {
+  display: block;
+  width: 100%;
+  min-height: 72px;
+  padding: 16px 16px 4px;
+  border: none;
+  background: transparent;
+  color: var(--text-primary);
+  font-size: 14px;
+  line-height: 1.5;
+  resize: none;
+  outline: none;
+}
+
+.composer-input::placeholder {
+  color: var(--text-muted);
+}
+
+.composer-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px 12px;
+}
+
+.composer-attach {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-small);
+  background: transparent;
+  color: var(--text-primary);
+  cursor: pointer;
+}
+
+.composer-credits {
+  margin-left: 14px;
+  color: var(--text-primary);
+  font-size: 14px;
+  font-weight: var(--font-weight-medium);
+}
+
+.composer-credits-value {
+  color: var(--text-muted);
+  font-weight: var(--font-weight-regular);
+}
+
+.composer-toolbar-end {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: auto;
+}
+
+.composer-muted {
+  color: var(--text-muted);
+}
+
+.composer-send {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border: none;
+  border-radius: var(--radius-small);
+  background: var(--text-primary);
+  color: var(--app-canvas);
+  cursor: pointer;
+}
+
+.composer-send:disabled {
+  background: rgba(245, 243, 238, 0.4);
+  cursor: not-allowed;
+}
+
+.composer-context {
+  display: flex;
+  gap: 6px;
+  padding: 5px 12px 6px;
+}
