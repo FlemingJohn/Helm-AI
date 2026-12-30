@@ -1,6 +1,7 @@
 import { useRecentsFilter } from "../../hooks/useRecentsFilter";
 import { useToggle } from "../../hooks/useToggle";
 import type { SidebarRecentsProps } from "../../interfaces/appShell";
+import { IconButton } from "../IconButton/IconButton";
 import { StudioIcon } from "../Icons/StudioIcon";
 import { Popover } from "../Popover/Popover";
 import { RecentsFilterMenu } from "./RecentsFilterMenu";
@@ -17,9 +18,7 @@ export const SidebarRecents = ({ recentChats }: SidebarRecentsProps) => {
           Recents
           <StudioIcon name="chevron-down" size={12} />
         </button>
-        <button type="button" className="sidebar-icon-button" aria-label="Filter and group recents" onClick={filterMenu.toggle}>
-          <StudioIcon name="filter" />
-        </button>
+        <IconButton iconName="filter" label="Filter and group recents" isActive={filterMenu.isOn} onClick={filterMenu.toggle} />
         <Popover isOpen={filterMenu.isOn} onClose={filterMenu.turnOff} className="recents-filter-popover">
           <RecentsFilterMenu groups={filterGroups} selectedValues={selectedValues} onSelect={selectValue} />
         </Popover>
