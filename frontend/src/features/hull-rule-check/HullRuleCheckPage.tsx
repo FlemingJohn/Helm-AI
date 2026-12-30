@@ -2,8 +2,8 @@ import { useCallback, useState } from "react";
 import { Button } from "../../shared/components/Button/Button";
 import { StudioIcon } from "../../shared/components/Icons/StudioIcon";
 import { PageFrame } from "../../shared/components/PageFrame/PageFrame";
-import { getApprovalStatusLabel } from "../../shared/formatters/formatApprovalStatus";
-import { formatDate } from "../../shared/formatters/formatDate";
+import { StatusBadge } from "../../shared/components/StatusBadge/StatusBadge";
+import { getApprovalStatusLabel, getApprovalStatusTone } from "../../shared/formatters/formatApprovalStatus";
 import { useToast } from "../../shared/hooks/useToast";
 import { CheckSetup } from "./components/CheckSetup/CheckSetup";
 import { CheckSummary } from "./components/CheckSummary/CheckSummary";
@@ -40,16 +40,9 @@ export const HullRuleCheckPage = () => {
       title="Hull Rule Check"
       iconName="hull"
       description="Checks each drawing against the class rule book and shows what fails and how to fix it."
-      metaItems={[
-        { iconName: "anchor", label: ruleCheck.vessel ? ruleCheck.vessel.name : "No vessel" },
-        { iconName: "drawing", label: complianceCheck.documentName },
-        { iconName: "layers", label: "Midship section" },
-        { iconName: "history", label: "Revision C" },
-        { iconName: "clock", label: `Checked ${formatDate(complianceCheck.checkedOn)}` },
-        { iconName: status === "draft" ? "pencil" : "shield", label: getApprovalStatusLabel(status) },
-      ]}
       actions={
         <>
+          <StatusBadge label={getApprovalStatusLabel(status)} tone={getApprovalStatusTone(status)} />
           <Button variant="glass">
             <StudioIcon name="download" />
             Export report
