@@ -1,0 +1,38 @@
+.quotation-summary {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 20px;
+  padding: 20px 22px;
+  border-radius: var(--radius-large);
+  border: 1px solid var(--border-faint);
+  background: var(--surface-raised);
+}
+
+.summary-field-label {
+  margin: 0;
+}
+
+.summary-field-value {
+  margin: 8px 0 0;
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.quotation-summary-status {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.quotation-summary-approver {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 13px;
+}
+
+@media (max-width: 1100px) {
+  .quotation-summary {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
