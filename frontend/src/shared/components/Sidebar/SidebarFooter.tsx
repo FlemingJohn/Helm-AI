@@ -1,6 +1,7 @@
 import { account } from "../../mock-data/account";
 import { getStartedSteps } from "../../mock-data/getStartedSteps";
 import { useToggle } from "../../hooks/useToggle";
+import { Avatar } from "../Avatar/Avatar";
 import { StudioIcon } from "../Icons/StudioIcon";
 import { Popover } from "../Popover/Popover";
 import { AccountMenu } from "./AccountMenu";
@@ -30,7 +31,7 @@ export const SidebarFooter = () => {
       </a>
       <div className="sidebar-footer-anchor">
         <button type="button" className="sidebar-account-button" aria-expanded={accountMenu.isOn} onClick={accountMenu.toggle}>
-          <span className="sidebar-account-avatar">{account.initials.slice(0, 1)}</span>
+          <Avatar initials={account.initials.slice(0, 1)} size="small" />
           <span className="sidebar-account-name">{account.name}</span>
           <span className="sidebar-account-plan">{account.planName}</span>
         </button>
