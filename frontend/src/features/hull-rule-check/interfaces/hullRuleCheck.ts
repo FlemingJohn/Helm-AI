@@ -18,11 +18,6 @@ export interface NumberedFinding extends ComplianceFinding {
   number: number;
 }
 
-export interface CheckSummaryProps {
-  complianceCheck: ComplianceCheck;
-  findingCounts: FindingCounts;
-}
-
 export interface FindingListProps {
   failingFindings: NumberedFinding[];
   passingFindings: NumberedFinding[];
