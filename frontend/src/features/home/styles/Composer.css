@@ -82,3 +82,13 @@
   gap: 6px;
   padding: 5px 12px 6px;
 }
+
+@media (max-width: 640px) {
+  .composer-toolbar {
+    flex-wrap: wrap;
+  }
+
+  .composer-credits {
+    display: none;
+  }
+}
