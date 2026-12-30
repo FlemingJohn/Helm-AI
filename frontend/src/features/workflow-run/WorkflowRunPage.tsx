@@ -1,29 +1,35 @@
-import { PageHeading } from "../../shared/components/PageHeading/PageHeading";
-import { RunHeader } from "./components/RunHeader/RunHeader";
-import { RunPicker } from "./components/RunPicker/RunPicker";
-import { RunTimeline } from "./components/RunTimeline/RunTimeline";
+import { useState } from "react";
+import { PageFrame } from "../../shared/components/PageFrame/PageFrame";
+import { SegmentedTabs } from "../../shared/components/SegmentedTabs/SegmentedTabs";
+import type { FilterChipOption } from "../../shared/interfaces/pageFrame";
+import { ApprovalInbox } from "./components/ApprovalInbox/ApprovalInbox";
+import { RunDetail } from "./components/RunDetail/RunDetail";
+import { RunsTable } from "./components/RunsTable/RunsTable";
+import { useApprovalInbox } from "./hooks/useApprovalInbox";
 import { useWorkflowRun } from "./hooks/useWorkflowRun";
+import type { RunsView } from "./interfaces/workflowRun";
 import "./styles/WorkflowRunPage.css";
 
 export const WorkflowRunPage = () => {
+  const [runsView, setRunsView] = useState<RunsView>("runs");
   const { runs, selectedRun, selectedRunId, completedStepCount, setSelectedRunId, approveStep } = useWorkflowRun();
+  const { openApprovals, decideApproval } = useApprovalInbox();
+
+  const viewOptions: FilterChipOption<RunsView>[] = [
+    { value: "runs", label: "Runs", count: runs.length },
+    { value: "approvals", label: "Approvals", count: openApprovals.length },
+  ];
 
   return (
-    <div className="workflow-run-page">
-      <PageHeading
-        eyebrow="Workflow runs"
-        title="Every step, on record"
-        description="Follow each run from the first input to the approved output, including who approved it and what it cost."
-      />
-      <div className="workflow-run-page-columns">
-        <RunPicker runs={runs} selectedRunId={selectedRunId} onSelectRun={setSelectedRunId} />
-        {selectedRun ? (
-          <div className="workflow-run-page-detail">
-            <RunHeader run={selectedRun} completedStepCount={completedStepCount} />
-            <RunTimeline steps={selectedRun.steps} onApproveStep={approveStep} />
-          </div>
-        ) : null}
-      </div>
-    </div>
+    <PageFrame title="Runs and approvals" actions={<SegmentedTabs label="Runs view" options={viewOptions} selectedValue={runsView} onSelect={setRunsView} />}>
+      {runsView === "runs" ? (
+        <div className="workflow-run-page-columns">
+          <RunsTable runs={runs} selectedRunId={selectedRunId} onSelectRun={setSelectedRunId} />
+          {selectedRun ? <RunDetail run={selectedRun} completedStepCount={completedStepCount} onApproveStep={approveStep} /> : null}
+        </div>
+      ) : (
+        <ApprovalInbox approvals={openApprovals} onDecide={decideApproval} />
+      )}
+    </PageFrame>
   );
 };
