@@ -1,6 +1,5 @@
 import { Button } from "../../../../shared/components/Button/Button";
 import { IconTile } from "../../../../shared/components/IconTile/IconTile";
-import { MetaChipRow } from "../../../../shared/components/MetaChip/MetaChipRow";
 import { SectionHeading } from "../../../../shared/components/SectionHeading/SectionHeading";
 import { StatusBadge } from "../../../../shared/components/StatusBadge/StatusBadge";
 import { formatDate } from "../../../../shared/formatters/formatDate";
@@ -19,15 +18,9 @@ export const ApprovalPreview = ({ approval, onApprove, onSendBack }: ApprovalPre
         <div className="approval-preview-heading">
           <p className="text-eyebrow approval-preview-eyebrow">{isQuotation ? "Quote" : "Rule check report"}</p>
           <h2 className="approval-preview-title">{approval.title}</h2>
-          <MetaChipRow
-            label="Approval details"
-            items={[
-              { iconName: "agent", label: approval.requestedBy },
-              { iconName: "layers", label: approval.workflowName },
-              { iconName: "clock", label: `Asked ${formatDate(approval.requestedOn)}` },
-              { iconName: "user", label: approval.approver },
-            ]}
-          />
+          <p className="approval-preview-meta">
+            Drafted by {approval.requestedBy} in {approval.workflowName} on {formatDate(approval.requestedOn)}, waiting on {approval.approver}
+          </p>
         </div>
         <StatusBadge label="Waiting on you" tone="signal" />
       </header>
