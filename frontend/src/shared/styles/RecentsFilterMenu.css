@@ -1,0 +1,34 @@
+.recents-filter-menu {
+  padding: 6px;
+}
+
+.recents-filter-group + .recents-filter-group {
+  margin-top: 4px;
+  padding-top: 4px;
+  border-top: 1px solid var(--border-faint);
+}
+
+.recents-filter-title {
+  margin: 6px 8px 4px;
+  color: var(--text-muted);
+  font-size: 12px;
+}
+
+.recents-filter-option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  height: 32px;
+  padding: 0 8px;
+  border: none;
+  border-radius: var(--radius-small);
+  background: transparent;
+  color: var(--text-primary);
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.recents-filter-option:hover {
+  background: var(--surface-hover);
+}
