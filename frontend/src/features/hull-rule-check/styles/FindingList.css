@@ -1,0 +1,89 @@
+.finding-list-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+.finding-list-title {
+  margin: 0;
+  font-size: var(--text-card-title);
+  font-weight: var(--font-weight-regular);
+  letter-spacing: var(--tracking-title);
+}
+
+.finding-list-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text-secondary);
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.finding-list-toggle input {
+  accent-color: var(--accent-signal);
+}
+
+.finding-list-items {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.finding-card {
+  padding: 18px 20px;
+  border-radius: var(--radius-large);
+  border: 1px solid var(--border-faint);
+  border-left-width: 3px;
+  background: var(--surface-raised);
+  animation: fade-in-up var(--motion-duration-panel) var(--motion-ease-out) both;
+}
+
+.finding-card-failing {
+  border-left-color: var(--status-negative);
+}
+
+.finding-card-passing {
+  border-left-color: var(--status-positive);
+}
+
+.finding-card-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.finding-card-title {
+  margin: 0;
+  font-size: 17px;
+  font-weight: var(--font-weight-regular);
+  letter-spacing: var(--tracking-title);
+}
+
+.finding-card-badges {
+  display: flex;
+  gap: 8px;
+}
+
+.finding-card-values {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 16px;
+}
+
+.finding-card-values .text-eyebrow {
+  margin: 0;
+}
+
+.finding-card-value {
+  margin: 6px 0 0;
+  font-family: var(--font-mono);
+  font-size: 14px;
+}
+
+.finding-card-failing .finding-card-actual {
+  color: var(--status-negative);
+}
