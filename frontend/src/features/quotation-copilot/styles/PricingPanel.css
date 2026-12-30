@@ -1,0 +1,66 @@
+.pricing-panel {
+  position: sticky;
+  top: 88px;
+}
+
+.pricing-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px 0;
+  border-top: 1px solid var(--border-faint);
+  font-size: 14px;
+}
+
+.pricing-row-label {
+  color: var(--text-secondary);
+}
+
+.pricing-row-value {
+  font-family: var(--font-mono);
+  font-size: 13px;
+}
+
+.pricing-panel-margin {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px 0;
+  border-top: 1px solid var(--border-faint);
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+
+.pricing-panel-margin-header {
+  display: flex;
+  justify-content: space-between;
+}
+
+.pricing-panel-margin-value {
+  color: var(--accent-signal);
+  font-family: var(--font-mono);
+}
+
+.pricing-panel-margin input {
+  width: 100%;
+  accent-color: var(--accent-signal);
+}
+
+.pricing-panel-total {
+  margin-top: 8px;
+  padding: 16px;
+  border-radius: var(--radius-medium);
+  background:
+    radial-gradient(90% 120% at 0% 0%, rgba(31, 107, 102, 0.5), transparent 70%),
+    var(--surface-card);
+}
+
+.pricing-panel-total .text-eyebrow {
+  margin: 0;
+}
+
+.pricing-panel-total-value {
+  margin: 8px 0 0;
+  font-size: 28px;
+  letter-spacing: var(--tracking-title);
+  transition: color var(--motion-duration-hover) var(--motion-ease-out);
+}
