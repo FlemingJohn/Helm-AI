@@ -1,6 +1,5 @@
 import type { ApprovalStatus } from "../../../shared/types/approval";
-import type { MaterialPriceSheet, Quotation, QuotationEnquiry, QuotationLineItem } from "../../../shared/types/quotation";
-import type { Vessel } from "../../../shared/types/vessel";
+import type { QuotationEnquiry, QuotationLineItem } from "../../../shared/types/quotation";
 
 export interface PricedLineItem extends QuotationLineItem {
   materialCostInRupees: number;
@@ -13,12 +12,6 @@ export interface LineItemTotals {
   labourInRupees: number;
   labourHours: number;
   subtotalInRupees: number;
-}
-
-export interface QuotationSummaryProps {
-  quotation: Quotation;
-  vessel: Vessel | undefined;
-  priceSheet: MaterialPriceSheet;
 }
 
 export interface LineItemsTableProps {
@@ -59,3 +52,5 @@ export interface SendQuoteDialogProps {
   onConfirm: () => void;
   onCancel: () => void;
 }
+
+export type QuotationDetailView = "line_items" | "enquiry";
