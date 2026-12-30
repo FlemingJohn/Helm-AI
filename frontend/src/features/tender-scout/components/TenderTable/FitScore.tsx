@@ -1,18 +1,20 @@
+import { ProgressBar } from "../../../../shared/components/ProgressBar/ProgressBar";
+import type { ProgressBarTone } from "../../../../shared/interfaces/progressBar";
 import type { FitScoreProps } from "../../interfaces/tenderScout";
 
-const getFitTone = (score: number): string => {
+const getFitTone = (score: number): ProgressBarTone => {
   if (score >= 75) {
-    return "fit-score-strong";
+    return "positive";
   }
   if (score >= 55) {
-    return "fit-score-fair";
+    return "warning";
   }
-  return "fit-score-weak";
+  return "muted";
 };
 
 export const FitScore = ({ score }: FitScoreProps) => (
-  <span className={`fit-score ${getFitTone(score)}`}>
-    <meter className="fit-score-meter" min={0} max={100} value={score} />
+  <span className="fit-score">
+    <ProgressBar label="Fit score" value={score} max={100} tone={getFitTone(score)} width="short" />
     <span className="fit-score-value">{score}</span>
   </span>
 );
