@@ -1,24 +1,34 @@
-import { formatRupees } from "../../../../shared/formatters/formatRupees";
-import type { RunHeaderProps } from "../../interfaces/workflowRun";
+import { IconTile } from "../../../../shared/components/IconTile/IconTile";
 import { StatField } from "../../../../shared/components/StatField/StatField";
+import { StatusBadge } from "../../../../shared/components/StatusBadge/StatusBadge";
+import { formatDuration } from "../../../../shared/formatters/formatDuration";
+import { formatRupees } from "../../../../shared/formatters/formatRupees";
+import { getRunStatusDisplay } from "../../../../shared/formatters/formatRunStatus";
+import type { RunHeaderProps } from "../../interfaces/workflowRun";
 import "../../styles/RunHeader.css";
 
-export const RunHeader = ({ run, completedStepCount }: RunHeaderProps) => {
-  const startedAt = new Date(run.startedOn).toLocaleString("en-IN", {
-    day: "numeric",
-    month: "short",
-    hour: "numeric",
-    minute: "2-digit",
-  });
+export const RunHeader = ({ run }: RunHeaderProps) => {
+  const status = getRunStatusDisplay(run);
+  const doneStepCount = run.steps.filter((step) => step.status === "done").length;
+  const startedAt = new Date(run.startedOn).toLocaleString("en-IN", { day: "numeric", month: "short", hour: "numeric", minute: "2-digit" });
 
   return (
     <header className="run-header">
-      <h2 className="run-header-title">{run.workflowName}</h2>
+      <div className="run-header-identity">
+        <IconTile iconName={run.iconName} tone="agent" isTinted />
+        <div>
+          <h2 className="run-header-title">{run.workflowName}</h2>
+          <p className="run-header-trigger">
+            {run.triggerLabel} · {run.projectName}
+          </p>
+        </div>
+      </div>
+      <StatusBadge label={status.label} tone={status.tone} />
       <div className="run-header-metrics">
-        <StatField isMono label="Started" value={startedAt} />
-        <StatField isMono label="Steps done" value={`${completedStepCount} of ${run.steps.length}`} />
-        <StatField isMono label="Time" value={`${run.elapsedSeconds} seconds`} />
-        <StatField isMono label="Cost" value={formatRupees(run.costInRupees)} />
+        <StatField iconName="clock" isMono label="Started" value={startedAt} />
+        <StatField iconName="layers" isMono label="Steps done" value={`${doneStepCount} of ${run.steps.length}`} />
+        <StatField iconName="history" isMono label="Time" value={formatDuration(run.elapsedSeconds)} />
+        <StatField iconName="card" isMono label="Cost" value={formatRupees(run.costInRupees)} />
       </div>
     </header>
   );
