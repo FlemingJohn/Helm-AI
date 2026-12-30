@@ -44,12 +44,18 @@ export interface ProjectWorkListProps {
   detail: ProjectDetail;
 }
 
-export interface ProjectWorkRowProps {
+export interface ProjectWorkItem {
+  id: string;
   iconName: StudioIconName;
   title: string;
-  meta: string;
+  detail: string;
+  status: ReactNode;
   to: string;
-  trailing: ReactNode;
+}
+
+export interface ProjectWorkTableProps {
+  label: string;
+  items: ProjectWorkItem[];
 }
 
 export interface ProjectSidebarProps {
