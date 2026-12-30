@@ -11,7 +11,9 @@ export const ClosingSection = () => {
       <div className="closing-section-glow" aria-hidden="true" />
       <Reveal className="closing-section-content">
         <h2 className="closing-section-title">
-          Put your next quote on Helm<span className="text-signal-stop">.</span>
+          <span>
+            Put your next quote on Helm<span className="text-signal-stop">.</span>
+          </span>
           <span className="closing-section-title-muted">Your team still makes the call.</span>
         </h2>
         <div className="closing-section-actions">
