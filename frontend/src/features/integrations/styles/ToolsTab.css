@@ -125,3 +125,9 @@
   margin-left: 6px;
   color: var(--text-muted);
 }
+
+@media (max-width: 640px) {
+  .tools-tab-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
