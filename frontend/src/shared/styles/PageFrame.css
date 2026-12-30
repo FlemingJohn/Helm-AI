@@ -16,3 +16,9 @@
   padding: 22px 30px 28px;
   overflow-y: auto;
 }
+
+@media (max-width: 640px) {
+  .page-frame-body {
+    padding: 16px;
+  }
+}
