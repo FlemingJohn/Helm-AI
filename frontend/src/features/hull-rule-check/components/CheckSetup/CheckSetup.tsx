@@ -1,21 +1,12 @@
 import { Button } from "../../../../shared/components/Button/Button";
 import { Card } from "../../../../shared/components/Card/Card";
-import { StudioIcon } from "../../../../shared/components/Icons/StudioIcon";
 import { RadioMark } from "../../../../shared/components/RadioMark/RadioMark";
+import { StudioIcon } from "../../../../shared/components/Icons/StudioIcon";
 import type { CheckSetupProps } from "../../interfaces/hullRuleCheck";
 import "../../styles/CheckSetup.css";
 
-export const CheckSetup = ({ complianceCheck, ruleBooks, selectedRuleBookId, onSelectRuleBook }: CheckSetupProps) => (
-  <Card eyebrow="Check setup" title="What Helm checked">
-    <p className="check-setup-label">Drawing</p>
-    <div className="check-setup-file">
-      <StudioIcon name="drawing" />
-      <span className="check-setup-file-name">{complianceCheck.documentName}</span>
-      <button type="button" className="check-setup-replace">
-        Replace
-      </button>
-    </div>
-    <p className="check-setup-label">Rule book</p>
+export const CheckSetup = ({ ruleBooks, selectedRuleBookId, isChecking, onSelectRuleBook, onCheckAgain }: CheckSetupProps) => (
+  <Card eyebrow="Check setup" title="Rule book" iconName="book" iconTone="agent">
     <div className="check-setup-rule-books" role="radiogroup" aria-label="Rule book">
       {ruleBooks.map((ruleBook) => {
         const isSelected = ruleBook.id === selectedRuleBookId;
@@ -37,9 +28,9 @@ export const CheckSetup = ({ complianceCheck, ruleBooks, selectedRuleBookId, onS
         );
       })}
     </div>
-    <Button variant="glass" className="check-setup-run">
+    <Button variant="glass" className="check-setup-run" disabled={isChecking} onClick={onCheckAgain}>
       <StudioIcon name="retry" />
-      Check again
+      {isChecking ? "Checking the drawing…" : "Check again"}
     </Button>
   </Card>
 );
