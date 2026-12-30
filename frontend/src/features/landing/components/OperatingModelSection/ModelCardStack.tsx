@@ -1,19 +1,27 @@
+import { StudioIcon } from "../../../../shared/components/Icons/StudioIcon";
 import type { ModelCardStackProps } from "../../interfaces/operatingModel";
 
-const getStackPosition = (index: number, activeIndex: number, stageCount: number): number =>
-  (index - activeIndex + stageCount) % stageCount;
+export const ModelCardStack = ({ stages, activeIndex }: ModelCardStackProps) => {
+  const activeStage = stages[activeIndex];
 
-export const ModelCardStack = ({ stages, activeIndex }: ModelCardStackProps) => (
-  <div className="model-card-stack">
-    {stages.map((stage, index) => {
-      const stackPosition = getStackPosition(index, activeIndex, stages.length);
-      return (
-        <article key={stage.id} className={`model-card model-card-position-${stackPosition}`} aria-hidden={stackPosition !== 0}>
-          <p className="text-eyebrow model-card-eyebrow">{stage.tabLabel}</p>
-          <h3 className="model-card-title">{stage.cardTitle}</h3>
-          <p className="model-card-description">{stage.cardDescription}</p>
-        </article>
-      );
-    })}
-  </div>
-);
+  if (!activeStage) {
+    return null;
+  }
+
+  return (
+    <div className="model-card-stack">
+      <span className="model-card-ghost model-card-ghost-back" />
+      <span className="model-card-ghost model-card-ghost-middle" />
+      <article key={activeStage.id} className="model-card">
+        <span className="model-card-icon">
+          <StudioIcon name={activeStage.iconName} size={20} />
+        </span>
+        <span className="model-card-copy">
+          <span className="model-card-title">{activeStage.cardTitle}</span>
+          <span className="model-card-description">{activeStage.cardDescription}</span>
+        </span>
+        <span className="model-card-owner">{activeStage.ownerLabel}</span>
+      </article>
+    </div>
+  );
+};
