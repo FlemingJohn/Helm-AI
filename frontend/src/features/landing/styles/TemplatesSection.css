@@ -1,0 +1,162 @@
+.templates-section {
+  max-width: var(--layout-max-width);
+  margin: 0 auto;
+  padding: 136px 32px 120px;
+}
+
+.templates-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 32px;
+}
+
+.templates-browse {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding-bottom: 10px;
+  font-size: 15px;
+}
+
+.templates-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 22px;
+  margin-top: 36px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.templates-tab {
+  position: relative;
+  padding: 10px 0 14px;
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 14.5px;
+  cursor: pointer;
+  transition: color var(--motion-duration-hover) var(--motion-ease-out);
+}
+
+.templates-tab:hover {
+  color: var(--text-secondary);
+}
+
+.templates-tab-active,
+.templates-tab-active:hover {
+  color: var(--text-primary);
+}
+
+.templates-tab-active::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  background: var(--accent-signal);
+}
+
+.templates-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 28px;
+}
+
+.template-card {
+  position: relative;
+  padding: 22px;
+  border-radius: var(--radius-small);
+  border: 1px solid var(--border-faint);
+  background: #171819;
+  animation: fade-in-up 0.5s var(--motion-ease-out) both;
+  transition:
+    background-color var(--motion-duration-hover) var(--motion-ease-out),
+    border-color var(--motion-duration-hover) var(--motion-ease-out);
+}
+
+.template-card:hover {
+  border-color: var(--border-subtle);
+  background: #1d1e20;
+}
+
+.template-card-arrow {
+  position: absolute;
+  top: 22px;
+  right: 22px;
+  display: inline-flex;
+  opacity: 0;
+  transform: rotate(-45deg);
+  transition: opacity var(--motion-duration-hover) var(--motion-ease-out);
+}
+
+.template-card:hover .template-card-arrow {
+  opacity: 0.8;
+}
+
+.template-card-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border-radius: var(--radius-small);
+  background: rgba(255, 255, 255, 0.07);
+}
+
+.template-card-title {
+  margin: 26px 0 8px;
+  font-size: 18px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+
+.template-card-description {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.template-card-tools {
+  display: flex;
+  gap: 8px;
+  margin-top: 18px;
+}
+
+.template-card-tool {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 27px;
+  height: 27px;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.07);
+  color: var(--text-secondary);
+}
+
+.templates-explore {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 32px;
+  font-size: 15px;
+}
+
+.templates-note {
+  margin: 18px 0 0;
+  color: var(--text-muted);
+  font-size: 14px;
+}
+
+@media (max-width: 960px) {
+  .templates-heading {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .templates-grid {
+    grid-template-columns: 1fr;
+  }
+}
