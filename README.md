@@ -48,32 +48,9 @@ This first version is the **frontend only, running on mock data**, so the screen
 
 ## Architecture
 
-```mermaid
-flowchart LR
-    subgraph Frontend["frontend (built)"]
-        Landing["Landing page"]
-        Studio["Studio shell<br/>sidebar and header"]
-        Screens["Dashboard · Quotation Copilot<br/>Tender Scout · Hull Rule Check<br/>Workflow runs"]
-        Mock["shared/mock-data"]
-        Landing --> Studio --> Screens
-        Screens --> Mock
-    end
-
-    subgraph Backend["backend on Google Cloud (planned)"]
-        API["FastAPI on Cloud Run"]
-        Graph["LangGraph agents<br/>one per job"]
-        Gate["Approval gate<br/>and audit trail"]
-        Database[("Cloud SQL Postgres<br/>with pgvector")]
-        Storage[("Cloud Storage<br/>rate sheets, drawings,<br/>rule books")]
-        Scheduler["Cloud Scheduler<br/>daily tender scan"]
-        API --> Graph --> Gate
-        Graph --> Database
-        Graph --> Storage
-        Scheduler --> Graph
-    end
-
-    Screens -. "replaces mock data" .-> API
-```
+<p align="center">
+  <img src="docs/architecture.svg" alt="Helm architecture: the frontend has a landing page, a studio shell and five feature screens that read shared mock data today. Next, the screens call a FastAPI service on Cloud Run that runs LangGraph agents for quotations, tenders and hull rule checks, uses Cloud SQL and Cloud Storage, is started daily by Cloud Scheduler for the tender scan, and stops every output at an approval gate" width="100%">
+</p>
 
 1. **Landing page:** explains the product and opens the studio.
 2. **Studio shell:** the sidebar and header shared by every studio screen, set up as nested routes.
