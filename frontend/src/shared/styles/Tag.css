@@ -1,0 +1,25 @@
+.tag {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  padding: 2px 8px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.tag-outline {
+  border-color: var(--border-subtle);
+  color: var(--text-secondary);
+}
+
+.tag-filled {
+  background: var(--surface-glass);
+  color: var(--text-secondary);
+}
+
+.tag-warning {
+  background: rgba(232, 176, 74, 0.14);
+  color: var(--status-warning);
+}
