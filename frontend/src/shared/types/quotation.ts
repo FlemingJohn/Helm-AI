@@ -19,6 +19,14 @@ export interface QuotationLineItem {
   labourRateInRupees: number;
 }
 
+export interface QuotationEnquiry {
+  senderName: string;
+  subject: string;
+  receivedOn: string;
+  attachmentNames: string[];
+  excerpt: string;
+}
+
 export interface Quotation {
   id: string;
   quotationNumber: string;
@@ -32,4 +40,5 @@ export interface Quotation {
   version: number;
   updatedOn: string;
   priceSheetId: string;
+  enquiry: QuotationEnquiry;
 }
