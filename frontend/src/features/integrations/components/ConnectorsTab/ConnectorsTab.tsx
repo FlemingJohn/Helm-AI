@@ -20,12 +20,12 @@ export const ConnectorsTab = ({ connectors }: ConnectorsTabProps) => {
       <div className="connectors-tab-empty">
         <EmptyState
           iconName="plug"
-          title="No MCP connectors added yet"
-          description="Connect a remote MCP server so agents can use its tools during a chat or a workflow run."
+          title="No MCP servers added yet"
+          description="An MCP server gives agents new tools, like a class society database or your own pricing service. Add one by its address and pick which agents can use it."
           action={
             <Button variant="solid">
               <StudioIcon name="plus" />
-              Add MCP connector
+              Add MCP server
             </Button>
           }
         />
@@ -33,5 +33,5 @@ export const ConnectorsTab = ({ connectors }: ConnectorsTabProps) => {
     );
   }
 
-  return <DataTable label="MCP connectors" columns={connectorColumns} rows={connectors} getRowId={(connector) => connector.id} />;
+  return <DataTable label="MCP servers" columns={connectorColumns} rows={connectors} getRowId={(connector) => connector.id} />;
 };
