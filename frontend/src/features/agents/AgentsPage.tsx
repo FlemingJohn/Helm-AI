@@ -18,10 +18,6 @@ export const AgentsPage = () => {
       title="Agents"
       iconName="agent"
       description="Agents do the reading and drafting inside your workflows, each with its own tools and instructions."
-      metaItems={[
-        { iconName: "shield", label: `${getAgents("system").length} system` },
-        { iconName: "users", label: `${getAgents("custom").length} custom` },
-      ]}
       actions={
         <Button variant="solid">
           <StudioIcon name="plus" />
