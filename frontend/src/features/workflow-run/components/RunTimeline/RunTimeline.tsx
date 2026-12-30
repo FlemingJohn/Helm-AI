@@ -48,10 +48,11 @@ export const RunTimeline = ({ run, onApproveStep, onSendBackStep }: RunTimelineP
       iconTone: kindTones[step.kind],
       state: statusStates[step.status],
       title: step.label,
-      meta: `${step.agentName} · ${step.detail}`,
+      meta: step.agentName,
       trailing: <span className={`run-timeline-duration run-timeline-duration-${step.status}`}>{getDurationLabel(step)}</span>,
       body: (
         <>
+          <p className="run-timeline-detail">{step.detail}</p>
           {step.outputPreview ? <pre className={`run-timeline-output run-timeline-output-${step.status}`}>{step.outputPreview}</pre> : null}
           {isWaitingForPerson ? (
             <div className="run-timeline-actions">
