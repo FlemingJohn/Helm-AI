@@ -1,0 +1,9 @@
+.projects-page {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.projects-page .page-toolbar {
+  margin-bottom: 0;
+}
