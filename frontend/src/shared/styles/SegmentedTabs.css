@@ -30,3 +30,12 @@
   color: var(--text-muted);
   font-size: 12px;
 }
+
+.segmented-tabs-stretched {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
+}
+
+.segmented-tabs-stretched .segmented-tab {
+  justify-content: center;
+}
