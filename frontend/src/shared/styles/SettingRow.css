@@ -1,0 +1,23 @@
+.setting-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 14px 18px;
+}
+
+.setting-row + .setting-row {
+  border-top: 1px solid var(--border-faint);
+}
+
+.setting-row-title {
+  display: block;
+  font-size: 15px;
+}
+
+.setting-row-description {
+  display: block;
+  margin-top: 4px;
+  color: var(--text-secondary);
+  font-size: 13px;
+}
