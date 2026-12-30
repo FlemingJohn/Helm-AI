@@ -36,6 +36,7 @@ export interface FilterChipsProps<ValueType extends string> {
 
 export interface SegmentedTabsProps<ValueType extends string> {
   label: string;
+  isStretched?: boolean;
   options: FilterChipOption<ValueType>[];
   selectedValue: ValueType;
   onSelect: (value: ValueType) => void;
