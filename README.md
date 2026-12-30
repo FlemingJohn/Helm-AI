@@ -49,13 +49,15 @@ This first version is the **frontend only, running on mock data**, so the screen
 ## Architecture
 
 <p align="center">
-  <img src="docs/architecture.svg" alt="Helm architecture: the frontend has a landing page, a studio shell and five feature screens that read shared mock data today. Next, the screens call a FastAPI service on Cloud Run that runs LangGraph agents for quotations, tenders and hull rule checks, uses Cloud SQL and Cloud Storage, is started daily by Cloud Scheduler for the tender scan, and stops every output at an approval gate" width="100%">
+  <img src="docs/architecture.svg" alt="How a run moves through Helm: 1 work comes in as an enquiry with an Excel rate sheet, a hull drawing or the daily tender scan; 2 the Helm studio starts the run; 3 the API on Cloud Run hands it to the right agent; 4 a LangGraph agent, Quotation Copilot, Tender Scout or Hull Rule Check, does the work using Cloud SQL and Cloud Storage; 5 at the approval gate a person signs off or sends it back; 6 the result comes back to the studio with the run on record" width="100%">
 </p>
 
-1. **Landing page:** explains the product and opens the studio.
-2. **Studio shell:** the sidebar and header shared by every studio screen, set up as nested routes.
-3. **Feature screens:** each screen reads its data through a hook in its own feature folder. Today the hooks read from `shared/mock-data`; later they call the backend.
-4. **Backend (planned):** a FastAPI service on Cloud Run runs one LangGraph agent per job. Material costs come from the Excel rate sheets the team uploads. Drafts stop at an approval gate, and every step is written to the audit trail.
+1. **Work comes in:** an enquiry with the Excel rate sheet, a hull drawing, or the daily tender scan.
+2. **Helm studio:** starts the run and shows each step as the agents work. Built today, on mock data.
+3. **API:** a FastAPI service on Cloud Run checks the request and hands it to the right agent.
+4. **Agent works:** one LangGraph agent per job, Quotation Copilot, Tender Scout or Hull Rule Check, reading rates and rules from Cloud SQL and Cloud Storage.
+5. **Approval gate:** the commercial head or naval architect signs off, or sends the draft back to the agent for changes.
+6. **Result in studio:** the priced quote, tender shortlist or compliance report comes back to the team, with the whole run kept on record.
 
 ## Project structure
 
