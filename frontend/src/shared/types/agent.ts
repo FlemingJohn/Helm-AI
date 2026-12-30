@@ -9,4 +9,6 @@ export interface Agent {
   toolCount: number;
   skillCount: number;
   madeBy: string;
+  runsThisWeek: number;
+  usedIn: string[];
 }
