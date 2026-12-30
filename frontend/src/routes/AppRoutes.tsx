@@ -5,6 +5,7 @@ import { HullRuleCheckPage } from "../features/hull-rule-check/HullRuleCheckPage
 import { IntegrationsPage } from "../features/integrations/IntegrationsPage";
 import { KnowledgePage } from "../features/knowledge/KnowledgePage";
 import { LandingPage } from "../features/landing/LandingPage";
+import { ProjectDetailPage } from "../features/projects/ProjectDetailPage";
 import { ProjectsPage } from "../features/projects/ProjectsPage";
 import { QuotationCopilotPage } from "../features/quotation-copilot/QuotationCopilotPage";
 import { SettingsPage } from "../features/settings/SettingsPage";
@@ -26,6 +27,7 @@ export const AppRoutes = () => (
       <Route path="workflows/editor" element={<WorkflowEditorPage />} />
       <Route path="runs" element={<WorkflowRunPage />} />
       <Route path="projects" element={<ProjectsPage />} />
+      <Route path="projects/:projectId" element={<ProjectDetailPage />} />
       <Route path="agents" element={<AgentsPage />} />
       <Route path="integrations" element={<IntegrationsPage />} />
       <Route path="knowledge" element={<KnowledgePage />} />
