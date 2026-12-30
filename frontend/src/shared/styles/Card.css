@@ -1,8 +1,8 @@
 .card {
-  padding: 22px;
-  border-radius: var(--radius-large);
-  border: 1px solid var(--border-faint);
-  background: var(--surface-raised);
+  padding: 18px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+  background: transparent;
 }
 
 .card-header {
@@ -10,16 +10,16 @@
   align-items: flex-start;
   justify-content: space-between;
   gap: 16px;
-  margin-bottom: 18px;
+  margin-bottom: 14px;
 }
 
 .card-eyebrow {
-  margin: 0 0 6px;
+  margin: 0 0 4px;
 }
 
 .card-title {
   margin: 0;
-  font-size: var(--text-card-title);
-  font-weight: var(--font-weight-regular);
-  letter-spacing: var(--tracking-title);
+  font-size: 15px;
+  font-weight: var(--font-weight-medium);
+  letter-spacing: var(--tracking-body);
 }
