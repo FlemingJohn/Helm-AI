@@ -1,95 +1,39 @@
-.run-timeline {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.run-step-item {
-  position: relative;
-  display: flex;
-  gap: 16px;
-  padding-bottom: 22px;
-}
-
-.run-step-item::before {
-  content: "";
-  position: absolute;
-  top: 16px;
-  bottom: 0;
-  left: 6px;
-  width: 1px;
-  background: var(--border-subtle);
-}
-
-.run-step-item:last-child::before {
-  display: none;
-}
-
-.run-step-item-marker {
-  position: relative;
+.run-timeline-duration {
   flex-shrink: 0;
-  width: 13px;
-  height: 13px;
-  margin-top: 4px;
-  border-radius: var(--radius-pill);
-  border: 1px solid var(--border-strong);
-  background: var(--surface-base);
-  transition:
-    background-color var(--motion-duration-panel) var(--motion-ease-out),
-    border-color var(--motion-duration-panel) var(--motion-ease-out);
-}
-
-.run-step-item-done .run-step-item-marker {
-  border-color: var(--status-positive);
-  background: var(--status-positive);
-}
-
-.run-step-item-running .run-step-item-marker {
-  border-color: var(--accent-signal);
-  background: var(--accent-signal);
-  box-shadow: 0 0 0 4px var(--accent-signal-soft);
-  animation: pulse-dot 1.6s var(--motion-ease-in-out) infinite;
-}
-
-.run-step-item-failed .run-step-item-marker {
-  border-color: var(--status-negative);
-  background: var(--status-negative);
-}
-
-.run-step-item-body {
-  flex: 1;
-}
-
-.run-step-item-header {
-  display: flex;
-  justify-content: space-between;
-  gap: 12px;
-}
-
-.run-step-item-label,
-.run-step-item-agent {
-  margin: 0;
-}
-
-.run-step-item-waiting .run-step-item-label {
-  color: var(--text-muted);
-}
-
-.run-step-item-agent {
   color: var(--text-muted);
   font-family: var(--font-mono);
   font-size: 12px;
 }
 
-.run-step-item-detail {
-  margin: 4px 0 0;
-  color: var(--text-secondary);
-  font-size: 14px;
+.run-timeline-duration-running {
+  color: var(--accent-signal);
 }
 
-.run-step-item-actions {
+.run-timeline-duration-failed {
+  color: var(--status-negative);
+}
+
+.run-timeline-output {
+  margin: 8px 0 0;
+  padding: 8px 10px;
+  border: 1px solid var(--border-faint);
+  border-radius: var(--radius-small);
+  background: var(--app-panel);
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 1.5;
+  white-space: pre-wrap;
+}
+
+.run-timeline-output-failed {
+  border-color: rgba(255, 107, 90, 0.35);
+  color: var(--status-negative);
+}
+
+.run-timeline-actions {
   display: flex;
   gap: 8px;
-  margin-top: 12px;
+  margin-top: 10px;
   animation: fade-in-up var(--motion-duration-hover) var(--motion-ease-out);
 }
