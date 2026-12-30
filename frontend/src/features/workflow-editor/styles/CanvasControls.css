@@ -20,34 +20,6 @@
   pointer-events: auto;
 }
 
-.canvas-controls-button {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 28px;
-  height: 28px;
-  border: none;
-  border-radius: 7px;
-  background: transparent;
-  color: var(--text-secondary);
-  cursor: pointer;
-}
-
-.canvas-controls-button:hover {
-  background: var(--surface-hover);
-  color: var(--text-primary);
-}
-
-.canvas-controls-button:disabled {
-  opacity: 0.4;
-  cursor: default;
-}
-
-.canvas-controls-button-active {
-  background: var(--surface-glass);
-  color: var(--text-primary);
-}
-
 .canvas-controls-zoom {
   min-width: 46px;
   font-family: var(--font-mono);
