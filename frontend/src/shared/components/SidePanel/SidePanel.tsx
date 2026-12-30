@@ -17,7 +17,7 @@ export const SidePanel = ({ label, eyebrow, eyebrowIconName, onClose, placement 
           {onClose ? <IconButton iconName="close" label="Close" onClick={onClose} /> : null}
         </header>
       ) : null}
-      {children}
+      <div className="side-panel-body">{children}</div>
     </aside>
   );
 };
