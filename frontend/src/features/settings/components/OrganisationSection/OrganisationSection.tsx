@@ -1,9 +1,10 @@
 import { Button } from "../../../../shared/components/Button/Button";
+import { FactTable } from "../../../../shared/components/FactTable/FactTable";
 import { IconButton } from "../../../../shared/components/IconButton/IconButton";
 import { SectionHeading } from "../../../../shared/components/SectionHeading/SectionHeading";
+import { StudioIcon } from "../../../../shared/components/Icons/StudioIcon";
 import { SettingGroup } from "../../../../shared/components/SettingGroup/SettingGroup";
 import { SettingRow } from "../../../../shared/components/SettingRow/SettingRow";
-import { StudioIcon } from "../../../../shared/components/Icons/StudioIcon";
 import { ToggleSwitch } from "../../../../shared/components/ToggleSwitch/ToggleSwitch";
 import { account } from "../../../../shared/mock-data/account";
 import { useToggle } from "../../../../shared/hooks/useToggle";
@@ -18,19 +19,21 @@ export const OrganisationSection = () => {
       <SettingGroup>
         <div className="organisation-section-workspace">
           <SectionHeading title="Workspace" iconName="grid" />
-          <dl className="organisation-section-facts">
-            <div>
-              <dt>Name</dt>
-              <dd>{account.workspaceName}</dd>
-            </div>
-            <div>
-              <dt>Address</dt>
-              <dd className="organisation-section-url">
-                {account.workspaceUrl}
-                <IconButton iconName="copy" label="Copy workspace address" iconSize={14} />
-              </dd>
-            </div>
-          </dl>
+          <FactTable
+            label="Workspace details"
+            items={[
+              { term: "Name", value: account.workspaceName },
+              {
+                term: "Address",
+                value: (
+                  <span className="organisation-section-url">
+                    {account.workspaceUrl}
+                    <IconButton iconName="copy" label="Copy workspace address" iconSize={14} />
+                  </span>
+                ),
+              },
+            ]}
+          />
         </div>
       </SettingGroup>
       <SettingGroup>
