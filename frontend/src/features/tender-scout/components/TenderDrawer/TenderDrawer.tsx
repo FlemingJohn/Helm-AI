@@ -1,31 +1,41 @@
 import { Button } from "../../../../shared/components/Button/Button";
-import { DetailList } from "../../../../shared/components/DetailList/DetailList";
+import { Disclosure } from "../../../../shared/components/Disclosure/Disclosure";
+import { FactTable } from "../../../../shared/components/FactTable/FactTable";
 import { IconTile } from "../../../../shared/components/IconTile/IconTile";
+import { StudioIcon } from "../../../../shared/components/Icons/StudioIcon";
 import { ProgressBar } from "../../../../shared/components/ProgressBar/ProgressBar";
 import { SectionHeading } from "../../../../shared/components/SectionHeading/SectionHeading";
 import { SidePanel } from "../../../../shared/components/SidePanel/SidePanel";
 import { StatusBadge } from "../../../../shared/components/StatusBadge/StatusBadge";
-import { StudioIcon } from "../../../../shared/components/Icons/StudioIcon";
 import { Tag } from "../../../../shared/components/Tag/Tag";
 import { formatDate } from "../../../../shared/formatters/formatDate";
 import { formatRupees } from "../../../../shared/formatters/formatRupees";
 import { getTenderStatusLabel, getTenderStatusTone } from "../../../../shared/formatters/formatTenderStatus";
 import { tenderCategoryIcons, tenderCategoryLabels } from "../../content/tenderCategories";
 import type { TenderDrawerProps } from "../../interfaces/tenderScout";
+import { TenderDocumentTable } from "../TenderDocumentTable/TenderDocumentTable";
+import { TenderReasonTable } from "../TenderReasonTable/TenderReasonTable";
 import { DeadlineTag } from "../TenderTable/DeadlineTag";
 import { FitScore } from "../TenderTable/FitScore";
 import "../../styles/TenderDrawer.css";
 
 export const TenderDrawer = ({ tender, today, onClose, onShortlist, onStartBid, onDrop }: TenderDrawerProps) => {
+  const fittingReasons = tender.fitReasons.filter((reason) => reason.isPositive);
+  const watchOutReasons = tender.fitReasons.filter((reason) => !reason.isPositive);
+  const documents = tender.requiredDocuments.map((documentName, index) => ({ name: documentName, isReady: index < tender.readyDocumentCount }));
   const readyShare = `${tender.readyDocumentCount} of ${tender.requiredDocuments.length} ready`;
 
   return (
     <SidePanel label="Tender details" eyebrow="Tender details" eyebrowIconName="tender" onClose={onClose}>
       <header className="tender-drawer-header">
         <IconTile iconName={tenderCategoryIcons[tender.category]} tone="trigger" isTinted />
-        <div>
-          <h2 className="tender-drawer-title">{tender.title}</h2>
-          <p className="tender-drawer-buyer">{tender.buyer}</p>
+        <div className="tender-drawer-heading">
+          <h2 className="tender-drawer-title" title={tender.title}>
+            {tender.title}
+          </h2>
+          <p className="tender-drawer-buyer" title={tender.buyer}>
+            {tender.buyer}
+          </p>
         </div>
       </header>
       <div className="tender-drawer-tags">
@@ -35,8 +45,8 @@ export const TenderDrawer = ({ tender, today, onClose, onShortlist, onStartBid, 
         <DeadlineTag closesOn={tender.closesOn} today={today} />
       </div>
       <FitScore score={tender.fitScore} size="large" />
-      <DetailList
-        layout="boxed"
+      <FactTable
+        label="Tender facts"
         items={[
           { term: "Value", value: formatRupees(tender.estimatedValueInRupees) },
           { term: "Published", value: formatDate(tender.publishedOn) },
@@ -44,31 +54,19 @@ export const TenderDrawer = ({ tender, today, onClose, onShortlist, onStartBid, 
           { term: "Portal", value: tender.portalName },
         ]}
       />
-      <section>
+      <section className="tender-drawer-section">
         <SectionHeading title="Why it fits" iconName="spark" iconTone="agent" size="small" />
-        <ul className="tender-drawer-list">
-          {tender.fitReasons.map((reason) => (
-            <li key={reason.label} className={reason.isPositive ? "tender-drawer-reason-positive" : "tender-drawer-reason-negative"}>
-              <StudioIcon name={reason.isPositive ? "check" : "alert"} size={14} />
-              {reason.label}
-            </li>
-          ))}
-        </ul>
+        <Disclosure isOpenByDefault summary={<span className="tender-drawer-group tender-drawer-group-fits"><StudioIcon name="check" size={14} />Fits ({fittingReasons.length})</span>}>
+          <TenderReasonTable label="Fits" reasons={fittingReasons} emptyMessage="No strong points found" />
+        </Disclosure>
+        <Disclosure isOpenByDefault summary={<span className="tender-drawer-group tender-drawer-group-watch"><StudioIcon name="alert" size={14} />Watch out ({watchOutReasons.length})</span>}>
+          <TenderReasonTable label="Watch out" reasons={watchOutReasons} emptyMessage="Nothing to watch out for" />
+        </Disclosure>
       </section>
-      <section>
+      <section className="tender-drawer-section">
         <SectionHeading title="Documents to prepare" iconName="folder" iconTone="action" size="small" action={<span className="tender-drawer-ready">{readyShare}</span>} />
         <ProgressBar label="Documents ready" value={tender.readyDocumentCount} max={tender.requiredDocuments.length} tone="positive" width="full" />
-        <ul className="tender-drawer-list tender-drawer-documents">
-          {tender.requiredDocuments.map((documentName, index) => {
-            const isReady = index < tender.readyDocumentCount;
-            return (
-              <li key={documentName} className={isReady ? "tender-drawer-document-ready" : ""}>
-                <StudioIcon name={isReady ? "check" : "folder"} size={14} />
-                {documentName}
-              </li>
-            );
-          })}
-        </ul>
+        <TenderDocumentTable documents={documents} />
       </section>
       <div className="tender-drawer-actions">
         {tender.status === "new" ? (
