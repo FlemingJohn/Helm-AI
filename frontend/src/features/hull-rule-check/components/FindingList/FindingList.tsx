@@ -1,25 +1,31 @@
+import { Disclosure } from "../../../../shared/components/Disclosure/Disclosure";
+import { FilterChips } from "../../../../shared/components/FilterChips/FilterChips";
 import { SectionHeading } from "../../../../shared/components/SectionHeading/SectionHeading";
-import { SegmentedTabs } from "../../../../shared/components/SegmentedTabs/SegmentedTabs";
-import type { FilterChipOption } from "../../../../shared/interfaces/pageFrame";
-import type { FindingListProps, FindingView } from "../../interfaces/hullRuleCheck";
-import { FindingCard } from "./FindingCard";
+import type { FindingListProps } from "../../interfaces/hullRuleCheck";
+import { FindingTable } from "./FindingTable";
 import "../../styles/FindingList.css";
 
-const findingViewOptions: FilterChipOption<FindingView>[] = [
-  { value: "all", label: "All findings" },
-  { value: "failing", label: "Failing only" },
-];
-
-export const FindingList = ({ findings, findingView, onFindingViewChange }: FindingListProps) => (
+export const FindingList = ({
+  failingFindings,
+  passingFindings,
+  filterOptions,
+  selectedFilter,
+  selectedFindingId,
+  onFilterChange,
+  onSelectFinding,
+}: FindingListProps) => (
   <section className="finding-list">
     <SectionHeading
       title="Findings"
-      action={<SegmentedTabs label="Finding view" options={findingViewOptions} selectedValue={findingView} onSelect={onFindingViewChange} />}
+      iconName="alert"
+      iconTone="negative"
+      action={<FilterChips label="Filter findings by severity" options={filterOptions} selectedValue={selectedFilter} onSelect={onFilterChange} />}
     />
-    <div className="finding-list-items">
-      {findings.map((finding) => (
-        <FindingCard key={finding.id} finding={finding} />
-      ))}
-    </div>
+    <Disclosure isOpenByDefault summary={<span className="finding-list-group finding-list-group-failing">Failing · {failingFindings.length}</span>}>
+      <FindingTable label="Failing findings" findings={failingFindings} selectedFindingId={selectedFindingId} onSelectFinding={onSelectFinding} />
+    </Disclosure>
+    <Disclosure summary={<span className="finding-list-group finding-list-group-passing">Passing · {passingFindings.length}</span>}>
+      <FindingTable label="Passing findings" findings={passingFindings} selectedFindingId={selectedFindingId} onSelectFinding={onSelectFinding} />
+    </Disclosure>
   </section>
 );
