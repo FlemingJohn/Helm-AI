@@ -1,4 +1,6 @@
-import type { ProjectSummary } from "../../../shared/types/project";
+import type { ReactNode } from "react";
+import type { StudioIconName } from "../../../shared/interfaces/icon";
+import type { ProjectDetail, ProjectSummary } from "../../../shared/types/project";
 import type { Vessel } from "../../../shared/types/vessel";
 
 export interface ProjectWithVessel {
@@ -6,8 +8,20 @@ export interface ProjectWithVessel {
   vessel: Vessel | undefined;
 }
 
+export interface ProjectStatsSummary {
+  activeCount: number;
+  openValueInRupees: number;
+  openFindingCount: number;
+  waitingCount: number;
+}
+
+export interface ProjectStatsProps {
+  summary: ProjectStatsSummary;
+}
+
 export interface ProjectGridProps {
   projects: ProjectWithVessel[];
+  isLoading: boolean;
 }
 
 export interface ProjectCardProps {
@@ -15,6 +29,28 @@ export interface ProjectCardProps {
 }
 
 export interface ProjectCountProps {
+  iconName: StudioIconName;
   label: string;
   value: number;
+}
+
+export interface ProjectOverviewProps {
+  project: ProjectWithVessel;
+}
+
+export interface ProjectWorkListProps {
+  detail: ProjectDetail;
+}
+
+export interface ProjectWorkRowProps {
+  iconName: StudioIconName;
+  title: string;
+  meta: string;
+  to: string;
+  trailing: ReactNode;
+}
+
+export interface ProjectSidebarProps {
+  project: ProjectWithVessel;
+  detail: ProjectDetail;
 }
