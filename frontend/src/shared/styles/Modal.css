@@ -1,0 +1,39 @@
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: flex;
+  justify-content: center;
+  padding: 24px;
+  background: rgba(0, 0, 0, 0.62);
+}
+
+.modal-backdrop-small {
+  align-items: flex-start;
+  padding-top: 14vh;
+}
+
+.modal-backdrop-large {
+  align-items: center;
+}
+
+.modal {
+  border: 1px solid var(--border-subtle);
+  border-radius: 14px;
+  background: var(--app-panel-raised);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+  animation: popover-enter 160ms var(--motion-ease-out);
+}
+
+.modal-small {
+  width: min(560px, 100%);
+  height: fit-content;
+  padding: 8px;
+}
+
+.modal-large {
+  width: min(1080px, 100%);
+  height: min(700px, 100%);
+  background: var(--app-panel);
+}
