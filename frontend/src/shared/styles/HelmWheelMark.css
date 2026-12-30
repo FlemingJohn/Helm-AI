@@ -1,0 +1,49 @@
+.helm-wheel-mark {
+  display: block;
+  width: 100%;
+  height: 100%;
+  color: #f5f3ee;
+  overflow: visible;
+}
+
+.helm-wheel-mark-wheel {
+  transform-box: view-box;
+  transform-origin: 200px 132px;
+  animation: helm-wheel-steer 1.6s cubic-bezier(0.45, 0, 0.25, 1) infinite;
+}
+
+.helm-wheel-mark-waves {
+  animation: helm-wheel-waves 1.6s ease-in-out infinite;
+}
+
+@keyframes helm-wheel-steer {
+  0% {
+    transform: rotate(0deg);
+  }
+  35% {
+    transform: rotate(-40deg);
+  }
+  75% {
+    transform: rotate(26deg);
+  }
+  100% {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes helm-wheel-waves {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  50% {
+    transform: translateX(-8px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .helm-wheel-mark-wheel,
+  .helm-wheel-mark-waves {
+    animation: none;
+  }
+}
