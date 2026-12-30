@@ -1,0 +1,67 @@
+import { DataTable } from "../../../../shared/components/DataTable/DataTable";
+import { Tag } from "../../../../shared/components/Tag/Tag";
+import type { DataTableColumn } from "../../../../shared/interfaces/dataTable";
+import type { StatusTone } from "../../../../shared/interfaces/statusBadge";
+import type { TagTone } from "../../../../shared/interfaces/tag";
+import type { FindingSeverity } from "../../../../shared/types/compliance";
+import type { FindingTableProps, NumberedFinding } from "../../interfaces/hullRuleCheck";
+
+const severityTagTones: Record<FindingSeverity, TagTone> = {
+  critical: "negative",
+  major: "warning",
+  minor: "outline",
+};
+
+const severityRowTones: Record<FindingSeverity, StatusTone> = {
+  critical: "negative",
+  major: "warning",
+  minor: "neutral",
+};
+
+const severityLabels: Record<FindingSeverity, string> = {
+  critical: "Critical",
+  major: "Major",
+  minor: "Minor",
+};
+
+const findingColumns: DataTableColumn<NumberedFinding>[] = [
+  {
+    id: "item",
+    header: "Item checked",
+    sortValue: (finding) => finding.itemChecked,
+    renderCell: (finding) => (
+      <span className="finding-table-item">
+        <span className={finding.isPassing ? "finding-table-number finding-table-number-passing" : "finding-table-number"}>{finding.number}</span>
+        {finding.itemChecked}
+      </span>
+    ),
+  },
+  {
+    id: "severity",
+    header: "Severity",
+    sortValue: (finding) => finding.severity,
+    renderCell: (finding) => <Tag label={severityLabels[finding.severity]} tone={finding.isPassing ? "outline" : severityTagTones[finding.severity]} />,
+  },
+  { id: "required", header: "Required", cellKind: "number", renderCell: (finding) => finding.requiredValue },
+  {
+    id: "actual",
+    header: "On drawing",
+    cellKind: "number",
+    renderCell: (finding) => <span className={finding.isPassing ? "finding-table-pass" : "finding-table-fail"}>{finding.actualValue}</span>,
+  },
+  { id: "clause", header: "Clause", cellKind: "muted", renderCell: (finding) => finding.clauseReference },
+];
+
+export const FindingTable = ({ label, findings, selectedFindingId, onSelectFinding }: FindingTableProps) => (
+  <DataTable
+    label={label}
+    columns={findingColumns}
+    rows={findings}
+    getRowId={(finding) => finding.id}
+    getRowTone={(finding) => (finding.isPassing ? "positive" : severityRowTones[finding.severity])}
+    selectedRowId={selectedFindingId}
+    onRowClick={(finding) => onSelectFinding(finding.id)}
+    isPaginated={false}
+    emptyMessage="Nothing in this group for the filter you picked"
+  />
+);
