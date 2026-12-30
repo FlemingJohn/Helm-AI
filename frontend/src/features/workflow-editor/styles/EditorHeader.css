@@ -52,3 +52,22 @@
   display: flex;
   gap: 8px;
 }
+
+@media (max-width: 640px) {
+  .editor-header {
+    flex-wrap: wrap;
+    padding: 10px 12px;
+  }
+
+  .editor-header-divider {
+    display: none;
+  }
+
+  .editor-header-text {
+    flex-basis: calc(100% - 90px);
+  }
+
+  .editor-header-actions {
+    width: 100%;
+  }
+}
