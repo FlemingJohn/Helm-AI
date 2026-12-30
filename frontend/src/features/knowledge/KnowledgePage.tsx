@@ -21,7 +21,12 @@ export const KnowledgePage = () => {
   return (
     <PageFrame
       title="Knowledge"
-      description="Rule books, rate sheets, past quotes and drawing standards that agents read before they answer, so their work matches how your team does it."
+      iconName="book"
+      description="The rule books, rate sheets and past quotes that agents read before they answer."
+      metaItems={[
+        { iconName: "book", label: `${kindOptions[0]?.count ?? 0} documents` },
+        { iconName: "check", label: readBeforeAnswering.isOn ? "Read before answering is on" : "Read before answering is off" },
+      ]}
       actions={
         <Button variant="solid">
           <StudioIcon name="upload" />
