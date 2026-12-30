@@ -2,62 +2,97 @@
   display: flex;
   align-items: flex-start;
   gap: 12px;
+  min-width: 0;
+}
+
+.tender-drawer-heading {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
 }
 
 .tender-drawer-title {
-  margin: 0 0 4px;
+  display: -webkit-box;
+  margin: 0;
+  overflow: hidden;
   font-size: 16px;
   font-weight: var(--font-weight-medium);
   line-height: 1.35;
+  overflow-wrap: anywhere;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
 }
 
 .tender-drawer-buyer {
   margin: 0;
+  overflow: hidden;
   color: var(--text-secondary);
   font-size: 13px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .tender-drawer-tags {
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
+  min-width: 0;
 }
 
-.tender-drawer-list {
+.tender-drawer-tags > * {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tender-drawer-section {
   display: flex;
   flex-direction: column;
   gap: 8px;
-  margin: 10px 0 0;
-  padding: 0;
-  list-style: none;
-  font-size: 13px;
 }
 
-.tender-drawer-list li {
-  display: flex;
-  align-items: flex-start;
+.tender-drawer-group {
+  display: inline-flex;
+  align-items: center;
   gap: 8px;
-  line-height: 1.4;
+  font-weight: var(--font-weight-medium);
 }
 
-.tender-drawer-reason-positive {
+.tender-drawer-group-fits,
+.tender-reason-fits svg,
+.tender-document-ready {
   color: var(--status-positive);
 }
 
-.tender-drawer-reason-negative {
+.tender-drawer-group-watch,
+.tender-reason-watch svg {
   color: var(--status-warning);
 }
 
-.tender-drawer-documents li {
+.tender-reason,
+.tender-document-name,
+.tender-document-state {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.tender-reason svg,
+.tender-document-name svg,
+.tender-document-state svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.tender-document-name svg,
+.tender-document-state {
   color: var(--text-muted);
 }
 
-.tender-drawer-documents .tender-drawer-document-ready {
-  color: var(--text-secondary);
-}
-
-.tender-drawer-documents .tender-drawer-document-ready svg {
-  color: var(--status-positive);
+.tender-document-state {
+  font-size: 13px;
+  white-space: nowrap;
 }
 
 .tender-drawer-ready {
@@ -67,6 +102,7 @@
 
 .tender-drawer-actions {
   display: flex;
+  flex-wrap: wrap;
   gap: 8px;
   padding-top: 4px;
 }
