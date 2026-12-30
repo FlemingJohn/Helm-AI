@@ -1,5 +1,4 @@
 import { IconTile } from "../../../../shared/components/IconTile/IconTile";
-import { MetaChipRow } from "../../../../shared/components/MetaChip/MetaChipRow";
 import { StatField } from "../../../../shared/components/StatField/StatField";
 import { StatusBadge } from "../../../../shared/components/StatusBadge/StatusBadge";
 import { formatDuration } from "../../../../shared/formatters/formatDuration";
@@ -19,13 +18,8 @@ export const RunHeader = ({ run }: RunHeaderProps) => {
         <IconTile iconName={run.iconName} tone="agent" isTinted />
         <div>
           <h2 className="run-header-title">{run.workflowName}</h2>
-          <MetaChipRow
-            label="Run source"
-            items={[
-              { iconName: "bolt", label: run.triggerLabel },
-              { iconName: "anchor", label: run.projectName },
-            ]}
-          />
+          <p className="run-header-trigger">{run.triggerLabel}</p>
+          <p className="run-header-trigger">{run.projectName}</p>
         </div>
       </div>
       <StatusBadge label={status.label} tone={status.tone} />
