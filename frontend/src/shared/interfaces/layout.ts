@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import type { StudioIconName } from "./icon";
+import type { IconTileTone } from "./iconTile";
 
 export interface PageToolbarProps {
   note?: string;
@@ -7,7 +8,7 @@ export interface PageToolbarProps {
   children?: ReactNode;
 }
 
-export type CardGridLayout = "three-columns" | "auto-narrow" | "auto-wide";
+export type CardGridLayout = "two-columns" | "three-columns" | "four-columns" | "auto-narrow" | "auto-wide";
 
 export interface CardGridProps {
   layout: CardGridLayout;
@@ -28,6 +29,8 @@ export interface TileCardProps {
 
 export interface SectionHeadingProps {
   title: string;
+  iconName?: StudioIconName;
+  iconTone?: IconTileTone;
   description?: string;
   action?: ReactNode;
   size?: "small" | "medium" | "large";
