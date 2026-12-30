@@ -1,0 +1,33 @@
+.stat-card {
+  display: flex;
+  flex-direction: column;
+  padding: 14px 16px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+  background: linear-gradient(180deg, var(--app-panel-raised), transparent);
+}
+
+.stat-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.stat-card-label {
+  color: var(--text-secondary);
+  font-size: 13px;
+}
+
+.stat-card-value {
+  margin: 10px 0 0;
+  font-size: 26px;
+  letter-spacing: var(--tracking-title);
+  line-height: 1.1;
+}
+
+.stat-card-caption {
+  margin: 6px 0 0;
+  color: var(--text-muted);
+  font-size: 12px;
+}
