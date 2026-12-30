@@ -70,7 +70,6 @@ export const KnowledgeTable = ({ documents, isLoading }: KnowledgeTableProps) =>
     columns={documentColumns}
     rows={documents}
     getRowId={(document) => document.id}
-    getRowTone={(document) => (document.isIndexed ? "positive" : "signal")}
     isLoading={isLoading}
     initialPageSize={5}
     emptyMessage="No documents match. Try another kind or clear the search."
