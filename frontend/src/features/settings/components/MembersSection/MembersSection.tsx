@@ -1,49 +1,45 @@
+import { Avatar } from "../../../../shared/components/Avatar/Avatar";
 import { Button } from "../../../../shared/components/Button/Button";
-import { StudioIcon } from "../../../../shared/components/Icons/StudioIcon";
+import { DataTable } from "../../../../shared/components/DataTable/DataTable";
+import { PageToolbar } from "../../../../shared/components/PageToolbar/PageToolbar";
 import { SearchField } from "../../../../shared/components/SearchField/SearchField";
+import { SectionHeading } from "../../../../shared/components/SectionHeading/SectionHeading";
+import { StudioIcon } from "../../../../shared/components/Icons/StudioIcon";
 import { formatDate } from "../../../../shared/formatters/formatDate";
+import type { DataTableColumn } from "../../../../shared/interfaces/dataTable";
+import type { Member } from "../../../../shared/types/member";
 import { useMemberSearch } from "../../hooks/useMemberSearch";
-import { SettingsSectionHeading } from "../SettingsSectionHeading";
 import "../../styles/MembersSection.css";
+
+const memberColumns: DataTableColumn<Member>[] = [
+  {
+    id: "name",
+    header: "Name",
+    renderCell: (member) => (
+      <span className="members-section-name">
+        <Avatar initials={member.initials} size="small" />
+        {member.name}
+      </span>
+    ),
+  },
+  { id: "email", header: "Email", cellKind: "muted", renderCell: (member) => member.email },
+  { id: "joined", header: "Joined on", cellKind: "muted", renderCell: (member) => formatDate(member.joinedOn) },
+  { id: "role", header: "Role", renderCell: (member) => member.role },
+];
 
 export const MembersSection = () => {
   const { searchText, setSearchText, visibleMembers, memberCount, seatCount } = useMemberSearch();
 
   return (
     <section>
-      <SettingsSectionHeading title="Members" description={`${memberCount} of ${seatCount} seats in use.`} />
-      <div className="members-section-toolbar">
-        <SearchField label="Search members" value={searchText} onChange={setSearchText} />
+      <SectionHeading title="Members" description={`${memberCount} of ${seatCount} seats in use.`} size="large" />
+      <PageToolbar leading={<SearchField label="Search members" value={searchText} onChange={setSearchText} />}>
         <Button variant="solid">
           <StudioIcon name="plus" />
           Invite member
         </Button>
-      </div>
-      <table className="members-section-table" aria-label="Members">
-        <thead>
-          <tr>
-            <th>Name</th>
-            <th>Email</th>
-            <th>Joined on</th>
-            <th>Role</th>
-          </tr>
-        </thead>
-        <tbody>
-          {visibleMembers.map((member) => (
-            <tr key={member.id}>
-              <td>
-                <span className="members-section-name">
-                  <span className="members-section-avatar">{member.initials}</span>
-                  {member.name}
-                </span>
-              </td>
-              <td className="members-section-muted">{member.email}</td>
-              <td className="members-section-muted">{formatDate(member.joinedOn)}</td>
-              <td>{member.role}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
+      </PageToolbar>
+      <DataTable label="Members" columns={memberColumns} rows={visibleMembers} getRowId={(member) => member.id} emptyMessage="No members match" />
     </section>
   );
 };
