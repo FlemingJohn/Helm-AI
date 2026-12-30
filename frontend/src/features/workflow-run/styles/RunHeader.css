@@ -15,13 +15,3 @@
   gap: 16px;
   margin-top: 18px;
 }
-
-.run-metric .text-eyebrow {
-  margin: 0;
-}
-
-.run-metric-value {
-  margin: 6px 0 0;
-  font-family: var(--font-mono);
-  font-size: 14px;
-}
