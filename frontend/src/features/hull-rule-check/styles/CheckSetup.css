@@ -1,42 +1,8 @@
-.check-setup-label {
-  margin: 0 0 8px;
-  color: var(--text-muted);
-  font-size: 12px;
-}
-
-.check-setup-file {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin-bottom: 16px;
-  padding: 10px;
-  border: 1px dashed var(--border-strong);
-  border-radius: var(--radius-small);
-}
-
-.check-setup-file-name {
-  flex: 1;
-  overflow: hidden;
-  font-family: var(--font-mono);
-  font-size: 12px;
-  white-space: nowrap;
-  text-overflow: ellipsis;
-}
-
-.check-setup-replace {
-  border: none;
-  background: transparent;
-  color: var(--text-secondary);
-  font-size: 12px;
-  text-decoration: underline;
-  cursor: pointer;
-}
-
 .check-setup-rule-books {
   display: flex;
   flex-direction: column;
   gap: 6px;
-  margin-bottom: 16px;
+  margin-bottom: 14px;
 }
 
 .check-setup-rule-book {
