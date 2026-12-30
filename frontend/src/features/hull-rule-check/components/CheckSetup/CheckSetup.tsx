@@ -1,6 +1,7 @@
 import { Button } from "../../../../shared/components/Button/Button";
 import { Card } from "../../../../shared/components/Card/Card";
 import { StudioIcon } from "../../../../shared/components/Icons/StudioIcon";
+import { RadioMark } from "../../../../shared/components/RadioMark/RadioMark";
 import type { CheckSetupProps } from "../../interfaces/hullRuleCheck";
 import "../../styles/CheckSetup.css";
 
@@ -27,7 +28,7 @@ export const CheckSetup = ({ complianceCheck, ruleBooks, selectedRuleBookId, onS
             className={isSelected ? "check-setup-rule-book check-setup-rule-book-selected" : "check-setup-rule-book"}
             onClick={() => onSelectRuleBook(ruleBook.id)}
           >
-            <span className="check-setup-radio" />
+            <RadioMark isSelected={isSelected} />
             <span>
               <span className="check-setup-rule-book-title">{ruleBook.title}</span>
               <span className="check-setup-rule-book-pages">{ruleBook.pageCount} pages</span>
