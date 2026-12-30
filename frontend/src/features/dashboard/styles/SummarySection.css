@@ -1,0 +1,37 @@
+.summary-section {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.stat-tile {
+  padding: 20px;
+  border-radius: var(--radius-large);
+  border: 1px solid var(--border-faint);
+  background:
+    radial-gradient(80% 90% at 0% 0%, rgba(31, 107, 102, 0.22), transparent 70%),
+    var(--surface-raised);
+  animation: fade-in-up var(--motion-duration-panel) var(--motion-ease-out) both;
+}
+
+.stat-tile .text-eyebrow {
+  margin: 0;
+}
+
+.stat-tile-value {
+  margin: 18px 0 6px;
+  font-size: 34px;
+  letter-spacing: var(--tracking-title);
+}
+
+.stat-tile-detail {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 13px;
+}
+
+@media (max-width: 1100px) {
+  .summary-section {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
