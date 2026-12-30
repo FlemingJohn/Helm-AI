@@ -12,10 +12,6 @@
   font-size: 12px;
 }
 
-.tile-card .meta-chip-row {
-  margin-top: 12px;
-}
-
 .project-card-next {
   display: flex;
   align-items: flex-start;
