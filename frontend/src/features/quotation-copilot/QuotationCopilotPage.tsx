@@ -1,5 +1,9 @@
 import { Button } from "../../shared/components/Button/Button";
-import { PageHeading } from "../../shared/components/PageHeading/PageHeading";
+import { PageFrame } from "../../shared/components/PageFrame/PageFrame";
+import { StatusBadge } from "../../shared/components/StatusBadge/StatusBadge";
+import { getApprovalStatusLabel, getApprovalStatusTone } from "../../shared/formatters/formatApprovalStatus";
+import { ApprovalPanel } from "./components/ApprovalPanel/ApprovalPanel";
+import { EnquirySource } from "./components/EnquirySource/EnquirySource";
 import { LineItemsTable } from "./components/LineItemsTable/LineItemsTable";
 import { PricingPanel } from "./components/PricingPanel/PricingPanel";
 import { QuotationSummary } from "./components/QuotationSummary/QuotationSummary";
@@ -24,24 +28,33 @@ export const QuotationCopilotPage = () => {
   }
 
   return (
-    <div className="quotation-copilot-page">
-      <PageHeading
-        eyebrow="Quotation Copilot"
-        title={`${quotation.quotationNumber} · ${quotation.scopeSummary}`}
-        description="Drafted from the enquiry and priced from your latest rate sheet. Adjust the margin, then send it for approval."
-        action={<Button variant="solid">Send for approval</Button>}
-      />
-      <QuotationSummary quotation={quotation} vessel={vessel} priceSheet={priceSheet} />
+    <PageFrame
+      title={`Quotation Copilot · ${quotation.quotationNumber}`}
+      actions={
+        <>
+          <StatusBadge label={getApprovalStatusLabel(quotation.status)} tone={getApprovalStatusTone(quotation.status)} />
+          <Button variant="glass">Version history</Button>
+          <Button variant="solid">Send for approval</Button>
+        </>
+      }
+    >
       <div className="quotation-copilot-page-columns">
-        <LineItemsTable pricedLineItems={pricedLineItems} />
-        <PricingPanel
-          subtotalInRupees={subtotalInRupees}
-          marginPercent={marginPercent}
-          marginInRupees={marginInRupees}
-          totalInRupees={totalInRupees}
-          onMarginChange={setMarginPercent}
-        />
+        <div className="quotation-copilot-page-main">
+          <EnquirySource enquiry={quotation.enquiry} workItemCount={quotation.lineItems.length} />
+          <QuotationSummary quotation={quotation} vessel={vessel} priceSheet={priceSheet} />
+          <LineItemsTable pricedLineItems={pricedLineItems} />
+        </div>
+        <aside className="quotation-copilot-page-side">
+          <PricingPanel
+            subtotalInRupees={subtotalInRupees}
+            marginPercent={marginPercent}
+            marginInRupees={marginInRupees}
+            totalInRupees={totalInRupees}
+            onMarginChange={setMarginPercent}
+          />
+          <ApprovalPanel approver={quotation.approver} totalInRupees={totalInRupees} />
+        </aside>
       </div>
-    </div>
+    </PageFrame>
   );
 };
