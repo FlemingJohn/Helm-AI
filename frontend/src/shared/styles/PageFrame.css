@@ -10,43 +10,6 @@
   overflow: hidden;
 }
 
-.page-frame-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  min-height: 54px;
-  padding: 12px 20px 12px 30px;
-  border-bottom: 1px solid var(--app-panel-border);
-}
-
-.page-frame-title {
-  margin: 0;
-  font-size: 15px;
-  font-weight: var(--font-weight-medium);
-  letter-spacing: var(--tracking-body);
-}
-
-.page-frame-heading {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 3px;
-  min-width: 0;
-}
-
-.page-frame-description {
-  margin: 0;
-  color: var(--text-muted);
-  font-size: 13px;
-}
-
-.page-frame-actions {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
 .page-frame-body {
   flex: 1;
   min-height: 0;
