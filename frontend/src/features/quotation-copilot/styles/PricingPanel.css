@@ -1,26 +1,8 @@
-.pricing-row {
-  display: flex;
-  justify-content: space-between;
-  padding: 10px 0;
-  border-top: 1px solid var(--border-faint);
-  font-size: 14px;
-}
-
-.pricing-row-label {
-  color: var(--text-secondary);
-}
-
-.pricing-row-value {
-  font-family: var(--font-mono);
-  font-size: 13px;
-}
-
 .pricing-panel-margin {
   display: flex;
   flex-direction: column;
   gap: 10px;
   padding: 14px 0;
-  border-top: 1px solid var(--border-faint);
   font-size: 14px;
   color: var(--text-secondary);
 }
