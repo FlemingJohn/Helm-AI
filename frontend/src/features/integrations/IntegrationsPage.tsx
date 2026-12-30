@@ -4,7 +4,6 @@ import { PageFrame } from "../../shared/components/PageFrame/PageFrame";
 import { PageToolbar } from "../../shared/components/PageToolbar/PageToolbar";
 import { SearchField } from "../../shared/components/SearchField/SearchField";
 import { SegmentedTabs } from "../../shared/components/SegmentedTabs/SegmentedTabs";
-import { Tag } from "../../shared/components/Tag/Tag";
 import { useToast } from "../../shared/hooks/useToast";
 import type { FilterChipOption } from "../../shared/interfaces/pageFrame";
 import type { Integration } from "../../shared/types/integration";
@@ -36,24 +35,23 @@ export const IntegrationsPage = () => {
   return (
     <PageFrame
       title="Integrations"
-      description="Connect the apps Helm reads from and writes to. Each card shows which agents use it and what they're allowed to do."
-      actions={<Tag label={`${integrationState.connectedCount} of ${integrationState.totalCount} connected`} iconName="plug" tone={integrationState.connectedCount > 0 ? "positive" : "outline"} />}
+      iconName="plug"
+      description="Connect the apps Helm reads from and writes to, and see what each agent may do there."
+      metaItems={[
+        { iconName: "plug", label: `${integrationState.connectedCount} of ${integrationState.totalCount} connected` },
+        { iconName: "server", label: `${integrationState.connectors.length} MCP servers` },
+      ]}
     >
       <PageToolbar leading={<SegmentedTabs label="Integration sections" options={sectionOptions} selectedValue={integrationState.section} onSelect={integrationState.setSection} />}>
         {integrationState.section === "apps" ? (
           <>
             <SearchField label="Search apps" value={integrationState.searchText} onChange={integrationState.setSearchText} />
-            <FilterChips
-              label="Filter apps by status"
-              options={integrationState.installFilterOptions}
-              selectedValue={integrationState.installFilter}
-              onSelect={integrationState.setInstallFilter}
-            />
+            <FilterChips label="Filter apps by group" options={integrationState.groupOptions} selectedValue={integrationState.selectedGroup} onSelect={integrationState.setSelectedGroup} />
           </>
         ) : null}
       </PageToolbar>
       {integrationState.section === "apps" ? (
-        <ToolsTab groups={integrationState.visibleGroups} onConnect={setPendingIntegration} />
+        <ToolsTab integrations={integrationState.visibleIntegrations} groupDescription={integrationState.groupDescription} onConnect={setPendingIntegration} />
       ) : (
         <ConnectorsTab connectors={integrationState.connectors} />
       )}
