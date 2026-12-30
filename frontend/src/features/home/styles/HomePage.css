@@ -1,0 +1,25 @@
+.home-page {
+  display: flex;
+  justify-content: center;
+  padding: 96px 40px 48px;
+}
+
+.home-page-column {
+  display: flex;
+  flex-direction: column;
+  width: min(840px, 100%);
+}
+
+.home-page-heading {
+  margin: 0 0 22px;
+  font-size: 32px;
+  font-weight: var(--font-weight-regular);
+  letter-spacing: var(--tracking-title);
+  text-align: center;
+}
+
+.home-section-title {
+  margin: 0 0 12px;
+  font-size: 15px;
+  font-weight: var(--font-weight-regular);
+}
