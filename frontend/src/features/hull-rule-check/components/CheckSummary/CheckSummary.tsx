@@ -1,4 +1,3 @@
-import { MetaChipRow } from "../../../../shared/components/MetaChip/MetaChipRow";
 import { StudioIcon } from "../../../../shared/components/Icons/StudioIcon";
 import { Tag } from "../../../../shared/components/Tag/Tag";
 import type { CheckSummaryProps } from "../../interfaces/hullRuleCheck";
@@ -20,12 +19,8 @@ export const CheckSummary = ({ complianceCheck, findingCounts }: CheckSummaryPro
         {findingCounts.passing} passing
       </span>
     </div>
-    <MetaChipRow
-      label="Rule book and sign-off"
-      items={[
-        { iconName: "book", label: complianceCheck.ruleBookName },
-        { iconName: "user", label: `Sign-off by ${complianceCheck.signOffBy}` },
-      ]}
-    />
+    <p className="check-summary-detail">
+      Checked against {complianceCheck.ruleBookName}, sign-off by {complianceCheck.signOffBy}
+    </p>
   </section>
 );
