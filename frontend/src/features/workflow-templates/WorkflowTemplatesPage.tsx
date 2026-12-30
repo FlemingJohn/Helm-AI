@@ -15,6 +15,7 @@ export const WorkflowTemplatesPage = () => {
   return (
     <PageFrame
       title="Workflow templates"
+      description="Ready-made workflows for quoting, tenders, rule checks and reports. Pick one, then change any step in the editor."
       actions={
         <Button variant="solid" onClick={() => navigate("/studio/workflows/editor")}>
           <StudioIcon name="plus" />
@@ -22,7 +23,7 @@ export const WorkflowTemplatesPage = () => {
         </Button>
       }
     >
-      <PageToolbar note="Start from a template, then change any step in the editor.">
+      <PageToolbar>
         <SearchField label="Search templates" value={searchText} onChange={setSearchText} />
         <FilterChips label="Filter templates by kind" options={categoryOptions} selectedValue={selectedCategory} onSelect={setSelectedCategory} />
       </PageToolbar>
