@@ -23,7 +23,7 @@
   gap: 10px;
 }
 
-.finding-table-number {
+.finding-table-result {
   display: inline-flex;
   flex-shrink: 0;
   align-items: center;
@@ -33,13 +33,18 @@
   border-radius: var(--radius-pill);
   background: rgba(255, 107, 90, 0.16);
   color: var(--status-negative);
-  font-family: var(--font-mono);
-  font-size: 11px;
 }
 
-.finding-table-number-passing {
+.finding-table-result-passing {
   background: rgba(95, 191, 143, 0.16);
   color: var(--status-positive);
+}
+
+.finding-table-number {
+  flex-shrink: 0;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 12px;
 }
 
 .finding-table-fail {
