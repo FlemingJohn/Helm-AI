@@ -1,3 +1,4 @@
+import { IconButton } from "../../../../shared/components/IconButton/IconButton";
 import { StudioIcon } from "../../../../shared/components/Icons/StudioIcon";
 import type { IntegrationCardProps } from "../../interfaces/integrations";
 
@@ -16,9 +17,7 @@ export const IntegrationCard = ({ integration }: IntegrationCardProps) => (
         Connected
       </span>
     ) : (
-      <button type="button" className="integration-card-add" aria-label={`Add ${integration.name}`}>
-        <StudioIcon name="plus" />
-      </button>
+      <IconButton iconName="plus" label={`Add ${integration.name}`} variant="outlined" />
     )}
   </article>
 );
