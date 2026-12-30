@@ -1,9 +1,3 @@
-.project-work-list {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-
 .project-work-rows {
   display: flex;
   flex-direction: column;
@@ -50,7 +44,6 @@
   text-overflow: ellipsis;
 }
 
-.project-work-row-meta {
-  color: var(--text-muted);
-  font-size: 12px;
+.project-work-row-text .meta-chip-row {
+  margin-top: 4px;
 }
