@@ -1,27 +1,55 @@
 import { Button } from "../../shared/components/Button/Button";
-import { PageHeading } from "../../shared/components/PageHeading/PageHeading";
+import { PageFrame } from "../../shared/components/PageFrame/PageFrame";
+import { StatusBadge } from "../../shared/components/StatusBadge/StatusBadge";
+import { getApprovalStatusLabel, getApprovalStatusTone } from "../../shared/formatters/formatApprovalStatus";
+import { CheckSetup } from "./components/CheckSetup/CheckSetup";
 import { CheckSummary } from "./components/CheckSummary/CheckSummary";
 import { FindingList } from "./components/FindingList/FindingList";
 import { useHullRuleCheck } from "./hooks/useHullRuleCheck";
+import "./styles/HullRuleCheckPage.css";
 
 export const HullRuleCheckPage = () => {
-  const { complianceCheck, vessel, findingCounts, visibleFindings, showFailingOnly, toggleFailingOnly } =
-    useHullRuleCheck("check-1");
+  const {
+    complianceCheck,
+    vessel,
+    findingCounts,
+    visibleFindings,
+    findingView,
+    setFindingView,
+    ruleBooks,
+    selectedRuleBookId,
+    setSelectedRuleBookId,
+  } = useHullRuleCheck("check-1");
 
   if (!complianceCheck) {
     return null;
   }
 
   return (
-    <div className="hull-rule-check-page">
-      <PageHeading
-        eyebrow="Hull Rule Check"
-        title="Midship section, revision C"
-        description="Each item on the drawing checked against the hull and structure rules, with the clause it comes from."
-        action={<Button variant="solid">Send for sign-off</Button>}
-      />
-      <CheckSummary complianceCheck={complianceCheck} vessel={vessel} findingCounts={findingCounts} />
-      <FindingList findings={visibleFindings} showFailingOnly={showFailingOnly} onToggleFailingOnly={toggleFailingOnly} />
-    </div>
+    <PageFrame
+      title="Hull Rule Check · Midship section, revision C"
+      actions={
+        <>
+          <StatusBadge label={getApprovalStatusLabel(complianceCheck.status)} tone={getApprovalStatusTone(complianceCheck.status)} />
+          <Button variant="glass">Export report</Button>
+          <Button variant="solid">Send for sign-off</Button>
+        </>
+      }
+    >
+      <div className="hull-rule-check-page-columns">
+        <div className="hull-rule-check-page-main">
+          <CheckSummary complianceCheck={complianceCheck} vessel={vessel} findingCounts={findingCounts} />
+          <FindingList findings={visibleFindings} findingView={findingView} onFindingViewChange={setFindingView} />
+        </div>
+        <aside>
+          <CheckSetup
+            complianceCheck={complianceCheck}
+            ruleBooks={ruleBooks}
+            selectedRuleBookId={selectedRuleBookId}
+            onSelectRuleBook={setSelectedRuleBookId}
+          />
+        </aside>
+      </div>
+    </PageFrame>
   );
 };
