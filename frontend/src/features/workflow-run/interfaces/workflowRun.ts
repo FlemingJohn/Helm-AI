@@ -60,11 +60,19 @@ export interface RunTimelineProps {
 
 export interface ApprovalInboxProps {
   approvals: ApprovalItem[];
+  selectedApprovalId: string;
+  onSelect: (approvalId: string) => void;
   onApprove: (approval: ApprovalItem) => void;
   onSendBack: (approval: ApprovalItem) => void;
 }
 
-export interface ApprovalCardProps {
+export interface ApprovalListItemProps {
+  approval: ApprovalItem;
+  isSelected: boolean;
+  onSelect: () => void;
+}
+
+export interface ApprovalPreviewProps {
   approval: ApprovalItem;
   onApprove: () => void;
   onSendBack: () => void;
