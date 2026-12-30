@@ -2,22 +2,24 @@ import { useState } from "react";
 import { Button } from "../../shared/components/Button/Button";
 import { StudioIcon } from "../../shared/components/Icons/StudioIcon";
 import { PageFrame } from "../../shared/components/PageFrame/PageFrame";
-import { StatusBadge } from "../../shared/components/StatusBadge/StatusBadge";
-import { getApprovalStatusLabel, getApprovalStatusTone } from "../../shared/formatters/formatApprovalStatus";
+import { SegmentedTabs } from "../../shared/components/SegmentedTabs/SegmentedTabs";
+import { getApprovalStatusLabel } from "../../shared/formatters/formatApprovalStatus";
 import { useToast } from "../../shared/hooks/useToast";
+import type { FilterChipOption } from "../../shared/interfaces/pageFrame";
 import { ApprovalPanel } from "./components/ApprovalPanel/ApprovalPanel";
 import { EnquirySource } from "./components/EnquirySource/EnquirySource";
 import { LineItemsTable } from "./components/LineItemsTable/LineItemsTable";
 import { PricingPanel } from "./components/PricingPanel/PricingPanel";
 import { QuotationProgress } from "./components/QuotationProgress/QuotationProgress";
-import { QuotationSummary } from "./components/QuotationSummary/QuotationSummary";
 import { SendQuoteDialog } from "./components/SendQuoteDialog/SendQuoteDialog";
 import { useQuotation } from "./hooks/useQuotation";
+import type { QuotationDetailView } from "./interfaces/quotation";
 import "./styles/QuotationCopilotPage.css";
 
 export const QuotationCopilotPage = () => {
   const quote = useQuotation("quotation-1");
   const [isConfirming, setIsConfirming] = useState(false);
+  const [detailView, setDetailView] = useState<QuotationDetailView>("line_items");
   const { showToast } = useToast();
   const { quotation, status } = quote;
 
@@ -26,6 +28,10 @@ export const QuotationCopilotPage = () => {
   }
 
   const isDraft = status === "draft";
+  const detailViewOptions: FilterChipOption<QuotationDetailView>[] = [
+    { value: "line_items", label: "Line items", count: quotation.lineItems.length },
+    { value: "enquiry", label: "Enquiry" },
+  ];
 
   const confirmSend = () => {
     quote.sendForApproval();
@@ -35,11 +41,19 @@ export const QuotationCopilotPage = () => {
 
   return (
     <PageFrame
-      title={`Quotation Copilot · ${quotation.quotationNumber}`}
-      description="Turns a client enquiry into a priced quote, then waits for a person to approve it before anything goes out."
+      title="Quotation Copilot"
+      iconName="quotation"
+      description="Turns a client enquiry into a priced quote and waits for your approval before it goes out."
+      metaItems={[
+        { iconName: "quotation", label: quotation.quotationNumber },
+        { iconName: "anchor", label: quote.vessel ? quote.vessel.name : "No vessel" },
+        { iconName: "user", label: quotation.clientName },
+        { iconName: "sheet", label: quote.priceSheet.fileName },
+        { iconName: "history", label: `Version ${quotation.version}` },
+        { iconName: status === "draft" ? "pencil" : "shield", label: getApprovalStatusLabel(status) },
+      ]}
       actions={
         <>
-          <StatusBadge label={getApprovalStatusLabel(status)} tone={getApprovalStatusTone(status)} />
           <Button variant="glass">
             <StudioIcon name="history" />
             Version history
@@ -55,9 +69,12 @@ export const QuotationCopilotPage = () => {
       <div className="quotation-copilot-page-columns">
         <div className="quotation-copilot-page-main">
           <QuotationProgress status={status} approver={quotation.approver} />
-          <QuotationSummary quotation={quotation} vessel={quote.vessel} priceSheet={quote.priceSheet} />
-          <EnquirySource enquiry={quotation.enquiry} workItemCount={quotation.lineItems.length} />
-          <LineItemsTable pricedLineItems={quote.pricedLineItems} totals={quote.lineItemTotals} />
+          <SegmentedTabs label="Quote details" options={detailViewOptions} selectedValue={detailView} onSelect={setDetailView} />
+          {detailView === "line_items" ? (
+            <LineItemsTable pricedLineItems={quote.pricedLineItems} totals={quote.lineItemTotals} />
+          ) : (
+            <EnquirySource enquiry={quotation.enquiry} workItemCount={quotation.lineItems.length} />
+          )}
         </div>
         <aside className="quotation-copilot-page-side">
           <PricingPanel
