@@ -1,12 +1,22 @@
-import type { FilterChipOption } from "../../../shared/interfaces/pageFrame";
 import type { Agent, AgentOrigin } from "../../../shared/types/agent";
 
-export type AgentOriginOption = FilterChipOption<AgentOrigin>;
+export interface AgentSectionContent {
+  origin: AgentOrigin;
+  title: string;
+  description: string;
+}
 
 export interface AgentGridProps {
   agents: Agent[];
+  origin: AgentOrigin;
 }
 
 export interface AgentCardProps {
   agent: Agent;
+}
+
+export interface AgentSectionProps {
+  content: AgentSectionContent;
+  agents: Agent[];
+  isLoading: boolean;
 }
