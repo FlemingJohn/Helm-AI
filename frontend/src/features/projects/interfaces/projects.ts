@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import type { StudioIconName } from "../../../shared/interfaces/icon";
+import type { MetaItem } from "../../../shared/interfaces/metaChip";
 import type { ProjectDetail, ProjectSummary } from "../../../shared/types/project";
 import type { Vessel } from "../../../shared/types/vessel";
 
@@ -38,6 +39,8 @@ export interface ProjectOverviewProps {
   project: ProjectWithVessel;
 }
 
+export type ProjectWorkView = "quotes" | "tenders" | "checks";
+
 export interface ProjectWorkListProps {
   detail: ProjectDetail;
 }
@@ -45,7 +48,7 @@ export interface ProjectWorkListProps {
 export interface ProjectWorkRowProps {
   iconName: StudioIconName;
   title: string;
-  meta: string;
+  metaItems: MetaItem[];
   to: string;
   trailing: ReactNode;
 }
