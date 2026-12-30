@@ -45,7 +45,8 @@ export const LineItemsTable = ({ pricedLineItems, totals }: LineItemsTableProps)
     <DataTable label="Line items" columns={lineItemColumns} rows={pricedLineItems} getRowId={(lineItem) => lineItem.id} isPaginated={false} />
     <div className="line-items-totals">
       <StatField iconName="cube" isMono label="Material" value={formatRupees(totals.materialInRupees)} />
-      <StatField iconName="users" isMono label="Labour" value={`${formatRupees(totals.labourInRupees)} · ${totals.labourHours} hours`} />
+      <StatField iconName="users" isMono label="Labour" value={formatRupees(totals.labourInRupees)} />
+      <StatField iconName="clock" isMono label="Labour hours" value={`${totals.labourHours} hours`} />
       <StatField iconName="chart" isMono label="Subtotal" value={formatRupees(totals.subtotalInRupees)} />
     </div>
   </Card>
