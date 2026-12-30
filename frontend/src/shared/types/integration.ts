@@ -7,6 +7,9 @@ export interface Integration {
   groupName: string;
   iconName: StudioIconName;
   isInstalled: boolean;
+  usedBy: string[];
+  access: string[];
+  lastSyncLabel?: string;
 }
 
 export interface McpConnector {
