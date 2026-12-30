@@ -1,7 +1,8 @@
+import { Dropdown } from "../../../../shared/components/Dropdown/Dropdown";
+import { IconButton } from "../../../../shared/components/IconButton/IconButton";
 import { StudioIcon } from "../../../../shared/components/Icons/StudioIcon";
 import { useComposer } from "../../hooks/useComposer";
 import type { ComposerProps } from "../../interfaces/home";
-import { ComposerDropdown } from "./ComposerDropdown";
 import "../../styles/Composer.css";
 
 export const Composer = ({ promptText, onPromptTextChange }: ComposerProps) => {
@@ -19,16 +20,14 @@ export const Composer = ({ promptText, onPromptTextChange }: ComposerProps) => {
           onChange={(event) => onPromptTextChange(event.target.value)}
         />
         <div className="composer-toolbar">
-          <button type="button" className="composer-attach" aria-label="Attach a file">
-            <StudioIcon name="plus" />
-          </button>
-          <ComposerDropdown menuTitle="Choose an agent" iconName="agent" buttonLabel={agent.label} options={agent.options} selectedValue={agent.value} onSelect={agent.select} alignment="start" />
+          <IconButton iconName="plus" label="Attach a file" variant="outlined" />
+          <Dropdown menuTitle="Choose an agent" iconName="agent" buttonLabel={agent.label} options={agent.options} selectedValue={agent.value} onSelect={agent.select} alignment="start" />
           <span className="composer-credits">
             Runs left <span className="composer-credits-value">{runsLeft}</span>
           </span>
           <div className="composer-toolbar-end">
-            <ComposerDropdown menuTitle="How Helm works" iconName="play" buttonLabel={mode.label} options={mode.options} selectedValue={mode.value} onSelect={mode.select} alignment="end" />
-            <ComposerDropdown
+            <Dropdown menuTitle="How Helm works" iconName="play" buttonLabel={mode.label} options={mode.options} selectedValue={mode.value} onSelect={mode.select} alignment="end" />
+            <Dropdown
               menuTitle="Model"
               iconName="spark"
               buttonLabel={
@@ -48,8 +47,8 @@ export const Composer = ({ promptText, onPromptTextChange }: ComposerProps) => {
         </div>
       </div>
       <div className="composer-context">
-        <ComposerDropdown menuTitle="Project" iconName="anchor" buttonLabel={project.label} options={project.options} selectedValue={project.value} onSelect={project.select} alignment="start" />
-        <ComposerDropdown menuTitle="Effort" iconName="layers" buttonLabel={`${effort.label} effort`} options={effort.options} selectedValue={effort.value} onSelect={effort.select} alignment="start" />
+        <Dropdown menuTitle="Project" iconName="anchor" buttonLabel={project.label} options={project.options} selectedValue={project.value} onSelect={project.select} alignment="start" />
+        <Dropdown menuTitle="Effort" iconName="layers" buttonLabel={`${effort.label} effort`} options={effort.options} selectedValue={effort.value} onSelect={effort.select} alignment="start" />
       </div>
     </div>
   );
