@@ -1,6 +1,10 @@
 .data-table-frame {
   border: 1px solid var(--border-subtle);
   border-radius: 12px;
+  overflow: hidden;
+}
+
+.data-table-scroll {
   overflow-x: auto;
 }
 
@@ -59,4 +63,102 @@
   padding: 24px 14px;
   color: var(--text-muted);
   text-align: center;
+}
+
+.data-table-row-tone-positive .data-table-cell:first-child {
+  box-shadow: inset 3px 0 0 var(--status-positive);
+}
+
+.data-table-row-tone-warning .data-table-cell:first-child {
+  box-shadow: inset 3px 0 0 var(--status-warning);
+}
+
+.data-table-row-tone-negative .data-table-cell:first-child {
+  box-shadow: inset 3px 0 0 var(--status-negative);
+}
+
+.data-table-row-tone-signal .data-table-cell:first-child {
+  box-shadow: inset 3px 0 0 var(--accent-signal);
+}
+
+.data-table-row-tone-neutral .data-table-cell:first-child {
+  box-shadow: inset 3px 0 0 var(--border-strong);
+}
+
+.data-table-row-clickable:focus-visible {
+  outline: 2px solid var(--accent-signal);
+  outline-offset: -2px;
+}
+
+.data-table-sort {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.data-table-sort svg {
+  opacity: 0;
+  transition:
+    opacity var(--motion-duration-hover) var(--motion-ease-out),
+    transform var(--motion-duration-hover) var(--motion-ease-out);
+}
+
+.data-table-sort:hover svg,
+.data-table-sort-ascending svg,
+.data-table-sort-descending svg {
+  opacity: 1;
+}
+
+.data-table-sort-ascending {
+  color: var(--text-primary);
+}
+
+.data-table-sort-ascending svg {
+  transform: rotate(180deg);
+}
+
+.data-table-sort-descending {
+  color: var(--text-primary);
+}
+
+.data-table-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 44px;
+  padding: 4px 8px 4px 14px;
+  border-top: 1px solid var(--border-subtle);
+  background: var(--app-panel-raised);
+  color: var(--text-muted);
+  font-size: 12px;
+}
+
+.data-table-pager {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.data-table-page-size {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-right: 8px;
+}
+
+.data-table-page-size select {
+  height: 26px;
+  padding: 0 6px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 6px;
+  background: var(--app-panel);
+  color: var(--text-primary);
+  font-size: 12px;
 }
