@@ -1,0 +1,36 @@
+:root {
+  color-scheme: dark;
+  --surface-base: #0a0a0a;
+  --surface-raised: #111213;
+  --surface-panel: #151617;
+  --surface-card: #1a1b1c;
+  --surface-hover: rgba(255, 255, 255, 0.06);
+  --surface-glass: rgba(255, 255, 255, 0.08);
+  --surface-light: #f6f5f1;
+  --surface-light-card: #ffffff;
+  --border-faint: rgba(255, 255, 255, 0.08);
+  --border-subtle: rgba(255, 255, 255, 0.12);
+  --border-strong: rgba(255, 255, 255, 0.22);
+  --border-light: rgba(10, 10, 10, 0.1);
+  --text-primary: #f5f3ee;
+  --text-secondary: rgba(245, 243, 238, 0.68);
+  --text-muted: rgba(245, 243, 238, 0.48);
+  --text-on-light: #0b0d10;
+  --text-on-light-secondary: rgba(11, 13, 16, 0.62);
+  --accent-signal: #ff5a1f;
+  --accent-signal-soft: rgba(255, 90, 31, 0.14);
+  --accent-teal: #1f6b66;
+  --accent-wine: #6b2332;
+  --accent-steel: #2f4b6e;
+  --status-positive: #5fbf8f;
+  --status-warning: #e8b04a;
+  --status-negative: #ff6b5a;
+  --radius-small: 8px;
+  --radius-medium: 12px;
+  --radius-large: 18px;
+  --radius-pill: 999px;
+  --shadow-card: 0 24px 60px rgba(0, 0, 0, 0.5);
+  --layout-max-width: 1280px;
+  --header-height: 72px;
+  --sidebar-width: 248px;
+}
