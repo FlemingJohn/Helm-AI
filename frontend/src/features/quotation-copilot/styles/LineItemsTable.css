@@ -1,15 +1,32 @@
+.line-item-work {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
 .line-item-description {
-  margin: 0;
+  display: block;
 }
 
 .line-item-material {
-  margin: 4px 0 0;
+  display: block;
+  margin-top: 3px;
   color: var(--text-muted);
-  font-size: 13px;
+  font-size: 12px;
 }
 
 .line-item-hours {
   display: block;
   margin-top: 4px;
   color: var(--text-muted);
+}
+
+.line-items-totals {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 14px;
+  padding: 12px 14px;
+  border-radius: var(--radius-small);
+  background: var(--app-panel-raised);
 }
