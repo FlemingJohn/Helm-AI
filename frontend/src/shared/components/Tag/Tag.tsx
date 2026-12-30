@@ -1,4 +1,10 @@
 import type { TagProps } from "../../interfaces/tag";
+import { StudioIcon } from "../Icons/StudioIcon";
 import "../../styles/Tag.css";
 
-export const Tag = ({ label, tone = "outline" }: TagProps) => <span className={`tag tag-${tone}`}>{label}</span>;
+export const Tag = ({ label, iconName, tone = "outline" }: TagProps) => (
+  <span className={`tag tag-${tone}`}>
+    {iconName ? <StudioIcon name={iconName} size={12} /> : null}
+    {label}
+  </span>
+);
