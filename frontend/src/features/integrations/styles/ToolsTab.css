@@ -8,13 +8,6 @@
   margin-bottom: 20px;
 }
 
-.tools-tab-group-title {
-  margin: 0 0 10px;
-  color: var(--text-secondary);
-  font-size: 14px;
-  font-weight: var(--font-weight-regular);
-}
-
 .tools-tab-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(340px, 410px));
@@ -48,24 +41,6 @@
   color: var(--text-secondary);
   font-size: 13px;
   line-height: 1.45;
-}
-
-.integration-card-add {
-  display: inline-flex;
-  flex-shrink: 0;
-  align-items: center;
-  justify-content: center;
-  width: 28px;
-  height: 28px;
-  border: 1px solid var(--border-subtle);
-  border-radius: 7px;
-  background: transparent;
-  color: var(--text-primary);
-  cursor: pointer;
-}
-
-.integration-card-add:hover {
-  border-color: var(--border-strong);
 }
 
 .integration-card-connected {
