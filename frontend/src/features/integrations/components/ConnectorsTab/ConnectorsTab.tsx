@@ -1,8 +1,18 @@
 import { Button } from "../../../../shared/components/Button/Button";
+import { DataTable } from "../../../../shared/components/DataTable/DataTable";
 import { EmptyState } from "../../../../shared/components/EmptyState/EmptyState";
 import { StudioIcon } from "../../../../shared/components/Icons/StudioIcon";
+import type { DataTableColumn } from "../../../../shared/interfaces/dataTable";
+import type { McpConnector } from "../../../../shared/types/integration";
 import type { ConnectorsTabProps } from "../../interfaces/integrations";
 import "../../styles/ConnectorsTab.css";
+
+const connectorColumns: DataTableColumn<McpConnector>[] = [
+  { id: "connector", header: "Connector", renderCell: (connector) => connector.name },
+  { id: "availability", header: "Who can use it", cellKind: "muted", renderCell: (connector) => connector.availability },
+  { id: "tools", header: "Tools", cellKind: "number", renderCell: (connector) => connector.toolCount },
+  { id: "added-by", header: "Added by", cellKind: "muted", renderCell: (connector) => connector.addedBy },
+];
 
 export const ConnectorsTab = ({ connectors }: ConnectorsTabProps) => {
   if (connectors.length === 0) {
@@ -23,26 +33,5 @@ export const ConnectorsTab = ({ connectors }: ConnectorsTabProps) => {
     );
   }
 
-  return (
-    <table className="connectors-tab-table">
-      <thead>
-        <tr>
-          <th>Connector</th>
-          <th>Who can use it</th>
-          <th>Tools</th>
-          <th>Added by</th>
-        </tr>
-      </thead>
-      <tbody>
-        {connectors.map((connector) => (
-          <tr key={connector.id}>
-            <td>{connector.name}</td>
-            <td>{connector.availability}</td>
-            <td>{connector.toolCount}</td>
-            <td>{connector.addedBy}</td>
-          </tr>
-        ))}
-      </tbody>
-    </table>
-  );
+  return <DataTable label="MCP connectors" columns={connectorColumns} rows={connectors} getRowId={(connector) => connector.id} />;
 };
