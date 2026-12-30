@@ -1,18 +1,19 @@
 import { CardGrid } from "../../../../shared/components/CardGrid/CardGrid";
-import { EmptyState } from "../../../../shared/components/EmptyState/EmptyState";
+import { StudioIcon } from "../../../../shared/components/Icons/StudioIcon";
 import type { AgentGridProps } from "../../interfaces/agents";
 import { AgentCard } from "./AgentCard";
 
-export const AgentGrid = ({ agents }: AgentGridProps) => {
-  if (agents.length === 0) {
-    return <EmptyState iconName="agent" title="No agents match" description="Try another word, or create a custom agent from a system one." />;
-  }
-
-  return (
-    <CardGrid layout="three-columns">
-      {agents.map((agent) => (
-        <AgentCard key={agent.id} agent={agent} />
-      ))}
-    </CardGrid>
-  );
-};
+export const AgentGrid = ({ agents, origin }: AgentGridProps) => (
+  <CardGrid layout="three-columns">
+    {agents.map((agent) => (
+      <AgentCard key={agent.id} agent={agent} />
+    ))}
+    {origin === "custom" ? (
+      <button type="button" className="agent-grid-create">
+        <StudioIcon name="plus" size={18} />
+        <span className="agent-grid-create-title">Create a custom agent</span>
+        <span className="agent-grid-create-text">Start from a system agent and give it your own instructions.</span>
+      </button>
+    ) : null}
+  </CardGrid>
+);
