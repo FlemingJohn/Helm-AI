@@ -30,3 +30,9 @@
   gap: 10px;
   min-width: 0;
 }
+
+@media (max-width: 640px) {
+  .card-header {
+    flex-wrap: wrap;
+  }
+}
