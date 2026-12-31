@@ -1,0 +1,39 @@
+.home-hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 22px;
+  text-align: center;
+}
+
+.home-hero-mark {
+  display: block;
+  width: 56px;
+  height: 56px;
+  margin-bottom: 10px;
+}
+
+.home-hero-greeting {
+  margin: 0;
+  font-size: 30px;
+  font-weight: var(--font-weight-regular);
+  letter-spacing: var(--tracking-title);
+}
+
+.home-hero-question {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 15px;
+}
+
+@media (max-width: 640px) {
+  .home-hero-mark {
+    width: 44px;
+    height: 44px;
+  }
+
+  .home-hero-greeting {
+    font-size: 24px;
+  }
+}
