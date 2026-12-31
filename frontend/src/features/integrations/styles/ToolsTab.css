@@ -4,19 +4,6 @@
   gap: 14px;
 }
 
-.tools-tab-note {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin: 0;
-  color: var(--text-secondary);
-  font-size: 13px;
-}
-
-.tools-tab-note svg {
-  color: var(--status-warning);
-}
-
 .tools-tab-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -44,19 +31,23 @@
 
 .integration-card-header {
   display: flex;
+  flex-direction: column;
   align-items: flex-start;
-  gap: 12px;
+  gap: 6px;
 }
 
-.integration-card-heading {
-  min-width: 0;
-}
-
-.integration-card-group {
-  display: inline-flex;
+.integration-card-title-row {
+  display: flex;
   align-items: center;
-  gap: 5px;
-  margin: 0 0 4px;
+  gap: 10px;
+}
+
+.integration-card-title-row svg {
+  flex-shrink: 0;
+}
+
+.integration-card-connected .integration-card-title-row svg {
+  color: var(--status-positive);
 }
 
 .integration-card-name {
