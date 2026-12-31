@@ -7,7 +7,7 @@ import { AgentCard } from "./AgentCard";
 
 const agentPageSizes = [8, 16, 32];
 
-export const AgentGrid = ({ agents, origin }: AgentGridProps) => {
+export const AgentGrid = ({ agents, origin, onCreate }: AgentGridProps) => {
   const { pageItems, hasPages, pagination } = usePagedItems(agents, agentPageSizes);
 
   return (
@@ -17,10 +17,12 @@ export const AgentGrid = ({ agents, origin }: AgentGridProps) => {
           <AgentCard key={agent.id} agent={agent} />
         ))}
         {origin === "custom" ? (
-          <button type="button" className="agent-grid-create">
-            <StudioIcon name="plus" size={18} />
-            <span className="agent-grid-create-title">Create a custom agent</span>
-            <span className="agent-grid-create-text">Start from a system agent and give it your own instructions.</span>
+          <button type="button" className="agent-grid-create" onClick={onCreate}>
+            <span className="agent-grid-create-title">
+              <StudioIcon name="plus" size={16} />
+              Create a custom agent
+            </span>
+            <span className="agent-grid-create-text">Start from a system agent</span>
           </button>
         ) : null}
       </CardGrid>
