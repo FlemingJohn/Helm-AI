@@ -42,6 +42,7 @@ export interface TenderDrawerProps {
   onShortlist: () => void;
   onStartBid: () => void;
   onDrop: () => void;
+  onOpenDocuments: () => void;
 }
 
 export interface TenderReasonTableProps {
