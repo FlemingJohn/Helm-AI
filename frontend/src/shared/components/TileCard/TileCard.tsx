@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import type { TileCardProps } from "../../interfaces/layout";
-import { IconTile } from "../IconTile/IconTile";
+import { StudioIcon } from "../Icons/StudioIcon";
 import "../../styles/TileCard.css";
 
 export const TileCard = ({ iconName, title, subtitle, description, topEnd, footerStart, footerEnd, to, children }: TileCardProps) => {
@@ -8,16 +8,18 @@ export const TileCard = ({ iconName, title, subtitle, description, topEnd, foote
   const content = (
     <>
       <span className="tile-card-top">
-        <IconTile iconName={iconName} />
+        <span className="tile-card-heading">
+          <StudioIcon name={iconName} size={18} />
+          <span className="tile-card-title">{title}</span>
+        </span>
         {topEnd}
       </span>
-      <span className="tile-card-title">{title}</span>
       {subtitle ? <span className="tile-card-subtitle">{subtitle}</span> : null}
       {description ? <span className="tile-card-description">{description}</span> : null}
       {children}
       {hasFooter ? (
         <span className="tile-card-footer">
-          <span>{footerStart}</span>
+          <span className="tile-card-footer-start">{footerStart}</span>
           {footerEnd}
         </span>
       ) : null}
