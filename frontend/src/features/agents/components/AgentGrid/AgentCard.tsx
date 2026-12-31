@@ -1,37 +1,29 @@
-import { Tag } from "../../../../shared/components/Tag/Tag";
+import { useNavigate } from "react-router-dom";
+import { Button } from "../../../../shared/components/Button/Button";
+import { MetaLine } from "../../../../shared/components/MetaLine/MetaLine";
 import { TileCard } from "../../../../shared/components/TileCard/TileCard";
-import { StudioIcon } from "../../../../shared/components/Icons/StudioIcon";
 import { formatCount } from "../../../../shared/formatters/formatCount";
 import type { AgentCardProps } from "../../interfaces/agents";
 
-export const AgentCard = ({ agent }: AgentCardProps) => (
-  <TileCard
-    iconName="agent"
-    topEnd={<Tag label={agent.origin === "system" ? "System" : "Custom"} tone={agent.origin === "system" ? "filled" : "signal"} />}
-    title={agent.name}
-    subtitle={agent.slug}
-    description={agent.description}
-    footerStart={
-      <span className="agent-card-runs">
-        <StudioIcon name="play" size={12} />
-        {formatCount(agent.runsThisWeek, "run", "runs")} this week
+export const AgentCard = ({ agent }: AgentCardProps) => {
+  const navigate = useNavigate();
+
+  return (
+    <TileCard
+      iconName={agent.iconName}
+      title={agent.name}
+      description={agent.description}
+      footerStart={
+        <Button variant="glass" onClick={() => navigate(`/studio?agent=${agent.id}`)}>
+          Open
+        </Button>
+      }
+      footerEnd={<MetaLine iconName="chart">{`${formatCount(agent.runsThisWeek, "run", "runs")} this week`}</MetaLine>}
+    >
+      <span className="agent-card-stats">
+        <MetaLine iconName="bolt">{formatCount(agent.toolCount, "tool", "tools")}</MetaLine>
+        <MetaLine iconName="lightbulb">{formatCount(agent.skillCount, "skill", "skills")}</MetaLine>
       </span>
-    }
-    footerEnd={<span>{agent.madeBy}</span>}
-  >
-    <span className="agent-card-stats">
-      <span>
-        <StudioIcon name="bolt" size={12} />
-        {formatCount(agent.toolCount, "tool", "tools")}
-      </span>
-      <span>
-        <StudioIcon name="lightbulb" size={12} />
-        {formatCount(agent.skillCount, "skill", "skills")}
-      </span>
-    </span>
-    <span className="agent-card-used-in">
-      <StudioIcon name="layers" size={12} />
-      <span>Used in {agent.usedIn.join(", ")}</span>
-    </span>
-  </TileCard>
-);
+    </TileCard>
+  );
+};
