@@ -4,3 +4,9 @@ export interface HelmLogoProps {
   variant: HelmLogoVariant;
   className?: string;
 }
+
+export type HelmWheelMarkMotion = "steer" | "still" | "spin";
+
+export interface HelmWheelMarkProps {
+  motion?: HelmWheelMarkMotion;
+}
