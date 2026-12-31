@@ -26,9 +26,11 @@ export interface FindingListProps {
   selectedFindingId: string;
   onFilterChange: (filter: FindingFilter) => void;
   onSelectFinding: (findingId: string) => void;
+  isLoading: boolean;
 }
 
 export interface FindingTableProps {
+  isLoading: boolean;
   label: string;
   findings: NumberedFinding[];
   selectedFindingId: string;
