@@ -17,7 +17,7 @@ export const ProjectGrid = ({ projects, isLoading }: ProjectGridProps) => {
   }
 
   if (projects.length === 0) {
-    return <EmptyState iconName="anchor" title="No projects match" description="A project groups the quotes, tenders and rule checks for one vessel or client job. Try another name or clear the search." />;
+    return <EmptyState iconName="search" title="No match" description="Try another name" />;
   }
 
   return (
