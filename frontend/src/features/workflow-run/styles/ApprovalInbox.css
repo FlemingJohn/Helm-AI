@@ -20,7 +20,12 @@
 }
 
 .approval-table-title {
+  display: -webkit-box;
+  overflow: hidden;
   font-size: 14px;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
 }
 
 .approval-table-meta {
