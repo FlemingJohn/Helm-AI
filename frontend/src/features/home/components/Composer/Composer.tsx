@@ -1,6 +1,8 @@
 import type { KeyboardEvent } from "react";
 import { Dropdown } from "../../../../shared/components/Dropdown/Dropdown";
 import { IconButton } from "../../../../shared/components/IconButton/IconButton";
+import { KeyHints } from "../../../../shared/components/KeyHints/KeyHints";
+import { composerKeyHints } from "../../../../shared/content/composerKeyHints";
 import { StudioIcon } from "../../../../shared/components/Icons/StudioIcon";
 import { useComposer } from "../../hooks/useComposer";
 import type { ComposerProps } from "../../interfaces/home";
@@ -12,7 +14,7 @@ export const Composer = ({ promptText, onPromptTextChange, onSend, onAttach }: C
 
   const sendPrompt = () => {
     if (hasPrompt) {
-      onSend(agent.label);
+      onSend(agent.label, promptText.trim());
     }
   };
 
@@ -29,7 +31,7 @@ export const Composer = ({ promptText, onPromptTextChange, onSend, onAttach }: C
         <textarea
           className="composer-input"
           aria-label="Ask Helm"
-          placeholder="Describe the quote, tender or drawing check. Helm plans it, runs it and asks before anything goes out."
+          placeholder="Ask for a quote, tender or check"
           value={promptText}
           onChange={(event) => onPromptTextChange(event.target.value)}
           onKeyDown={handleKeyDown}
@@ -64,6 +66,9 @@ export const Composer = ({ promptText, onPromptTextChange, onSend, onAttach }: C
       <div className="composer-context">
         <Dropdown menuTitle="Project" iconName="anchor" buttonLabel={project.label} options={project.options} selectedValue={project.value} onSelect={project.select} alignment="start" />
         <Dropdown menuTitle="Effort" iconName="layers" buttonLabel={`${effort.label} effort`} options={effort.options} selectedValue={effort.value} onSelect={effort.select} alignment="start" />
+        <span className="composer-key-hints">
+          <KeyHints hints={composerKeyHints} />
+        </span>
       </div>
     </div>
   );
