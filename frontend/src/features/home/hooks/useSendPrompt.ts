@@ -8,12 +8,11 @@ export const useSendPrompt = (clearPrompt: () => void) => {
   const { showToast } = useToast();
 
   const sendPrompt = useCallback(
-    (agentLabel: string) => {
-      showToast({ tone: "success", title: "Run started", description: `${agentLabel} is planning the work. You can follow each step in Runs.` });
+    (agentLabel: string, promptText: string) => {
       clearPrompt();
-      navigate("/studio/runs");
+      navigate("/studio/chats/new", { state: { prompt: promptText, agentName: agentLabel } });
     },
-    [clearPrompt, navigate, showToast],
+    [clearPrompt, navigate],
   );
 
   const attachFiles = useFilePicker(
