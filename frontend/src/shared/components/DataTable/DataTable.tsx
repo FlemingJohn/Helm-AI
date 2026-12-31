@@ -24,6 +24,8 @@ export const DataTable = <RowType,>({
 }: DataTableProps<RowType>) => {
   const table = useDataTable(rows, columns, isPaginated ? initialPageSize : Math.max(rows.length, 1));
   const isClickable = onRowClick !== undefined;
+  const smallestPageSize = pageSizeOptions[0] ?? initialPageSize;
+  const hasMoreThanOnePage = rows.length > smallestPageSize;
   const loadingRowNumbers = Array.from({ length: Math.min(table.pageSize, 4) }, (_, index) => index);
 
   const handleRowKeyDown = (event: KeyboardEvent<HTMLTableRowElement>, row: RowType) => {
@@ -89,7 +91,7 @@ export const DataTable = <RowType,>({
           </tbody>
         </table>
       </div>
-      {isPaginated && !isLoading ? (
+      {isPaginated && !isLoading && hasMoreThanOnePage ? (
         <DataTableFooter
           firstRowNumber={table.firstRowNumber}
           lastRowNumber={table.lastRowNumber}
