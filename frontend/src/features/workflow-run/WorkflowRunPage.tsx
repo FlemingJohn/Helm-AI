@@ -119,6 +119,7 @@ export const WorkflowRunPage = () => {
             onSelect={setSelectedApprovalId}
             onApprove={(approval) => askAboutApproval("approve", approval)}
             onSendBack={(approval) => askAboutApproval("send_back", approval)}
+            isLoading={isLoading}
           />
         )}
       </div>
