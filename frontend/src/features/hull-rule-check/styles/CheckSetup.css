@@ -1,37 +1,26 @@
-.check-setup-rule-books {
+.check-setup-rule-book-picker {
   display: flex;
   flex-direction: column;
   gap: 6px;
   margin-bottom: 14px;
 }
 
-.check-setup-rule-book {
-  display: flex;
-  align-items: flex-start;
-  gap: 10px;
-  padding: 10px;
-  border: 1px solid var(--border-faint);
-  border-radius: var(--radius-small);
-  background: transparent;
-  color: var(--text-primary);
+.check-setup-rule-book-picker .dropdown,
+.check-setup-rule-book-picker .dropdown-button {
+  width: 100%;
+  min-width: 0;
+}
+
+.check-setup-rule-book-label {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
   text-align: left;
-  cursor: pointer;
-}
-
-.check-setup-rule-book-selected {
-  border-color: var(--border-strong);
-  background: var(--surface-hover);
-}
-
-.check-setup-rule-book-title {
-  display: block;
-  font-size: 13px;
-  line-height: 1.35;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .check-setup-rule-book-pages {
-  display: block;
-  margin-top: 2px;
   color: var(--text-muted);
   font-size: 12px;
 }
