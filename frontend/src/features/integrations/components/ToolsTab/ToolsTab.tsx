@@ -1,8 +1,8 @@
 import { EmptyState } from "../../../../shared/components/EmptyState/EmptyState";
+import { MetaLine } from "../../../../shared/components/MetaLine/MetaLine";
 import { Pagination } from "../../../../shared/components/Pagination/Pagination";
 import { Skeleton } from "../../../../shared/components/Skeleton/Skeleton";
 import { usePagedItems } from "../../../../shared/hooks/usePagedItems";
-import { StudioIcon } from "../../../../shared/components/Icons/StudioIcon";
 import { integrationGroups } from "../../content/integrationGroups";
 import type { ToolsTabProps } from "../../interfaces/integrations";
 import { IntegrationCard } from "./IntegrationCard";
@@ -23,10 +23,7 @@ export const ToolsTab = ({ integrations, groupDescription, isLoading, onConnect,
 
   return (
     <div className="tools-tab">
-      <p className="tools-tab-note">
-        <StudioIcon name="lightbulb" size={14} />
-        {groupDescription}
-      </p>
+      <MetaLine iconName="info">{groupDescription}</MetaLine>
       <div className="tools-tab-grid">
         {pageItems.map((integration) => (
           <IntegrationCard
