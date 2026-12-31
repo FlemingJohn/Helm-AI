@@ -40,9 +40,9 @@ const lineItemColumns: DataTableColumn<PricedLineItem>[] = [
   { id: "total", header: "Line total", cellKind: "number", sortValue: (lineItem) => lineItem.lineTotalInRupees, renderCell: (lineItem) => formatRupees(lineItem.lineTotalInRupees) },
 ];
 
-export const LineItemsTable = ({ pricedLineItems, totals }: LineItemsTableProps) => (
+export const LineItemsTable = ({ pricedLineItems, totals, isLoading }: LineItemsTableProps) => (
   <Card eyebrow="Line items" title="Material and labour" iconName="layers" iconTone="action" action={<Tag label="Priced from the rate sheet" iconName="sheet" />}>
-    <DataTable label="Line items" columns={lineItemColumns} rows={pricedLineItems} getRowId={(lineItem) => lineItem.id} isPaginated={false} />
+    <DataTable label="Line items" columns={lineItemColumns} rows={pricedLineItems} getRowId={(lineItem) => lineItem.id} isPaginated={false} isLoading={isLoading} />
     <div className="line-items-totals">
       <StatField iconName="cube" isMono label="Material" value={formatRupees(totals.materialInRupees)} />
       <StatField iconName="users" isMono label="Labour" value={formatRupees(totals.labourInRupees)} />
