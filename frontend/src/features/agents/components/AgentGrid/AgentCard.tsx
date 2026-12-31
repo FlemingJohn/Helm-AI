@@ -30,9 +30,8 @@ export const AgentCard = ({ agent }: AgentCardProps) => (
       </span>
     </span>
     <span className="agent-card-used-in">
-      {agent.usedIn.map((workflowName) => (
-        <Tag key={workflowName} label={workflowName} iconName="layers" />
-      ))}
+      <StudioIcon name="layers" size={12} />
+      <span>Used in {agent.usedIn.join(", ")}</span>
     </span>
   </TileCard>
 );
