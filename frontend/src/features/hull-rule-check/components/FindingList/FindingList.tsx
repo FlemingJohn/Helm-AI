@@ -14,6 +14,7 @@ export const FindingList = ({
   selectedFindingId,
   onFilterChange,
   onSelectFinding,
+  isLoading,
 }: FindingListProps) => (
   <section className="finding-list">
     <SectionHeading
@@ -23,10 +24,10 @@ export const FindingList = ({
       action={<FilterChips label="Filter findings by severity" options={filterOptions} selectedValue={selectedFilter} onSelect={onFilterChange} />}
     />
     <Disclosure isOpenByDefault summary={<span className="finding-list-group finding-list-group-failing"><StudioIcon name="alert" size={14} />Failing ({failingFindings.length})</span>}>
-      <FindingTable label="Failing findings" findings={failingFindings} selectedFindingId={selectedFindingId} onSelectFinding={onSelectFinding} />
+      <FindingTable isLoading={isLoading} label="Failing findings" findings={failingFindings} selectedFindingId={selectedFindingId} onSelectFinding={onSelectFinding} />
     </Disclosure>
     <Disclosure summary={<span className="finding-list-group finding-list-group-passing"><StudioIcon name="check" size={14} />Passing ({passingFindings.length})</span>}>
-      <FindingTable label="Passing findings" findings={passingFindings} selectedFindingId={selectedFindingId} onSelectFinding={onSelectFinding} />
+      <FindingTable isLoading={isLoading} label="Passing findings" findings={passingFindings} selectedFindingId={selectedFindingId} onSelectFinding={onSelectFinding} />
     </Disclosure>
   </section>
 );
