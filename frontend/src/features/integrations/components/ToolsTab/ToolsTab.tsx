@@ -1,12 +1,18 @@
 import { EmptyState } from "../../../../shared/components/EmptyState/EmptyState";
+import { Pagination } from "../../../../shared/components/Pagination/Pagination";
 import { Skeleton } from "../../../../shared/components/Skeleton/Skeleton";
+import { usePagedItems } from "../../../../shared/hooks/usePagedItems";
 import { StudioIcon } from "../../../../shared/components/Icons/StudioIcon";
 import { integrationGroups } from "../../content/integrationGroups";
 import type { ToolsTabProps } from "../../interfaces/integrations";
 import { IntegrationCard } from "./IntegrationCard";
 import "../../styles/ToolsTab.css";
 
+const integrationPageSizes = [6, 12, 24];
+
 export const ToolsTab = ({ integrations, groupDescription, isLoading, onConnect, onManage }: ToolsTabProps) => {
+  const { pageItems, hasPages, pagination } = usePagedItems(integrations, integrationPageSizes);
+
   if (isLoading) {
     return <Skeleton shape="card" count={3} />;
   }
@@ -22,7 +28,7 @@ export const ToolsTab = ({ integrations, groupDescription, isLoading, onConnect,
         {groupDescription}
       </p>
       <div className="tools-tab-grid">
-        {integrations.map((integration) => (
+        {pageItems.map((integration) => (
           <IntegrationCard
             key={integration.id}
             integration={integration}
@@ -32,6 +38,7 @@ export const ToolsTab = ({ integrations, groupDescription, isLoading, onConnect,
           />
         ))}
       </div>
+      {hasPages ? <Pagination unitLabel="Apps" {...pagination} /> : null}
     </div>
   );
 };
