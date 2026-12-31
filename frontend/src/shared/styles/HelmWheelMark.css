@@ -16,6 +16,28 @@
   animation: helm-wheel-waves 1.6s ease-in-out infinite;
 }
 
+.helm-wheel-mark-still .helm-wheel-mark-wheel,
+.helm-wheel-mark-still .helm-wheel-mark-waves {
+  animation: none;
+}
+
+.helm-wheel-mark-spin .helm-wheel-mark-wheel {
+  animation: helm-wheel-spin 18s linear infinite;
+}
+
+.helm-wheel-mark-spin .helm-wheel-mark-waves {
+  animation-duration: 4s;
+}
+
+@keyframes helm-wheel-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
 @keyframes helm-wheel-steer {
   0% {
     transform: rotate(0deg);
