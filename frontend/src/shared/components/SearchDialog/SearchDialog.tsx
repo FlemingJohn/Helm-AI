@@ -2,7 +2,9 @@ import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { sidebarLinks } from "../../mock-data/sidebarLinks";
 import type { SearchDialogProps } from "../../interfaces/appShell";
+import { searchKeyHints } from "../../content/searchKeyHints";
 import { StudioIcon } from "../Icons/StudioIcon";
+import { KeyHints } from "../KeyHints/KeyHints";
 import { MenuOption } from "../MenuOption/MenuOption";
 import { MenuSection } from "../MenuSection/MenuSection";
 import { Modal } from "../Modal/Modal";
@@ -32,10 +34,11 @@ export const SearchDialog = ({ isOpen, onClose }: SearchDialogProps) => {
         <input
           autoFocus
           className="search-dialog-input"
-          placeholder="Search quotes, tenders, checks and pages"
+          placeholder="Search"
           value={searchText}
           onChange={(event) => setSearchText(event.target.value)}
         />
+        <KeyHints hints={searchKeyHints} />
       </label>
       <MenuSection title="Go to">
         {matchingLinks.map((link) => (
