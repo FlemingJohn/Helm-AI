@@ -54,3 +54,11 @@
 .finding-table-pass {
   color: var(--status-positive);
 }
+
+.finding-table-clause {
+  display: block;
+  max-width: 180px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
