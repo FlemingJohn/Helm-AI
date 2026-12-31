@@ -1,8 +1,8 @@
 import type { Account, Member } from "../types/member";
 
 export const account: Account = {
-  name: "Sample User",
-  initials: "SU",
+  name: "Fleming John",
+  initials: "FJ",
   email: "user@example.com",
   role: "Admin",
   planName: "Pilot",
