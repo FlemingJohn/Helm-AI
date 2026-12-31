@@ -1,5 +1,6 @@
 import { useEffect } from "react";
 import { Outlet, useLocation } from "react-router-dom";
+import { useSearchShortcut } from "../../hooks/useSearchShortcut";
 import { useToggle } from "../../hooks/useToggle";
 import { MobileTopBar } from "../MobileTopBar/MobileTopBar";
 import { SearchDialog } from "../SearchDialog/SearchDialog";
@@ -13,6 +14,7 @@ export const AppShell = () => {
   const navigation = useToggle(false);
   const { pathname } = useLocation();
   const closeNavigation = navigation.turnOff;
+  useSearchShortcut(search.turnOn);
 
   useEffect(() => {
     closeNavigation();
