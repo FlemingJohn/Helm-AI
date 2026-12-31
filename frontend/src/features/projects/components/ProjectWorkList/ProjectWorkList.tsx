@@ -50,7 +50,7 @@ export const ProjectWorkList = ({ detail }: ProjectWorkListProps) => {
   return (
     <Card eyebrow="Work" title="Everything in this project" iconName="layers" iconTone="agent" action={<SegmentedTabs label="Project work" options={workViewOptions} selectedValue={workView} onSelect={setWorkView} />}>
       {workView === "quotes" && quoteItems.length === 0 ? (
-        <EmptyState iconName="quotation" title="No quotes yet" description="Forward a client enquiry to Helm and it drafts the quote here." />
+        <EmptyState iconName="mail" title="No quotes yet" description="Forward an enquiry to start" />
       ) : null}
       {workView === "quotes" && quoteItems.length > 0 ? <ProjectWorkTable label="Quotes" items={quoteItems} /> : null}
       {workView === "tenders" && tenderItems.length === 0 ? (
