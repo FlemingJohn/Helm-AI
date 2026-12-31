@@ -1,8 +1,11 @@
 import { Button } from "../../../../shared/components/Button/Button";
+import { CardGrid } from "../../../../shared/components/CardGrid/CardGrid";
 import { IconTile } from "../../../../shared/components/IconTile/IconTile";
 import { SectionHeading } from "../../../../shared/components/SectionHeading/SectionHeading";
+import { StatCard } from "../../../../shared/components/StatCard/StatCard";
 import { StatusBadge } from "../../../../shared/components/StatusBadge/StatusBadge";
 import { formatDate } from "../../../../shared/formatters/formatDate";
+import { approvalFigureIcons, defaultApprovalFigureIcon } from "../../content/approvalFigureIcons";
 import type { ApprovalPreviewProps } from "../../interfaces/workflowRun";
 
 export const ApprovalPreview = ({ approval, onApprove, onSendBack }: ApprovalPreviewProps) => {
@@ -24,14 +27,11 @@ export const ApprovalPreview = ({ approval, onApprove, onSendBack }: ApprovalPre
         </div>
         <StatusBadge label="Waiting on you" tone="signal" />
       </header>
-      <dl className="approval-preview-figures">
+      <CardGrid layout="three-columns">
         {approval.previewItems.map((item) => (
-          <div key={item.term} className="approval-preview-figure">
-            <dt>{item.term}</dt>
-            <dd>{item.value}</dd>
-          </div>
+          <StatCard key={item.term} iconName={approvalFigureIcons[item.term] ?? defaultApprovalFigureIcon} label={item.term} value={String(item.value)} />
         ))}
-      </dl>
+      </CardGrid>
       <section className="approval-preview-section">
         <SectionHeading title={approval.previewTitle} iconName="eye-off" size="small" />
         <p className="approval-preview-text">{approval.previewNote}</p>
