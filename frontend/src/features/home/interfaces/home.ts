@@ -1,11 +1,11 @@
-import type { StudioIconName } from "../../../shared/interfaces/icon";
 import type { PromptSuggestion } from "../../../shared/types/composer";
+import type { NoticedItem } from "../../../shared/types/noticed";
 import type { WorkflowTemplate } from "../../../shared/types/workflowTemplate";
 
 export interface ComposerProps {
   promptText: string;
   onPromptTextChange: (promptText: string) => void;
-  onSend: (agentLabel: string) => void;
+  onSend: (agentLabel: string, promptText: string) => void;
   onAttach: () => void;
 }
 
@@ -14,22 +14,9 @@ export interface PromptChipsProps {
   onPick: (prompt: string) => void;
 }
 
-export interface WaitingItem {
-  id: string;
-  kind: string;
-  title: string;
-  detail: string;
-  path: string;
-  iconName: StudioIconName;
-  isLive: boolean;
-}
-
-export interface WaitingSectionProps {
-  items: WaitingItem[];
-}
-
-export interface WaitingCardProps {
-  item: WaitingItem;
+export interface NoticedCardProps {
+  item: NoticedItem;
+  onDismiss: (itemId: string) => void;
 }
 
 export interface RecommendedWorkflowsProps {
