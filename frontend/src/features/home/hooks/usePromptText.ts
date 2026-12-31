@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useCallback, useState } from "react";
 
 export const usePromptText = () => {
   const [promptText, setPromptText] = useState("");
@@ -7,5 +7,9 @@ export const usePromptText = () => {
     setPromptText(prompt);
   };
 
-  return { promptText, setPromptText, pickPrompt };
+  const clearPrompt = useCallback(() => {
+    setPromptText("");
+  }, []);
+
+  return { promptText, setPromptText, pickPrompt, clearPrompt };
 };
