@@ -4,11 +4,11 @@ export const agentSections: AgentSectionContent[] = [
   {
     origin: "system",
     title: "System agents",
-    description: "Made and kept up to date by Helm. Use them as they are, or copy one to make your own.",
+    description: "Made and kept up to date by Helm",
   },
   {
     origin: "custom",
     title: "Custom agents",
-    description: "Built by your team from a system agent, with your own instructions, tools and rate sheets.",
+    description: "Built by your team",
   },
 ];
