@@ -25,7 +25,7 @@ export const SidebarFooter = () => {
           <GetStartedPanel steps={getStartedSteps} />
         </Popover>
       </div>
-      <a className="sidebar-link sidebar-footer-button" href="/">
+      <a className="sidebar-link sidebar-footer-button" href="https://github.com/FlemingJohn/Helm-AI#readme" target="_blank" rel="noreferrer">
         <StudioIcon name="help" />
         <span className="sidebar-link-label">Help and docs</span>
       </a>
