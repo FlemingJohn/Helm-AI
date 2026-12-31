@@ -32,11 +32,9 @@ export const AgentsPage = () => {
       }
     >
       <div className="agents-page">
-        <PageToolbar>
-          <SearchField label="Search agents" value={searchText} onChange={setSearchText} />
-        </PageToolbar>
+        <PageToolbar leading={<SearchField label="Search agents" value={searchText} onChange={setSearchText} />} note="Copy a system agent to make your own" />
         {agentSections.map((section) => (
-          <AgentSection key={section.origin} content={section} agents={getAgents(section.origin)} isLoading={isLoading} />
+          <AgentSection key={section.origin} content={section} agents={getAgents(section.origin)} isLoading={isLoading} onCreate={createAgent} />
         ))}
       </div>
     </PageFrame>
