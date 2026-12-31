@@ -1,0 +1,23 @@
+.meta-line {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.meta-line svg {
+  flex-shrink: 0;
+}
+
+.meta-line-muted {
+  color: var(--text-muted);
+}
+
+.meta-line-negative {
+  color: var(--status-negative);
+}
+
+.meta-line-positive {
+  color: var(--status-positive);
+}
