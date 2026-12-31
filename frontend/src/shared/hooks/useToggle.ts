@@ -7,9 +7,13 @@ export const useToggle = (initialValue = false) => {
     setIsOn((currentValue) => !currentValue);
   }, []);
 
+  const turnOn = useCallback(() => {
+    setIsOn(true);
+  }, []);
+
   const turnOff = useCallback(() => {
     setIsOn(false);
   }, []);
 
-  return { isOn, toggle, turnOff };
+  return { isOn, toggle, turnOn, turnOff };
 };
