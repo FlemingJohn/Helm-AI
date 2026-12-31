@@ -4,6 +4,7 @@ import { PageFrame } from "../../shared/components/PageFrame/PageFrame";
 import { PageToolbar } from "../../shared/components/PageToolbar/PageToolbar";
 import { SearchField } from "../../shared/components/SearchField/SearchField";
 import { SegmentedTabs } from "../../shared/components/SegmentedTabs/SegmentedTabs";
+import { useSimulatedLoading } from "../../shared/hooks/useSimulatedLoading";
 import { useToast } from "../../shared/hooks/useToast";
 import type { FilterChipOption } from "../../shared/interfaces/pageFrame";
 import type { Integration } from "../../shared/types/integration";
@@ -22,6 +23,15 @@ export const IntegrationsPage = () => {
   const integrationState = useIntegrations();
   const [pendingIntegration, setPendingIntegration] = useState<Integration>();
   const { showToast } = useToast();
+  const isLoading = useSimulatedLoading();
+
+  const manageIntegration = (integration: Integration) => {
+    showToast({ tone: "success", title: `${integration.name} synced`, description: `${integration.usedBy.join(" and ")} now see the latest files.` });
+  };
+
+  const addServer = () => {
+    showToast({ tone: "info", title: "Add an MCP server", description: "Paste the server address and pick which agents can use its tools." });
+  };
 
   const confirmConnect = () => {
     if (!pendingIntegration) {
@@ -47,9 +57,15 @@ export const IntegrationsPage = () => {
         ) : null}
       </PageToolbar>
       {integrationState.section === "apps" ? (
-        <ToolsTab integrations={integrationState.visibleIntegrations} groupDescription={integrationState.groupDescription} onConnect={setPendingIntegration} />
+        <ToolsTab
+          integrations={integrationState.visibleIntegrations}
+          groupDescription={integrationState.groupDescription}
+          isLoading={isLoading}
+          onConnect={setPendingIntegration}
+          onManage={manageIntegration}
+        />
       ) : (
-        <ConnectorsTab connectors={integrationState.connectors} />
+        <ConnectorsTab connectors={integrationState.connectors} onAddServer={addServer} />
       )}
       {pendingIntegration ? <ConnectDialog integration={pendingIntegration} onConfirm={confirmConnect} onCancel={() => setPendingIntegration(undefined)} /> : null}
     </PageFrame>
