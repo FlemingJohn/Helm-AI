@@ -14,7 +14,7 @@ const connectorColumns: DataTableColumn<McpConnector>[] = [
   { id: "added-by", header: "Added by", cellKind: "muted", renderCell: (connector) => connector.addedBy },
 ];
 
-export const ConnectorsTab = ({ connectors }: ConnectorsTabProps) => {
+export const ConnectorsTab = ({ connectors, onAddServer }: ConnectorsTabProps) => {
   if (connectors.length === 0) {
     return (
       <div className="connectors-tab-empty">
@@ -23,7 +23,7 @@ export const ConnectorsTab = ({ connectors }: ConnectorsTabProps) => {
           title="No MCP servers added yet"
           description="An MCP server gives agents new tools, like a class society database or your own pricing service. Add one by its address and pick which agents can use it."
           action={
-            <Button variant="solid">
+            <Button variant="solid" onClick={onAddServer}>
               <StudioIcon name="plus" />
               Add MCP server
             </Button>
