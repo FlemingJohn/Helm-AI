@@ -1,7 +1,7 @@
 .tile-card {
   display: flex;
   flex-direction: column;
-  min-height: 190px;
+  gap: 8px;
   padding: 16px;
   border: 1px solid var(--border-subtle);
   border-radius: 12px;
@@ -21,22 +21,32 @@
   align-items: center;
   justify-content: space-between;
   gap: 10px;
-  margin-bottom: 16px;
+}
+
+.tile-card-heading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.tile-card-heading svg {
+  flex-shrink: 0;
+  color: var(--text-primary);
 }
 
 .tile-card-title {
   font-size: 15px;
   font-weight: var(--font-weight-medium);
+  line-height: 1.35;
 }
 
 .tile-card-subtitle {
-  margin-top: 2px;
   color: var(--text-muted);
   font-size: 12px;
 }
 
 .tile-card-description {
-  margin-top: 6px;
   color: var(--text-secondary);
   font-size: 13px;
   line-height: 1.45;
@@ -48,7 +58,13 @@
   justify-content: space-between;
   gap: 10px;
   margin-top: auto;
-  padding-top: 16px;
+  padding-top: 8px;
   color: var(--text-muted);
   font-size: 12px;
+}
+
+.tile-card-footer-start {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
 }
