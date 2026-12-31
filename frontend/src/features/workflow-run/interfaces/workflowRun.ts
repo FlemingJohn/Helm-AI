@@ -64,12 +64,14 @@ export interface ApprovalInboxProps {
   onSelect: (approvalId: string) => void;
   onApprove: (approval: ApprovalItem) => void;
   onSendBack: (approval: ApprovalItem) => void;
+  isLoading: boolean;
 }
 
-export interface ApprovalListItemProps {
-  approval: ApprovalItem;
-  isSelected: boolean;
-  onSelect: () => void;
+export interface ApprovalTableProps {
+  approvals: ApprovalItem[];
+  selectedApprovalId: string;
+  isLoading: boolean;
+  onSelect: (approvalId: string) => void;
 }
 
 export interface ApprovalPreviewProps {
