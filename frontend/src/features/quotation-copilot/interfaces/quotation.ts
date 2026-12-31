@@ -14,9 +14,23 @@ export interface LineItemTotals {
   subtotalInRupees: number;
 }
 
+export interface QuotationVersion {
+  id: string;
+  label: string;
+  savedOn: string;
+  savedBy: string;
+  change: string;
+}
+
+export interface VersionHistoryDialogProps {
+  quotationNumber: string;
+  onClose: () => void;
+}
+
 export interface LineItemsTableProps {
   pricedLineItems: PricedLineItem[];
   totals: LineItemTotals;
+  isLoading: boolean;
 }
 
 export interface PricingPanelProps {
