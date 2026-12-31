@@ -36,7 +36,7 @@ export const ProjectsPage = () => {
     >
       <div className="projects-page">
         <ProjectStats summary={projectStats} />
-        <PageToolbar note="Open a project to see its quotes, tenders, checks and activity.">
+        <PageToolbar note="Open a project for its work">
           <SearchField label="Search projects" value={searchText} onChange={setSearchText} />
         </PageToolbar>
         <ProjectGrid projects={visibleProjects} isLoading={isLoading} />
