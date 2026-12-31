@@ -17,7 +17,7 @@ export const ApprovalPanel = ({ approver, senderName, status, totalInRupees }: A
       meta: isWaiting ? `Waiting on ${formatRupees(totalInRupees)}` : "After you send it for approval",
     },
     { id: "send", iconName: "mail", iconTone: "action", state: "upcoming", title: "Quote PDF goes to the client", meta: senderName },
-    { id: "version", iconName: "history", state: "upcoming", title: "Every change is kept as a version", meta: "So you can compare drafts later" },
+    { id: "version", iconName: "history", state: "upcoming", title: "Every version kept", meta: "" },
   ];
 
   return (
