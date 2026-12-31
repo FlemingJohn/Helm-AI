@@ -60,27 +60,10 @@
 
 @media (max-width: 640px) {
   .stat-card {
-    grid-template-areas:
-      "label value"
-      "caption value";
-    grid-template-columns: minmax(0, 1fr) auto;
-    grid-template-rows: auto auto;
-    align-items: center;
-    row-gap: 4px;
-    padding: 12px 14px;
+    padding: 14px 16px;
   }
 
   .stat-card-value {
-    margin: 0;
-    font-size: 24px;
-    text-align: right;
-  }
-
-  .stat-card-caption {
-    padding-left: 36px;
-  }
-
-  .stat-card-chart {
-    display: none;
+    font-size: 26px;
   }
 }
