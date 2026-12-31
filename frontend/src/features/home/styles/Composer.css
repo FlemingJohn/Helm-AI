@@ -92,3 +92,13 @@
     display: none;
   }
 }
+
+.composer-key-hints {
+  margin-left: auto;
+}
+
+@media (max-width: 640px) {
+  .composer-key-hints {
+    display: none;
+  }
+}
