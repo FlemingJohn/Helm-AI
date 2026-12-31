@@ -6,6 +6,8 @@ import { StudioIcon } from "../Icons/StudioIcon";
 import { Popover } from "../Popover/Popover";
 import { RecentsFilterMenu } from "./RecentsFilterMenu";
 
+const shownRecentCount = 5;
+
 export const SidebarRecents = ({ recentChats }: SidebarRecentsProps) => {
   const expanded = useToggle(true);
   const filterMenu = useToggle(false);
@@ -25,7 +27,7 @@ export const SidebarRecents = ({ recentChats }: SidebarRecentsProps) => {
       </div>
       {expanded.isOn ? (
         <ul className="sidebar-recents-list">
-          {recentChats.map((chat) => (
+          {recentChats.slice(0, shownRecentCount).map((chat) => (
             <li key={chat.id}>
               <button type="button" className="sidebar-recent-item" title={chat.title}>
                 {chat.title}
