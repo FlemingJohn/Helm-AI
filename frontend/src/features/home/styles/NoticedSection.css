@@ -1,0 +1,19 @@
+.noticed-section {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 36px;
+}
+
+.noticed-card-later {
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 12.5px;
+  cursor: pointer;
+}
+
+.noticed-card-later:hover,
+.noticed-card-later:focus-visible {
+  color: var(--text-primary);
+}
