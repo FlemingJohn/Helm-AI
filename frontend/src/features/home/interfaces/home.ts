@@ -5,6 +5,8 @@ import type { WorkflowTemplate } from "../../../shared/types/workflowTemplate";
 export interface ComposerProps {
   promptText: string;
   onPromptTextChange: (promptText: string) => void;
+  onSend: (agentLabel: string) => void;
+  onAttach: () => void;
 }
 
 export interface PromptChipsProps {
