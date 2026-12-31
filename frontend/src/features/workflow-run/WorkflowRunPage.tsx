@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useSearchParams } from "react-router-dom";
 import { FilterChips } from "../../shared/components/FilterChips/FilterChips";
 import { PageFrame } from "../../shared/components/PageFrame/PageFrame";
 import { PageToolbar } from "../../shared/components/PageToolbar/PageToolbar";
@@ -21,7 +22,8 @@ import type { DecisionKind, RunsView } from "./interfaces/workflowRun";
 import "./styles/WorkflowRunPage.css";
 
 export const WorkflowRunPage = () => {
-  const [runsView, setRunsView] = useState<RunsView>("runs");
+  const [searchParams] = useSearchParams();
+  const [runsView, setRunsView] = useState<RunsView>(searchParams.get("view") === "approvals" ? "approvals" : "runs");
   const workflowRun = useWorkflowRun();
   const { openApprovals, selectedApprovalId, setSelectedApprovalId, decideApproval } = useApprovalInbox();
   const runStats = useRunStats(workflowRun.runs);
