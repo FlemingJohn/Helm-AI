@@ -5,6 +5,7 @@ import { PageFrame } from "../../shared/components/PageFrame/PageFrame";
 import { SegmentedTabs } from "../../shared/components/SegmentedTabs/SegmentedTabs";
 import { StatusBadge } from "../../shared/components/StatusBadge/StatusBadge";
 import { getApprovalStatusLabel, getApprovalStatusTone } from "../../shared/formatters/formatApprovalStatus";
+import { useSimulatedLoading } from "../../shared/hooks/useSimulatedLoading";
 import { useToast } from "../../shared/hooks/useToast";
 import type { FilterChipOption } from "../../shared/interfaces/pageFrame";
 import { ApprovalPanel } from "./components/ApprovalPanel/ApprovalPanel";
@@ -13,6 +14,7 @@ import { LineItemsTable } from "./components/LineItemsTable/LineItemsTable";
 import { PricingPanel } from "./components/PricingPanel/PricingPanel";
 import { QuotationProgress } from "./components/QuotationProgress/QuotationProgress";
 import { SendQuoteDialog } from "./components/SendQuoteDialog/SendQuoteDialog";
+import { VersionHistoryDialog } from "./components/VersionHistoryDialog/VersionHistoryDialog";
 import { useQuotation } from "./hooks/useQuotation";
 import type { QuotationDetailView } from "./interfaces/quotation";
 import "./styles/QuotationCopilotPage.css";
@@ -21,6 +23,8 @@ export const QuotationCopilotPage = () => {
   const quote = useQuotation("quotation-1");
   const [isConfirming, setIsConfirming] = useState(false);
   const [detailView, setDetailView] = useState<QuotationDetailView>("line_items");
+  const [isShowingVersions, setIsShowingVersions] = useState(false);
+  const isLoading = useSimulatedLoading();
   const { showToast } = useToast();
   const { quotation, status } = quote;
 
@@ -48,7 +52,7 @@ export const QuotationCopilotPage = () => {
       actions={
         <>
           <StatusBadge label={getApprovalStatusLabel(status)} tone={getApprovalStatusTone(status)} />
-          <Button variant="glass">
+          <Button variant="glass" onClick={() => setIsShowingVersions(true)}>
             <StudioIcon name="history" />
             Version history
           </Button>
@@ -65,7 +69,7 @@ export const QuotationCopilotPage = () => {
           <QuotationProgress status={status} approver={quotation.approver} />
           <SegmentedTabs label="Quote details" options={detailViewOptions} selectedValue={detailView} onSelect={setDetailView} />
           {detailView === "line_items" ? (
-            <LineItemsTable pricedLineItems={quote.pricedLineItems} totals={quote.lineItemTotals} />
+            <LineItemsTable pricedLineItems={quote.pricedLineItems} totals={quote.lineItemTotals} isLoading={isLoading} />
           ) : (
             <EnquirySource enquiry={quotation.enquiry} workItemCount={quotation.lineItems.length} />
           )}
@@ -91,6 +95,7 @@ export const QuotationCopilotPage = () => {
           onCancel={() => setIsConfirming(false)}
         />
       ) : null}
+      {isShowingVersions ? <VersionHistoryDialog quotationNumber={quotation.quotationNumber} onClose={() => setIsShowingVersions(false)} /> : null}
     </PageFrame>
   );
 };
