@@ -4,6 +4,7 @@ import { PageFrame } from "../../shared/components/PageFrame/PageFrame";
 import { PageToolbar } from "../../shared/components/PageToolbar/PageToolbar";
 import { SearchField } from "../../shared/components/SearchField/SearchField";
 import { useSimulatedLoading } from "../../shared/hooks/useSimulatedLoading";
+import { useToast } from "../../shared/hooks/useToast";
 import { AgentSection } from "./components/AgentSection/AgentSection";
 import { agentSections } from "./content/agentSections";
 import { useAgentFilters } from "./hooks/useAgentFilters";
@@ -12,6 +13,11 @@ import "./styles/AgentsPage.css";
 export const AgentsPage = () => {
   const { searchText, setSearchText, getAgents } = useAgentFilters();
   const isLoading = useSimulatedLoading();
+  const { showToast } = useToast();
+
+  const createAgent = () => {
+    showToast({ tone: "success", title: "Custom agent drafted", description: "Copied from the Quotation agent. Give it your own instructions and rate sheets." });
+  };
 
   return (
     <PageFrame
@@ -19,7 +25,7 @@ export const AgentsPage = () => {
       iconName="agent"
       description="Agents do the reading and drafting inside your workflows, each with its own tools and instructions."
       actions={
-        <Button variant="solid">
+        <Button variant="solid" onClick={createAgent}>
           <StudioIcon name="plus" />
           Create agent
         </Button>
