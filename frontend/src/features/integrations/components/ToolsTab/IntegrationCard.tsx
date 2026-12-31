@@ -1,20 +1,17 @@
 import { Button } from "../../../../shared/components/Button/Button";
-import { IconTile } from "../../../../shared/components/IconTile/IconTile";
 import { StudioIcon } from "../../../../shared/components/Icons/StudioIcon";
+import { MetaLine } from "../../../../shared/components/MetaLine/MetaLine";
 import type { IntegrationCardProps } from "../../interfaces/integrations";
 
 export const IntegrationCard = ({ integration, group, onConnect, onManage }: IntegrationCardProps) => (
   <article className={integration.isInstalled ? "integration-card integration-card-connected" : "integration-card"}>
     <header className="integration-card-header">
-      <IconTile iconName={integration.iconName} tone={integration.isInstalled ? "positive" : "neutral"} isTinted={integration.isInstalled} />
-      <div className="integration-card-heading">
-        <p className="text-eyebrow integration-card-group">
-          {group ? <StudioIcon name={group.iconName} size={11} /> : null}
-          {integration.groupName}
-        </p>
+      <span className="integration-card-title-row">
+        <StudioIcon name={integration.iconName} size={18} />
         <h3 className="integration-card-name">{integration.name}</h3>
-        <p className="integration-card-description">{integration.description}</p>
-      </div>
+      </span>
+      <MetaLine iconName={group ? group.iconName : "plug"}>{integration.groupName}</MetaLine>
+      <p className="integration-card-description">{integration.description}</p>
     </header>
     <dl className="integration-card-facts">
       <div>
@@ -46,7 +43,10 @@ export const IntegrationCard = ({ integration, group, onConnect, onManage }: Int
         </>
       ) : (
         <>
-          <span className="integration-card-status integration-card-status-off">Not connected</span>
+          <span className="integration-card-status integration-card-status-off">
+            <StudioIcon name="plug" size={14} />
+            Not connected
+          </span>
           <Button variant="glass" onClick={onConnect}>
             <StudioIcon name="plug" />
             Connect
