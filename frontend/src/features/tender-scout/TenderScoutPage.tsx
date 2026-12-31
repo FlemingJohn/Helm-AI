@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import { Button } from "../../shared/components/Button/Button";
 import { FilterChips } from "../../shared/components/FilterChips/FilterChips";
 import { StudioIcon } from "../../shared/components/Icons/StudioIcon";
@@ -22,6 +23,7 @@ export const TenderScoutPage = () => {
   const tenderStats = useTenderStats(tenderFilters.tenders, today);
   const [isConfirmingDrop, setIsConfirmingDrop] = useState(false);
   const { showToast } = useToast();
+  const navigate = useNavigate();
   const isLoading = useSimulatedLoading();
   const { selectedTender } = tenderFilters;
 
@@ -47,7 +49,7 @@ export const TenderScoutPage = () => {
       iconName="tender"
       description="Finds new tenders every morning and scores each one against your past projects."
       actions={
-        <Button variant="glass">
+        <Button variant="glass" onClick={() => navigate("/studio/integrations")}>
           <StudioIcon name="globe" />
           Manage portals
         </Button>
@@ -76,6 +78,7 @@ export const TenderScoutPage = () => {
               onShortlist={shortlistTender}
               onStartBid={startBid}
               onDrop={() => setIsConfirmingDrop(true)}
+              onOpenDocuments={() => navigate("/studio/knowledge")}
             />
           ) : null}
         </div>
