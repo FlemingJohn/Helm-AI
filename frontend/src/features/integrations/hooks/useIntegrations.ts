@@ -5,7 +5,7 @@ import type { GroupFilterOption, IntegrationSection } from "../interfaces/integr
 
 const allGroups = "All";
 
-const allAppsDescription = "Connected apps show which agents use them. Pick a group to see only its apps.";
+const allAppsDescription = "Pick a group to filter";
 
 export const useIntegrations = () => {
   const [integrations, setIntegrations] = useState(startingIntegrations);
