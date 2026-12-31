@@ -9,6 +9,7 @@ export interface AgentSectionContent {
 export interface AgentGridProps {
   agents: Agent[];
   origin: AgentOrigin;
+  onCreate: () => void;
 }
 
 export interface AgentCardProps {
@@ -19,4 +20,5 @@ export interface AgentSectionProps {
   content: AgentSectionContent;
   agents: Agent[];
   isLoading: boolean;
+  onCreate: () => void;
 }
