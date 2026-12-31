@@ -4,12 +4,14 @@ import { StudioIcon } from "../../shared/components/Icons/StudioIcon";
 import { PageFrame } from "../../shared/components/PageFrame/PageFrame";
 import { StatusBadge } from "../../shared/components/StatusBadge/StatusBadge";
 import { getApprovalStatusLabel, getApprovalStatusTone } from "../../shared/formatters/formatApprovalStatus";
+import { useSimulatedLoading } from "../../shared/hooks/useSimulatedLoading";
 import { useToast } from "../../shared/hooks/useToast";
 import { CheckSetup } from "./components/CheckSetup/CheckSetup";
 import { FindingDetail } from "./components/FindingDetail/FindingDetail";
 import { FindingList } from "./components/FindingList/FindingList";
 import { SignOffDialog } from "./components/SignOffDialog/SignOffDialog";
 import { useCheckAgain } from "./hooks/useCheckAgain";
+import { useExportReport } from "./hooks/useExportReport";
 import { useHullRuleCheck } from "./hooks/useHullRuleCheck";
 import "./styles/HullRuleCheckPage.css";
 
@@ -23,6 +25,8 @@ export const HullRuleCheckPage = () => {
     showToast({ tone: "success", title: "Check finished", description: "Same results as before. Update the drawing to clear the failing findings." });
   }, [showToast]);
   const { isChecking, startCheck } = useCheckAgain(finishCheck);
+  const exportReport = useExportReport(complianceCheck);
+  const isLoading = useSimulatedLoading();
 
   if (!complianceCheck) {
     return null;
@@ -42,7 +46,7 @@ export const HullRuleCheckPage = () => {
       actions={
         <>
           <StatusBadge label={getApprovalStatusLabel(status)} tone={getApprovalStatusTone(status)} />
-          <Button variant="glass">
+          <Button variant="glass" onClick={exportReport}>
             <StudioIcon name="download" />
             Export report
           </Button>
@@ -63,6 +67,7 @@ export const HullRuleCheckPage = () => {
           selectedFindingId={ruleCheck.selectedFindingId}
           onFilterChange={ruleCheck.setSelectedFilter}
           onSelectFinding={ruleCheck.setSelectedFindingId}
+          isLoading={isLoading}
         />
         <aside className="hull-rule-check-page-side">
           {ruleCheck.selectedFinding ? <FindingDetail finding={ruleCheck.selectedFinding} /> : null}
