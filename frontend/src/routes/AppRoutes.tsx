@@ -1,5 +1,7 @@
 import { Navigate, Route, Routes } from "react-router-dom";
 import { AgentsPage } from "../features/agents/AgentsPage";
+import { AllChatsPage } from "../features/chat/AllChatsPage";
+import { ChatPage } from "../features/chat/ChatPage";
 import { HomePage } from "../features/home/HomePage";
 import { HullRuleCheckPage } from "../features/hull-rule-check/HullRuleCheckPage";
 import { IntegrationsPage } from "../features/integrations/IntegrationsPage";
@@ -20,6 +22,8 @@ export const AppRoutes = () => (
     <Route path="/" element={<LandingPage />} />
     <Route path="/studio" element={<AppShell />}>
       <Route index element={<HomePage />} />
+      <Route path="chats" element={<AllChatsPage />} />
+      <Route path="chats/:chatId" element={<ChatPage />} />
       <Route path="quotations" element={<QuotationCopilotPage />} />
       <Route path="tenders" element={<TenderScoutPage />} />
       <Route path="hull-checks" element={<HullRuleCheckPage />} />
