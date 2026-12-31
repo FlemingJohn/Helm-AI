@@ -335,3 +335,18 @@
     display: none;
   }
 }
+
+.hero-section-mark {
+  display: block;
+  width: 64px;
+  height: 64px;
+  margin: 0 auto 18px;
+}
+
+@media (max-width: 640px) {
+  .hero-section-mark {
+    width: 48px;
+    height: 48px;
+    margin-bottom: 14px;
+  }
+}
