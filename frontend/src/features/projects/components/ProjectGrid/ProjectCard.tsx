@@ -3,6 +3,7 @@ import { ProgressBar } from "../../../../shared/components/ProgressBar/ProgressB
 import { StatusBadge } from "../../../../shared/components/StatusBadge/StatusBadge";
 import { StudioIcon } from "../../../../shared/components/Icons/StudioIcon";
 import { TileCard } from "../../../../shared/components/TileCard/TileCard";
+import { MetaLine } from "../../../../shared/components/MetaLine/MetaLine";
 import { formatDate } from "../../../../shared/formatters/formatDate";
 import { formatInitials } from "../../../../shared/formatters/formatInitials";
 import { projectStages } from "../../../../shared/mock-data/projectSummaries";
@@ -26,7 +27,7 @@ export const ProjectCard = ({ project }: ProjectCardProps) => {
           {hasOpenFindings ? `${summary.openFindingCount} open findings` : "No open findings"}
         </span>
       }
-      footerEnd={<span>Updated {formatDate(summary.updatedOn)}</span>}
+      footerEnd={<MetaLine iconName="clock">{`Updated ${formatDate(summary.updatedOn)}`}</MetaLine>}
     >
       <span className="project-card-stage">
         <span className="project-card-stage-label">
