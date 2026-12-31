@@ -19,7 +19,7 @@ import { DeadlineTag } from "../TenderTable/DeadlineTag";
 import { FitScore } from "../TenderTable/FitScore";
 import "../../styles/TenderDrawer.css";
 
-export const TenderDrawer = ({ tender, today, onClose, onShortlist, onStartBid, onDrop }: TenderDrawerProps) => {
+export const TenderDrawer = ({ tender, today, onClose, onShortlist, onStartBid, onDrop, onOpenDocuments }: TenderDrawerProps) => {
   const fittingReasons = tender.fitReasons.filter((reason) => reason.isPositive);
   const watchOutReasons = tender.fitReasons.filter((reason) => !reason.isPositive);
   const documents = tender.requiredDocuments.map((documentName, index) => ({ name: documentName, isReady: index < tender.readyDocumentCount }));
@@ -80,7 +80,7 @@ export const TenderDrawer = ({ tender, today, onClose, onShortlist, onStartBid, 
           </Button>
         ) : null}
         {tender.status === "bidding" ? (
-          <Button variant="solid">
+          <Button variant="solid" onClick={onOpenDocuments}>
             <StudioIcon name="folder" />
             Open bid documents
           </Button>
