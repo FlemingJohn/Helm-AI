@@ -25,9 +25,17 @@
 
 .agent-card-used-in {
   display: flex;
-  flex-wrap: wrap;
+  align-items: baseline;
   gap: 6px;
   margin-top: 12px;
+  color: var(--text-secondary);
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.agent-card-used-in svg {
+  flex-shrink: 0;
+  color: var(--text-muted);
 }
 
 .agent-grid-create {
