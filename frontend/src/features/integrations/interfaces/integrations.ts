@@ -9,17 +9,21 @@ export type GroupFilterOption = FilterChipOption<string>;
 export interface ToolsTabProps {
   integrations: Integration[];
   groupDescription: string;
+  isLoading: boolean;
   onConnect: (integration: Integration) => void;
+  onManage: (integration: Integration) => void;
 }
 
 export interface IntegrationCardProps {
   integration: Integration;
   group: IntegrationGroupContent | undefined;
   onConnect: () => void;
+  onManage: () => void;
 }
 
 export interface ConnectorsTabProps {
   connectors: McpConnector[];
+  onAddServer: () => void;
 }
 
 export interface ConnectDialogProps {
