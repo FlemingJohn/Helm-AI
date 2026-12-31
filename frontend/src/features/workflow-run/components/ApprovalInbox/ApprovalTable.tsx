@@ -14,13 +14,17 @@ const approvalColumns: DataTableColumn<ApprovalItem>[] = [
       <span className="approval-table-item">
         <IconTile iconName={approval.kind === "quotation" ? "quotation" : "hull"} tone="approval" size="small" isTinted />
         <span className="approval-table-text">
-          <span className="approval-table-title">{approval.title}</span>
+          <span className="approval-table-title" title={approval.title}>
+            {approval.title}
+          </span>
           <span className="approval-table-meta">Asked {formatDate(approval.requestedOn)}</span>
         </span>
       </span>
     ),
   },
 ];
+
+const approvalPageSizes = [8, 16, 32];
 
 export const ApprovalTable = ({ approvals, selectedApprovalId, isLoading, onSelect }: ApprovalTableProps) => (
   <DataTable
@@ -31,6 +35,7 @@ export const ApprovalTable = ({ approvals, selectedApprovalId, isLoading, onSele
     selectedRowId={selectedApprovalId}
     onRowClick={(approval) => onSelect(approval.id)}
     isLoading={isLoading}
-    isPaginated={false}
+    initialPageSize={8}
+    pageSizeOptions={approvalPageSizes}
   />
 );
