@@ -26,7 +26,7 @@ export const DecisionDialog = ({ decision, onConfirm, onCancel }: DecisionDialog
       onConfirm={onConfirm}
       onCancel={onCancel}
     >
-      <textarea className="confirm-dialog-note" aria-label="What should change" placeholder="What should change? For example, use the November rate sheet." />
+      <textarea className="confirm-dialog-note" aria-label="What should change" placeholder="What should change?" />
     </ConfirmDialog>
   );
 };
