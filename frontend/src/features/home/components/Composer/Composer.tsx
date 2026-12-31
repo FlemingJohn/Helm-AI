@@ -1,3 +1,4 @@
+import type { KeyboardEvent } from "react";
 import { Dropdown } from "../../../../shared/components/Dropdown/Dropdown";
 import { IconButton } from "../../../../shared/components/IconButton/IconButton";
 import { StudioIcon } from "../../../../shared/components/Icons/StudioIcon";
@@ -5,9 +6,22 @@ import { useComposer } from "../../hooks/useComposer";
 import type { ComposerProps } from "../../interfaces/home";
 import "../../styles/Composer.css";
 
-export const Composer = ({ promptText, onPromptTextChange }: ComposerProps) => {
+export const Composer = ({ promptText, onPromptTextChange, onSend, onAttach }: ComposerProps) => {
   const { runsLeft, agent, mode, model, effort, project } = useComposer();
   const hasPrompt = promptText.trim().length > 0;
+
+  const sendPrompt = () => {
+    if (hasPrompt) {
+      onSend(agent.label);
+    }
+  };
+
+  const handleKeyDown = (event: KeyboardEvent<HTMLTextAreaElement>) => {
+    if (event.key === "Enter" && !event.shiftKey) {
+      event.preventDefault();
+      sendPrompt();
+    }
+  };
 
   return (
     <div className="composer">
@@ -18,9 +32,10 @@ export const Composer = ({ promptText, onPromptTextChange }: ComposerProps) => {
           placeholder="Describe the quote, tender or drawing check. Helm plans it, runs it and asks before anything goes out."
           value={promptText}
           onChange={(event) => onPromptTextChange(event.target.value)}
+          onKeyDown={handleKeyDown}
         />
         <div className="composer-toolbar">
-          <IconButton iconName="plus" label="Attach a file" variant="outlined" />
+          <IconButton iconName="plus" label="Attach a file" variant="outlined" onClick={onAttach} />
           <Dropdown menuTitle="Choose an agent" iconName="agent" buttonLabel={agent.label} options={agent.options} selectedValue={agent.value} onSelect={agent.select} alignment="start" />
           <span className="composer-credits">
             Runs left <span className="composer-credits-value">{runsLeft}</span>
@@ -40,7 +55,7 @@ export const Composer = ({ promptText, onPromptTextChange }: ComposerProps) => {
               onSelect={model.select}
               alignment="end"
             />
-            <button type="button" className="composer-send" aria-label="Send" disabled={!hasPrompt}>
+            <button type="button" className="composer-send" aria-label="Send" disabled={!hasPrompt} onClick={sendPrompt}>
               <StudioIcon name="arrow-up" />
             </button>
           </div>
