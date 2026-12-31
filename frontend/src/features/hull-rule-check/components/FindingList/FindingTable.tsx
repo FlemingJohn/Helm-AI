@@ -49,7 +49,7 @@ const findingColumns: DataTableColumn<NumberedFinding>[] = [
   { id: "clause", header: "Clause", cellKind: "muted", renderCell: (finding) => finding.clauseReference },
 ];
 
-export const FindingTable = ({ label, findings, selectedFindingId, onSelectFinding }: FindingTableProps) => (
+export const FindingTable = ({ isLoading, label, findings, selectedFindingId, onSelectFinding }: FindingTableProps) => (
   <DataTable
     label={label}
     columns={findingColumns}
@@ -58,6 +58,7 @@ export const FindingTable = ({ label, findings, selectedFindingId, onSelectFindi
     selectedRowId={selectedFindingId}
     onRowClick={(finding) => onSelectFinding(finding.id)}
     isPaginated={false}
+    isLoading={isLoading}
     emptyMessage="Nothing in this group for the filter you picked"
   />
 );
