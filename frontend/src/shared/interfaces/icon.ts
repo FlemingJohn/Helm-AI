@@ -72,7 +72,9 @@ export type StudioIconName =
   | "crown"
   | "puzzle"
   | "chat"
-  | "agent";
+  | "agent"
+  | "info"
+  | "stop";
 
 export interface IconProps {
   name: StudioIconName;
