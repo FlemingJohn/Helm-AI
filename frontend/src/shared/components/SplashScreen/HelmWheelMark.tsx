@@ -1,7 +1,8 @@
+import type { HelmWheelMarkProps } from "../../interfaces/helmLogo";
 import "../../styles/HelmWheelMark.css";
 
-export const HelmWheelMark = () => (
-  <svg className="helm-wheel-mark" viewBox="64 -4 272 272" fill="none" aria-hidden="true">
+export const HelmWheelMark = ({ motion = "steer" }: HelmWheelMarkProps) => (
+  <svg className={`helm-wheel-mark helm-wheel-mark-${motion}`} viewBox="64 -4 272 272" fill="none" aria-hidden="true">
     <clipPath id="helm-wheel-mark-clip">
       <path d="M0 0 H400 V214 H0 Z M194 90 H206 V103 H218 V117 H206 V121 H220 Q237 121 237 136 V160 H261 L246.8 214 H153.2 L139 160 H163 V136 Q163 121 180 121 H194 V117 H182 V103 H194 Z" clipRule="evenodd" />
     </clipPath>
