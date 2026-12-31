@@ -9,7 +9,7 @@ export const ApprovalInbox = ({ approvals, selectedApprovalId, isLoading, onSele
   const selectedApproval = approvals.find((approval) => approval.id === selectedApprovalId) ?? approvals[0];
 
   if (!isLoading && !selectedApproval) {
-    return <EmptyState iconName="check" title="Nothing waiting on you" description="New quotes and reports show up here when a workflow reaches an approval step." />;
+    return <EmptyState iconName="check" title="All clear" description="New approvals land here" />;
   }
 
   return (
