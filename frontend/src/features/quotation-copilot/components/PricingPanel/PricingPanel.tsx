@@ -25,8 +25,8 @@ export const PricingPanel = ({ subtotalInRupees, marginPercent, marginInRupees, 
         </span>
         <input type="range" min={5} max={35} step={1} value={marginPercent} disabled={isLocked} onChange={handleMarginChange} />
         <span className={isOutsideUsualRange ? "pricing-panel-hint pricing-panel-hint-warning" : "pricing-panel-hint"}>
-          <StudioIcon name={isOutsideUsualRange ? "alert" : "lightbulb"} size={12} />
-          {isLocked ? "Locked while it waits for approval" : `Your past quotes used ${usualMarginLow} to ${usualMarginHigh}%`}
+          <StudioIcon name={isOutsideUsualRange ? "alert" : "history"} size={12} />
+          {isLocked ? "Locked while it waits for approval" : `Usual ${usualMarginLow}–${usualMarginHigh}%`}
         </span>
       </label>
       <DetailList layout="spaced" items={[{ term: "Margin amount", value: formatRupees(marginInRupees) }]} />
