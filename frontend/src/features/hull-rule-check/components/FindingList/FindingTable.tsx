@@ -46,8 +46,19 @@ const findingColumns: DataTableColumn<NumberedFinding>[] = [
     cellKind: "number",
     renderCell: (finding) => <span className={finding.isPassing ? "finding-table-pass" : "finding-table-fail"}>{finding.actualValue}</span>,
   },
-  { id: "clause", header: "Clause", cellKind: "muted", renderCell: (finding) => finding.clauseReference },
+  {
+    id: "clause",
+    header: "Clause",
+    cellKind: "muted",
+    renderCell: (finding) => (
+      <span className="finding-table-clause" title={finding.clauseReference}>
+        {finding.clauseReference}
+      </span>
+    ),
+  },
 ];
+
+const findingPageSizes = [8, 16, 32];
 
 export const FindingTable = ({ isLoading, label, findings, selectedFindingId, onSelectFinding }: FindingTableProps) => (
   <DataTable
@@ -57,7 +68,8 @@ export const FindingTable = ({ isLoading, label, findings, selectedFindingId, on
     getRowId={(finding) => finding.id}
     selectedRowId={selectedFindingId}
     onRowClick={(finding) => onSelectFinding(finding.id)}
-    isPaginated={false}
+    initialPageSize={8}
+    pageSizeOptions={findingPageSizes}
     isLoading={isLoading}
     emptyMessage="Nothing in this group for the filter you picked"
   />
