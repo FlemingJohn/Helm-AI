@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useSearchParams } from "react-router-dom";
 import { agents } from "../../../shared/mock-data/agents";
 import { composerModes, effortOptions, modelOptions } from "../../../shared/mock-data/composerOptions";
 import { usageQuotas } from "../../../shared/mock-data/usageQuotas";
@@ -38,7 +39,10 @@ const findLabel = (options: DropdownOption[], value: string): string => {
 };
 
 export const useComposer = () => {
-  const [agentId, setAgentId] = useState(agentOptions[0]?.value ?? "");
+  const [searchParams] = useSearchParams();
+  const requestedAgentId = searchParams.get("agent") ?? "";
+  const startingAgentId = agentOptions.some((option) => option.value === requestedAgentId) ? requestedAgentId : agentOptions[0]?.value ?? "";
+  const [agentId, setAgentId] = useState(startingAgentId);
   const [mode, setMode] = useState("auto");
   const [modelId, setModelId] = useState(modelDropdownOptions[0]?.value ?? "");
   const [effort, setEffort] = useState("medium");
