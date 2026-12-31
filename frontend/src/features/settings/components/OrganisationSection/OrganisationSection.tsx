@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { Button } from "../../../../shared/components/Button/Button";
 import { FactTable } from "../../../../shared/components/FactTable/FactTable";
 import { IconButton } from "../../../../shared/components/IconButton/IconButton";
@@ -7,11 +8,23 @@ import { SettingGroup } from "../../../../shared/components/SettingGroup/Setting
 import { SettingRow } from "../../../../shared/components/SettingRow/SettingRow";
 import { ToggleSwitch } from "../../../../shared/components/ToggleSwitch/ToggleSwitch";
 import { account } from "../../../../shared/mock-data/account";
+import { useCopyText } from "../../../../shared/hooks/useCopyText";
+import { useToast } from "../../../../shared/hooks/useToast";
 import { useToggle } from "../../../../shared/hooks/useToggle";
+import { approvalTimeouts } from "../../content/approvalTimeouts";
 import "../../styles/OrganisationSection.css";
 
 export const OrganisationSection = () => {
   const keepDataInIndia = useToggle(true);
+  const [timeoutIndex, setTimeoutIndex] = useState(1);
+  const copyText = useCopyText();
+  const { showToast } = useToast();
+
+  const changeTimeout = () => {
+    const nextIndex = (timeoutIndex + 1) % approvalTimeouts.length;
+    setTimeoutIndex(nextIndex);
+    showToast({ tone: "success", title: "Approval timeout changed", description: `Helm reminds the approver after ${approvalTimeouts[nextIndex]}.` });
+  };
 
   return (
     <section>
@@ -28,7 +41,7 @@ export const OrganisationSection = () => {
                 value: (
                   <span className="organisation-section-url">
                     {account.workspaceUrl}
-                    <IconButton iconName="copy" label="Copy workspace address" iconSize={14} />
+                    <IconButton iconName="copy" label="Copy workspace address" iconSize={14} onClick={() => copyText(account.workspaceUrl, "Workspace address copied")} />
                   </span>
                 ),
               },
@@ -42,11 +55,11 @@ export const OrganisationSection = () => {
           description="How long an approval waits before Helm reminds the approver again."
           control={
             <span className="organisation-section-action">
-              <Button variant="glass">
+              <Button variant="glass" onClick={changeTimeout}>
                 <StudioIcon name="clock" />
                 Change timeout
               </Button>
-              <span className="organisation-section-current">Current: 2 working days</span>
+              <span className="organisation-section-current">Current: {approvalTimeouts[timeoutIndex]}</span>
             </span>
           }
         />
